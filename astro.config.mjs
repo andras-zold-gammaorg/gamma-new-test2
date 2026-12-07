@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
 const site = process.env.SITE_URL || 'https://gammaorg.hu';
@@ -8,9 +8,9 @@ const siteHost = new URL(site).hostname;
 
 export default defineConfig({
   site,
-  // Pages are prerendered to static HTML; only src/pages/api/* (prerender = false) run on the Node server.
+  // Pages are prerendered to static HTML; only src/pages/api/* (prerender = false) run as Vercel Functions.
   output: 'static',
-  adapter: node({ mode: 'standalone' }),
+  adapter: vercel(),
   trailingSlash: 'ignore',
   i18n: {
     defaultLocale: 'hu',

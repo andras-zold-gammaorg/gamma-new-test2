@@ -1,7 +1,7 @@
 # Gammaorg Zrt. weboldal
 
-A bilingual (Hungarian default, English) company site built with **Astro 7** and the Node adapter.
-Pages are prerendered to static HTML. Only the two form endpoints (`/api/cv`, `/api/quote`) run on the server and send email over SMTP.
+A bilingual (Hungarian default, English) company site built with **Astro 7** and the Vercel adapter.
+Pages are prerendered to static HTML. Only the two form endpoints (`/api/cv`, `/api/quote`) run as Vercel Functions and send email over SMTP.
 
 ## Run locally
 
@@ -16,13 +16,12 @@ Form emails in development go to Mailpit (`../mailpit-local`, UI at http://local
 ## Build and deploy
 
 ```bash
-npm run build               # → dist/client (static) + dist/server (Node entry)
+npm run build               # → Vercel-compatible static output + serverless functions
 npm run check-links         # verifies every internal link and #anchor in the build
-npm start                   # node --env-file-if-exists=.env dist/server/entry.mjs  (PORT/HOST env vars supported)
 ```
 
-Put it behind a reverse proxy (nginx/Caddy) with HTTPS that forwards `X-Forwarded-Host` and `X-Forwarded-Proto`.
-Set `SITE_URL` before building, since it's used for canonical URLs, the sitemap and the forms' cross-site protection (`security.allowedDomains`). A domain that isn't listed there gets a 403 on form posts.
+Deploy the repository to Vercel using the Astro framework preset and its default output directory.
+Set `SITE_URL` before building, since it's used for canonical URLs, the sitemap and the forms' cross-site protection (`security.allowedDomains`). A domain that isn't listed there gets a 403 on form posts. Configure the SMTP and recipient variables from `.env.example` in Vercel as well.
 
 ## Where things live
 
