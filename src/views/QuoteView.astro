@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Icon from '../components/Icon.astro';
+import { alt, type Lang } from '../i18n/routes';
+import { contact } from '../data/contact';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const hu = lang === 'hu';
+---
+
+<Base
+  lang={lang}
+  title={hu ? 'Ajánlatkérés – kérj konzultációt vagy ajánlatot' : 'Request a quote – ask for a consultation or an offer'}
+  description={hu
+    ? 'Kérj konzultációt vagy ajánlatot penetrációs tesztelésre, etikus hackelésre, IT biztonsági auditra vagy tanácsadásra. Szakembereink hamarosan felveszik veled a kapcsolatot.'
+    : 'Request a consultation or a quote for penetration testing, ethical hacking, IT security audits or consulting. Our experts will get in touch with you soon.'}
+  alternates={alt('quote')}
+  current="quote"
+>
+  <PageHero
+    size="l"
+    title={hu ? 'Kérj konzultációt vagy ajánlatot szolgáltatásainkról' : 'Request a consultation or a quote for our services'}
+    lead={hu
+      ? 'Add meg az elérhetőségeidet, válaszd ki az érdeklődési területeidet, és írd le röviden, miben segíthetünk. Minden mező kitöltése kötelező.'
+      : 'Enter your contact details, choose the areas you are interested in and briefly describe how we can help. All fields are required.'}
+  />
+  <section class="section section--tight">
+    <div class="wrap">
+      <QuoteForm lang={lang} />
+      <p class="alt-contact">
+        {hu ? 'Inkább beszélnél velünk?' : 'Prefer to talk?'}
+        <a href={contact.phoneHref}><Icon name="phone" size={16} /> {contact.phone}</a>
+        <a href={`mailto:${contact.email}`}><Icon name="mail" size={16} /> {contact.email}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .alt-contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 20px;
+    margin-top: 28px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .alt-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .alt-contact a:hover {
+    color: var(--orange);
+  }
+</style>

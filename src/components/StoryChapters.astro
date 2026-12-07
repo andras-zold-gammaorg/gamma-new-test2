@@ -1,0 +1,163 @@
+---
+import StoryStage from './StoryStage.astro';
+import type { Lang } from '../i18n/routes';
+import { chapters } from '../data/story';
+/** Pinned story: sticky stage + scrolling steps. Each step in view sets data-step on the stage. */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const steps = chapters[lang];
+---
+
+<div class="story" data-story>
+  <div class="stage-col">
+    <div class="stage-pin">
+      <StoryStage lang={lang} />
+      <ol class="progress" aria-hidden="true">
+        {steps.map((_, i) => <li data-dot={i + 1} />)}
+      </ol>
+    </div>
+  </div>
+  <ol class="steps">
+    {
+      steps.map((c, i) => (
+        <li class="step" data-step-trigger={i + 1} id={`lepes-${i + 1}`}>
+          <p class="num mono">{String(i + 1).padStart(2, '0')} / 05</p>
+          <h3>{c.title}</h3>
+          {c.text.map((p) => (
+            <p>{p}</p>
+          ))}
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(32px, 5vw, 80px);
+  }
+  .stage-pin {
+    position: sticky;
+    top: calc(var(--header-h) + 4vh);
+    height: min(78vh, 680px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .progress {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .progress li {
+    flex: 1;
+    height: 3px;
+    background: var(--rule);
+    transition: background-color 0.4s;
+  }
+  .progress li.on {
+    background: var(--orange);
+  }
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step {
+    min-height: 72vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 0;
+    opacity: 0.35;
+    transition: opacity 0.5s;
+  }
+  .step.active {
+    opacity: 1;
+  }
+  .step:first-child {
+    min-height: 56vh;
+    justify-content: flex-start;
+    padding-top: 12vh;
+  }
+  .step:last-child {
+    min-height: 64vh;
+  }
+  .num {
+    margin: 0 0 12px;
+    color: var(--orange-ink);
+    font-size: 1rem;
+  }
+  .step h3 {
+    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .step p:not(.num) {
+    max-width: 44ch;
+    color: var(--ink-2);
+    font-size: 1.125rem;
+  }
+  /* no JS: everything readable */
+  :global(html:not(.js)) .step {
+    opacity: 1;
+  }
+  @media (max-width: 860px) {
+    .story {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .stage-col {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 2;
+      height: 46svh;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 10px var(--gutter);
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+    .stage-pin {
+      position: static;
+      height: 100%;
+      gap: 8px;
+    }
+    .step,
+    .step:first-child,
+    .step:last-child {
+      min-height: 52svh;
+      justify-content: center;
+      padding-top: 24px;
+    }
+    .step h3 {
+      font-size: 1.875rem;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-story]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-step-trigger]')];
+    const set = (n: number) => {
+      stage.dataset.step = String(n);
+      dots.forEach((d, i) => d.classList.toggle('on', i < n));
+      steps.forEach((s, i) => s.classList.toggle('active', i === n - 1));
+    };
+    set(1);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.isIntersecting && set(Number((e.target as HTMLElement).dataset.stepTrigger)));
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    steps.forEach((s) => io.observe(s));
+  });
+</script>

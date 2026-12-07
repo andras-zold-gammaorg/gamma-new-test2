@@ -1,0 +1,484 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import StoryChapters from '../components/StoryChapters.astro';
+import ServiceIndex from '../components/ServiceIndex.astro';
+import LogoMarquee from '../components/LogoMarquee.astro';
+import CredentialWall from '../components/CredentialWall.astro';
+import ChapterRail from '../components/ChapterRail.astro';
+import Accordion from '../components/Accordion.astro';
+import Avatar from '../components/Avatar.astro';
+import Icon from '../components/Icon.astro';
+import { alt, routes, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { aboutText, certIntro, partnersText, owner, leaders } from '../data/about';
+import { homeFaq, faqJsonLd } from '../data/faq';
+import { storyIntro } from '../data/story';
+import { inline } from '../lib/text';
+import heroPhoto from '../assets/photos/dsc-6036.jpg';
+import pKart from '../assets/photos/7.jpg';
+import pAward from '../assets/photos/1796213469738.jpg';
+import pXmas from '../assets/photos/dsc-6150-1.jpg';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+const story = storyIntro[lang];
+
+const seo = hu
+  ? {
+      title: 'Gammaorg Zrt. – IT biztonság, etikus hackelés, penetrációs tesztelés',
+      description:
+        'A Gammaorg kiberbiztonsági szakértői segítik a vállalatok biztonságos működését: etikus hackelés, penetrációs tesztelés, IT biztonsági audit és tanácsadás Budapesten és Szegeden.',
+      keywords:
+        'IT biztonság, kiberbiztonság, informatikai biztonság, etikus hackelés, penetrációs tesztelés, IT biztonsági audit, információbiztonság, IT biztonsági tanácsadás, sérülékenységvizsgálat, Budapest, Szeged',
+    }
+  : {
+      title: 'Gammaorg Zrt. – IT security, ethical hacking, penetration testing',
+      description:
+        'Gammaorg’s cybersecurity experts help companies operate securely: ethical hacking, penetration testing, IT security audits and consulting from Budapest and Szeged.',
+      keywords:
+        'IT security, cybersecurity, ethical hacking, penetration testing, IT security audit, information security, IT security consulting, vulnerability assessment, Hungary',
+    };
+const h1 = hu
+  ? 'A Gammaorg kiberbiztonsági szakértői segítik a vállalatok biztonságos működését.'
+  : 'Gammaorg’s cybersecurity experts help companies operate securely.';
+const lines = ['IT Security', 'Research', 'Software', 'Recruitment'];
+const ch = hu
+  ? { story: 'Egy vizsgálat útja', svc: 'Mit vizsgálunk?', proof: 'Ügyfeleink', team: 'A csapat', life: 'Nálunk', faq: 'Gyakori kérdések' }
+  : { story: 'An assessment', svc: 'What we test', proof: 'Clients', team: 'The team', life: 'Life here', faq: 'FAQ' };
+---
+
+<Base
+  lang={lang}
+  title={seo.title}
+  description={seo.description}
+  keywords={seo.keywords}
+  alternates={alt('home')}
+  current="about"
+  jsonLd={[faqJsonLd(homeFaq[lang])]}
+>
+  <ChapterRail label={hu ? 'Fejezetek' : 'Chapters'} />
+
+  <!-- 0 · Statement hero -->
+  <section class="hero">
+    <div class="wrap" data-enter>
+      <p class="label">Gammaorg Zrt. · Budapest · Szeged · 2019</p>
+      <h1>{h1}</h1>
+      <div class="hero-foot">
+        <p class="lines mono">
+          {lines.map((l, i) => <span>{i > 0 && <i aria-hidden="true">/</i>}{l}</span>)}
+        </p>
+        <div class="actions">
+          <a class="btn btn--accent btn--lg" href={routes.quote[lang]}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
+          <a class="btn btn--ghost btn--lg" href="#rolunk">{hu ? 'Hogyan dolgozunk?' : 'How we work'} <Icon name="arrow" class="arrow" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-wrap">
+      <div class="reveal">
+        <Image
+          src={heroPhoto}
+          alt={hu ? 'Gammaorg kollégák megbeszélésen, a háttérben a céglogóval' : 'Gammaorg colleagues in a meeting, the company logo in the background'}
+          widths={[800, 1280, 1920, 2400]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- About + 1 · Story -->
+  <section class="section" id="rolunk" data-chapter={ch.story} aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="split about">
+        <div>
+          <p class="label">{t('nav.about.about')}</p>
+          <p class="about-lead" set:html={inline(aboutText[lang][1])} />
+        </div>
+        <div class="prose">
+          {[aboutText[lang][0], aboutText[lang][2], aboutText[lang][3]].map((p) => <p set:html={inline(p)} />)}
+        </div>
+      </div>
+      <SectionTitle index={1} label={story.label} title={story.title} lead={story.lead} id="story-title" />
+      <StoryChapters lang={lang} />
+    </div>
+  </section>
+
+  <!-- 2 · Service index -->
+  <section class="section section--alt" id="szolgaltatasok" data-chapter={ch.svc} aria-labelledby="svc-title">
+    <div class="wrap">
+      <SectionTitle
+        index={2}
+        label="IT Security"
+        title={hu ? 'Tizenöt vizsgálat, egy cél: hogy előbb találjuk meg, mint más.' : 'Fifteen assessments, one goal: to find it before someone else does.'}
+        id="svc-title"
+      />
+      <ServiceIndex lang={lang} />
+      <div class="svc-more">
+        <a class="tlink" href={routes.services[lang]}>{hu ? 'Research, Software, Recruitment' : 'Research, Software, Recruitment'} <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Proof -->
+  <section class="section on-navy proof" id="partnerek" data-chapter={ch.proof} aria-labelledby="proof-title">
+    <div class="wrap">
+      <p class="label">03 — {t('nav.about.partners')}</p>
+      <h2 id="proof-title" class="statement">„{partnersText[lang][1]}”</h2>
+      <p class="proof-sub">{partnersText[lang][0]}</p>
+    </div>
+    <div class="wrap marquee-wrap">
+      <LogoMarquee lang={lang} />
+    </div>
+  </section>
+
+  <!-- 4 · Team -->
+  <section class="section" id="kepesitesek" data-chapter={ch.team} aria-labelledby="team-title">
+    <div class="wrap">
+      <SectionTitle index={4} label={t('nav.about.certs')} title={hu ? 'Tanúsított tudás, nem ígéret.' : 'Certified knowledge, not promises.'} lead={certIntro[lang]} id="team-title" />
+      <CredentialWall />
+
+      <div class="roster" id="vezetoink">
+        <div class="owner">
+          <p class="label">{t('nav.about.leaders')}</p>
+          <div class="brackets brackets--hover owner-photo"><Avatar name={owner.name} photo={owner.photo} size={260} /></div>
+          <h3>{owner.name}</h3>
+          <p class="role mono">{owner.role[lang]}</p>
+        </div>
+        <ul class="leaders">
+          {
+            leaders.map((p) => (
+              <li>
+                <Avatar name={p.name} photo={p.photo} size={72} />
+                <div class="who">
+                  <h3>{p.name}</h3>
+                  <p class="role mono">{p.role[lang]}</p>
+                </div>
+                {(p.email || p.linkedin) && (
+                  <div class="contact-icons">
+                    {p.email && (
+                      <a href={`mailto:${p.email}`} aria-label={`${t('common.email')}: ${p.name}`}>
+                        <Icon name="mail" size={18} />
+                      </a>
+                    )}
+                    {p.linkedin && (
+                      <a href={p.linkedin} target="_blank" rel="noopener" aria-label={`LinkedIn: ${p.name}`}>
+                        <Icon name="linkedin" size={18} />
+                      </a>
+                    )}
+                  </div>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Life -->
+  <section class="section section--alt life" data-chapter={ch.life} aria-labelledby="life-title">
+    <div class="wrap life-grid">
+      <div class="life-copy">
+        <p class="label">05 — {ch.life}</p>
+        <h2 id="life-title">{hu ? 'Szakmailag erős, összetartó és vidám csapat.' : 'A professionally strong, close-knit and cheerful team.'}</h2>
+        <p class="lead">
+          {hu
+            ? 'Közös programok évente több alkalommal, kutatási napok, támogatott képzések – és egy oklevél, amire büszkék vagyunk.'
+            : 'Joint programmes several times a year, research days, supported trainings – and a certificate we are proud of.'}
+        </p>
+        <a class="btn btn--ghost" href={routes.careers[lang]}>{t('nav.careers')} <Icon name="arrow" class="arrow" /></a>
+      </div>
+      <div class="collage">
+        <div class="photo c1"><Image src={pAward} alt={hu ? 'A Gammaorg Zrt. átveszi a Szerethető Munkahelyek oklevelet' : 'Gammaorg Zrt. receiving the Lovable Workplaces certificate'} widths={[480, 720, 960]} sizes="(max-width: 860px) 90vw, 440px" /></div>
+        <div class="photo c2"><Image src={pKart} alt={hu ? 'Csapatépítő gokartozás' : 'Go-karting team-building event'} widths={[360, 540, 720]} sizes="(max-width: 860px) 45vw, 280px" /></div>
+        <div class="photo c3"><Image src={pXmas} alt={hu ? 'Karácsonyfa-díszítés az irodában' : 'Decorating the Christmas tree at the office'} widths={[360, 540, 720]} sizes="(max-width: 860px) 45vw, 280px" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · FAQ -->
+  <section class="section" id="gyik" data-chapter={ch.faq} aria-labelledby="faq-title">
+    <div class="wrap">
+      <SectionTitle index={6} label={t('faq.title')} title={hu ? 'Amit leggyakrabban kérdeznek tőlünk' : 'What clients ask us most'} id="faq-title" />
+      <Accordion items={homeFaq[lang]} />
+    </div>
+  </section>
+
+  <!-- 7 · Close -->
+  <section class="section on-navy close">
+    <div class="wrap">
+      <p class="label">{hu ? 'Következő lépés' : 'Next step'}</p>
+      <h2 class="statement">{hu ? 'Kezdjük az 01. lépéssel.' : 'Let’s start with step 01.'}</h2>
+      <p class="lead">
+        {hu
+          ? 'Írd le, mit vizsgálnál – szakembereink egyeztetik veled a módszert és a terjedelmet.'
+          : 'Tell us what you would like to have tested – our experts will agree the method and scope with you.'}
+      </p>
+      <div class="actions">
+        <a class="btn btn--accent btn--lg" href={routes.quote[lang]}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
+        <a class="btn btn--ghost btn--lg" href="#lepes-1">{hu ? 'Vissza a folyamathoz' : 'Back to the process'}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    padding-top: clamp(40px, 7vw, 104px);
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 1.4rem + 5vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    max-width: 16ch;
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+  .hero-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--ink);
+  }
+  .lines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 0;
+    font-size: 1.125rem;
+    color: var(--ink-2);
+  }
+  .lines i {
+    margin-right: 12px;
+    font-style: normal;
+    color: var(--orange);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .reveal-wrap {
+    margin-top: clamp(40px, 6vw, 80px);
+  }
+  .reveal {
+    height: min(78vh, 760px);
+    overflow: hidden;
+    clip-path: inset(0 var(--gutter) 0 var(--gutter));
+  }
+  .reveal :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+  /* The photo opens from a framed strip to full-bleed as it scrolls into view */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: open linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+      .reveal :global(img) {
+        animation: zoom linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+  @keyframes open {
+    from {
+      clip-path: inset(18% calc(50% - 160px) 18% calc(50% - 160px));
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes zoom {
+    from {
+      transform: scale(1.15);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* About intro above the story */
+  .about {
+    margin-bottom: clamp(72px, 10vw, 140px);
+  }
+  .about-lead {
+    font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.125rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .about-lead :global(strong) {
+    color: var(--orange-ink);
+  }
+
+  .svc-more {
+    margin-top: 28px;
+  }
+
+  /* Proof */
+  .statement {
+    max-width: 22ch;
+    font-size: clamp(2rem, 1.2rem + 3.2vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .proof-sub {
+    max-width: 62ch;
+    margin: 28px 0 0;
+    color: var(--on-navy-2);
+    font-size: 1.0625rem;
+  }
+  .marquee-wrap {
+    margin-top: clamp(48px, 6vw, 80px);
+    padding-bottom: 40px;
+  }
+
+  /* Roster */
+  .roster {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(32px, 5vw, 80px);
+    margin-top: clamp(72px, 9vw, 128px);
+    scroll-margin-top: calc(var(--header-h) + 24px);
+  }
+  .owner-photo {
+    width: fit-content;
+  }
+  .owner h3 {
+    margin: 22px 0 2px;
+    font-size: 1.75rem;
+  }
+  .role {
+    margin: 0;
+    color: var(--ink-3);
+    font-size: 0.9375rem;
+  }
+  .leaders {
+    align-self: end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+  .leaders li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .who h3 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .contact-icons {
+    display: flex;
+    gap: 6px;
+  }
+  .contact-icons a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--rule-2);
+    border-radius: var(--r-s);
+    color: var(--ink);
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .contact-icons a:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+
+  /* Life */
+  .life-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px clamp(32px, 5vw, 80px);
+    align-items: center;
+  }
+  .life-copy h2 {
+    max-width: 16ch;
+  }
+  .life-copy .lead {
+    margin-bottom: 28px;
+  }
+  .collage {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 14px;
+  }
+  .c1 {
+    grid-row: 1 / 3;
+    aspect-ratio: 4 / 5;
+  }
+  .c2,
+  .c3 {
+    aspect-ratio: 1;
+  }
+  .c3 {
+    transform: translateX(-28%);
+    box-shadow: 0 0 0 10px var(--paper-2);
+  }
+
+  /* Close */
+  .close {
+    padding-block: clamp(96px, 12vw, 176px);
+  }
+  .close .lead {
+    max-width: 52ch;
+    margin: 24px 0 36px;
+  }
+
+  @media (max-width: 860px) {
+    .roster,
+    .life-grid {
+      grid-template-columns: 1fr;
+    }
+    .owner :global(.avatar) {
+      width: 200px !important;
+      height: 200px !important;
+    }
+    .c3 {
+      transform: none;
+      box-shadow: none;
+    }
+    .reveal {
+      height: 52vh;
+    }
+  }
+  @media (max-width: 560px) {
+    .actions .btn {
+      flex: 1 1 100%;
+    }
+    .leaders li {
+      grid-template-columns: auto 1fr;
+    }
+    .leaders .contact-icons {
+      grid-column: 2;
+    }
+  }
+</style>

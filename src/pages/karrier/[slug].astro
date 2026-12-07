@@ -1,0 +1,11 @@
+---
+import JobView from '../../views/JobView.astro';
+import { getJobs, type Job } from '../../data/jobs';
+
+export function getStaticPaths() {
+  return getJobs('hu').map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}
+const { job } = Astro.props as { job: Job };
+---
+
+<JobView lang="hu" job={job} />

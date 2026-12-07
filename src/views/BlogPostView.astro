@@ -1,0 +1,155 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BlogCover from '../components/BlogCover.astro';
+import Icon from '../components/Icon.astro';
+import { postUrl, routes, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { formatDate, translationUrl, type Post } from '../lib/blog';
+
+interface Props {
+  lang: Lang;
+  post: Post;
+}
+const { lang, post } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+const other: Lang = hu ? 'en' : 'hu';
+const alternates = { [lang]: postUrl(lang, post.data.slug), [other]: await translationUrl(post, other) } as Record<Lang, string>;
+const { Content } = await render(post);
+const site = Astro.site ?? new URL('https://gammaorg.hu');
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  inLanguage: lang,
+  mainEntityOfPage: new URL(postUrl(lang, post.data.slug), site).href,
+  author: { '@type': 'Organization', name: 'Gammaorg Zrt.' },
+  publisher: { '@type': 'Organization', name: 'Gammaorg Zrt.' },
+};
+---
+
+<Base lang={lang} title={post.data.title} description={post.data.description} alternates={alternates} current="blog" ogType="article" jsonLd={[ld]}>
+  <article class="article">
+    <header class="wrap wrap--narrow head">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href={routes.blog[lang]}>Blog</a></li>
+          <li><span aria-current="page">{post.data.title}</span></li>
+        </ol>
+      </nav>
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+        {post.data.tags.length > 0 && <span>· {post.data.tags.join(' · ')}</span>}
+      </p>
+    </header>
+    <div class="wrap wrap--narrow">
+      <div class="cover-wrap">
+        <BlogCover seed={post.data.slug} cover={post.data.cover} alt={post.data.coverAlt} eager />
+      </div>
+      <p class="lead">{post.data.description}</p>
+      <div class="content">
+        <Content />
+      </div>
+      <aside class="card post-cta">
+        <h2>{hu ? 'Biztos, hogy a te fejlesztői környezeted védett?' : 'Are you sure your development environment is protected?'}</h2>
+        <p>
+          {
+            hu
+              ? 'Forráskódelemzéssel, alkalmazás- és infrastruktúra-biztonsági vizsgálattal segítünk feltárni a kockázatokat.'
+              : 'With source code reviews and application and infrastructure security assessments, we help you uncover the risks.'
+          }
+        </p>
+        <a class="btn" href={routes.quote[lang]}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
+      </aside>
+      <p class="back">
+        <a href={routes.blog[lang]}><Icon name="arrow-left" size={18} /> {hu ? 'Vissza a bloghoz' : 'Back to the blog'}</a>
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .article {
+    padding-bottom: var(--section-y);
+  }
+  .head {
+    padding-top: clamp(48px, 7vw, 88px);
+    text-align: center;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+    text-align: center;
+  }
+  .cover-wrap {
+    margin: 28px 0 32px;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .lead {
+    font-size: 1.125rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .content {
+    color: var(--ink-2);
+    line-height: 1.8;
+  }
+  .content :global(h2) {
+    margin: 1.8em 0 0.6em;
+    font-size: 1.5rem;
+    text-align: left;
+  }
+  .content :global(ul) {
+    padding-left: 1.2em;
+  }
+  .content :global(li::marker) {
+    color: var(--orange);
+  }
+  .content :global(code) {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--paper-2);
+    font-size: 0.9em;
+  }
+  .content :global(a) {
+    color: var(--orange);
+  }
+  .post-cta {
+    margin-top: 48px;
+    text-align: center;
+    border-color: rgb(235 77 33 / 0.45);
+  }
+  .post-cta h2 {
+    font-size: 1.375rem;
+  }
+  .post-cta p {
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .back {
+    margin-top: 28px;
+    text-align: center;
+  }
+  .back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .back a:hover {
+    color: var(--ink);
+  }
+</style>

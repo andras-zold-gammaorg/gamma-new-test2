@@ -1,0 +1,254 @@
+---
+import Icon from './Icon.astro';
+import { routes, type Lang } from '../i18n/routes';
+import { useT, errorMessages } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const messages = JSON.stringify(errorMessages(lang));
+---
+
+<div class="cv-form-wrap">
+  <form
+    class="card cv-form"
+    action="/api/cv"
+    method="post"
+    enctype="multipart/form-data"
+    data-ajax-form="cv"
+    data-success="cv-sent"
+    data-messages={messages}
+  >
+    <input type="hidden" name="lang" value={lang} />
+    <input type="hidden" name="ts" value="" data-ts />
+    <div class="hp" aria-hidden="true">
+      <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-col">
+        <div class="field" data-field="name">
+          <label for="cv-name">{t('form.name')}<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="cv-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="cv-name-err" />
+          <p class="field-error" id="cv-name-err" aria-live="polite"></p>
+        </div>
+        <div class="field" data-field="email">
+          <label for="cv-email">{t('form.email')}<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="cv-email" name="email" type="email" autocomplete="email" maxlength="160" required aria-describedby="cv-email-err" />
+          <p class="field-error" id="cv-email-err" aria-live="polite"></p>
+        </div>
+        <div class="field" data-field="phone">
+          <label for="cv-phone">{t('form.phone')}<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="cv-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+36 …" required aria-describedby="cv-phone-err" />
+          <p class="field-error" id="cv-phone-err" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="form-col">
+        <div class="field" data-field="linkedin">
+          <label for="cv-linkedin">{t('form.linkedin')}<span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="cv-linkedin" name="linkedin" type="url" inputmode="url" maxlength="300" placeholder="https://www.linkedin.com/in/…" required aria-describedby="cv-linkedin-err" />
+          <p class="field-error" id="cv-linkedin-err" aria-live="polite"></p>
+        </div>
+        <div class="field" data-field="note">
+          <label for="cv-note">{t('form.note')}<span class="req" aria-hidden="true">*</span></label>
+          <textarea class="input" id="cv-note" name="note" rows="3" maxlength="3000" required aria-describedby="cv-note-err"></textarea>
+          <p class="field-error" id="cv-note-err" aria-live="polite"></p>
+        </div>
+        <div class="field" data-field="cv">
+          <span class="label" id="cv-file-label">{t('form.cv')}<span class="req" aria-hidden="true">*</span></span>
+          <label class="drop" data-drop for="cv-file">
+            <input class="file-input" id="cv-file" name="cv" type="file" accept="application/pdf,.pdf" required aria-labelledby="cv-file-label" aria-describedby="cv-file-hint cv-file-err" />
+            <Icon name="upload" size={26} class="drop-icon" />
+            <span class="drop-text" data-drop-text>{t('form.cv.drop')}</span>
+            <span class="drop-hint" id="cv-file-hint">{t('form.cv.hint')}</span>
+          </label>
+          <div class="file-chip" data-file-chip hidden>
+            <Icon name="file" size={20} />
+            <span data-file-name></span>
+            <button type="button" class="chip-x" data-file-clear aria-label={t('form.cv.remove')}><Icon name="x" size={16} /></button>
+          </div>
+          <p class="field-error" id="cv-file-err" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="field consent" data-field="consent">
+      <label class="check">
+        <input type="checkbox" name="consent" required aria-describedby="cv-consent-err" />
+        <span>
+          {t('form.gdpr.before')}<a href={routes.privacy[lang]} target="_blank">{t('form.gdpr.link')}</a>{t('form.gdpr.after')}
+        </span>
+      </label>
+      <p class="field-error" id="cv-consent-err" aria-live="polite"></p>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn--lg" type="submit" data-sending={t('form.sending')}>
+        {t('form.cv.submit')} <Icon name="arrow" class="arrow" />
+      </button>
+      <p class="form-status" data-status role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <div class="card form-success" id="cv-sent" tabindex="-1" hidden>
+    <div class="ok"><Icon name="check" size={30} /></div>
+    <h3>{t('form.cv.success.title')}</h3>
+    <p>{t('form.cv.success.text')}</p>
+  </div>
+  <!-- No-JS fallbacks: the API redirects here -->
+  <div class="card form-success nojs" id="cv-ok">
+    <div class="ok"><Icon name="check" size={30} /></div>
+    <h3>{t('form.cv.success.title')}</h3>
+    <p>{t('form.cv.success.text')}</p>
+  </div>
+  <div class="card form-success nojs" id="cv-error">
+    <p>{t('form.error.generic')}</p>
+  </div>
+</div>
+
+<style>
+  .cv-form {
+    padding: clamp(22px, 4vw, 40px);
+  }
+  .consent {
+    margin-top: 22px;
+  }
+  .file-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .drop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 120px;
+    padding: 18px;
+    border: 1.5px dashed var(--line-strong);
+    border-radius: 12px;
+    background: var(--white);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+  .drop[hidden] {
+    display: none;
+  }
+  .drop:hover,
+  .drop[data-over],
+  .drop:focus-within {
+    border-color: var(--orange);
+    background: rgb(235 77 33 / 0.08);
+  }
+  .drop:focus-within {
+    box-shadow: 0 0 0 3px rgb(235 77 33 / 0.25);
+  }
+  .drop :global(.drop-icon) {
+    color: var(--orange);
+  }
+  .drop-text {
+    font-weight: 500;
+  }
+  .drop-hint {
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+  .file-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 8px 14px;
+    border: 1px solid rgb(235 77 33 / 0.5);
+    border-radius: 12px;
+    background: rgb(235 77 33 / 0.1);
+    font-size: 0.9375rem;
+    word-break: break-all;
+  }
+  .file-chip[hidden] {
+    display: none;
+  }
+  .file-chip span {
+    flex: 1;
+  }
+  .chip-x {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .chip-x:hover {
+    background: var(--paper);
+  }
+  .nojs {
+    display: none;
+    margin-top: 16px;
+  }
+  .nojs:target {
+    display: block;
+  }
+  .form-success:focus {
+    outline: none;
+  }
+</style>
+
+<script>
+  import { initForms } from '../scripts/forms';
+
+  document.querySelectorAll<HTMLInputElement>('[data-ts]').forEach((i) => (i.value = String(Date.now())));
+
+  document.querySelectorAll<HTMLElement>('[data-drop]').forEach((drop) => {
+    const input = drop.querySelector<HTMLInputElement>('input[type=file]')!;
+    const field = drop.closest<HTMLElement>('[data-field]')!;
+    const chip = field.querySelector<HTMLElement>('[data-file-chip]')!;
+    const nameOut = field.querySelector<HTMLElement>('[data-file-name]')!;
+    const clear = field.querySelector<HTMLButtonElement>('[data-file-clear]')!;
+
+    const render = () => {
+      const f = input.files?.[0];
+      chip.hidden = !f;
+      drop.hidden = Boolean(f);
+      nameOut.textContent = f ? `${f.name} (${(f.size / 1024 / 1024).toFixed(2)} MB)` : '';
+    };
+    input.addEventListener('change', render);
+    clear.addEventListener('click', () => {
+      input.value = '';
+      render();
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      input.focus();
+    });
+    ['dragenter', 'dragover'].forEach((ev) =>
+      drop.addEventListener(ev, (e) => {
+        e.preventDefault();
+        drop.setAttribute('data-over', '');
+      }),
+    );
+    ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.removeAttribute('data-over')));
+    drop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const files = (e as DragEvent).dataTransfer?.files;
+      if (files?.length) {
+        const dt = new DataTransfer();
+        dt.items.add(files[0]);
+        input.files = dt.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  });
+
+  initForms();
+</script>

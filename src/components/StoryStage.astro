@@ -1,0 +1,360 @@
+---
+import type { Lang } from '../i18n/routes';
+import { stageText } from '../data/story';
+/**
+ * The pinned visual of the home story: a fictional company's systems.
+ * State is driven by data-step (1–5) on .stage, set by StoryChapters. Default (no JS) = final state.
+ */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = stageText[lang];
+const nodes = [
+  { id: 'net', x: 300, y: 240, hub: true },
+  { id: 'web', x: 140, y: 120 },
+  { id: 'api', x: 300, y: 72 },
+  { id: 'mobile', x: 460, y: 120 },
+  { id: 'server', x: 505, y: 255 },
+  { id: 'iot', x: 450, y: 385 },
+  { id: 'wifi', x: 300, y: 425 },
+  { id: 'ws', x: 150, y: 385 },
+  { id: 'users', x: 95, y: 255 },
+];
+const vuln: Record<string, number> = { api: 0, web: 1, server: 2 };
+---
+
+<div class="stage" data-stage data-step="5" aria-hidden="true">
+  <svg class="map" viewBox="0 0 600 480" fill="none">
+    <!-- links -->
+    <g class="links">
+      {nodes.filter((n) => !n.hub).map((n) => <line x1="300" y1="240" x2={n.x} y2={n.y} />)}
+      <line x1="140" y1="120" x2="300" y2="72" />
+      <line x1="300" y1="72" x2="460" y2="120" />
+      <line x1="460" y1="120" x2="505" y2="255" />
+      <line x1="150" y1="385" x2="300" y2="425" />
+      <line x1="300" y1="425" x2="450" y2="385" />
+    </g>
+    <!-- scope boundary (step 2+) -->
+    <rect class="scope" x="52" y="30" width="520" height="262" rx="18" pathLength="100" />
+    <text class="scope-label" x="74" y="22">{s.scope}</text>
+    <!-- scan line (step 3) -->
+    <line class="scan" x1="60" x2="544" y1="34" y2="34" />
+    <!-- nodes -->
+    {
+      nodes.map((n) => (
+        <g class:list={['node', { hub: n.hub, vuln: n.id in vuln }]} data-v={vuln[n.id]} transform={`translate(${n.x} ${n.y})`}>
+          {n.hub && <circle class="pulse" r="26" />}
+          <circle class="dot" r={n.hub ? 22 : 15} />
+          {n.hub && <path class="mark" d="M-9 7 L0 -10 L9 7 Z" />}
+          {n.id in vuln && (
+            <g class="flag" transform="translate(13 -13)">
+              <circle r="10" />
+              <path class="bang" d="M0 -5v5M0 3.5v.5" />
+              <path class="tick" d="M-4 0l3 3 5-6" />
+            </g>
+          )}
+          <text class="name" y={n.hub ? 42 : 34}>
+            {s.nodes[n.id]}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+
+  <div class="report">
+    <div class="report-head">
+      <span>{s.report}</span>
+      <span class="ex">{s.example}</span>
+    </div>
+    <ul>
+      {
+        s.findings.map((f) => (
+          <li>
+            <span class:list={['risk', f.level]}>{f.risk}</span>
+            <span class="fname">{f.name}</span>
+            <span class="ok">✓ {s.fixed}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .stage {
+    --ok: #1d7a52;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+    background-color: var(--white);
+    background-image: radial-gradient(rgb(9 23 39 / 0.13) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    overflow: hidden;
+  }
+  .map {
+    position: absolute;
+    inset: 6% 4% 18%;
+    width: 92%;
+    height: 76%;
+  }
+  .links line {
+    stroke: var(--ink);
+    stroke-opacity: 0.18;
+    stroke-width: 1.2;
+  }
+  .node .dot {
+    fill: var(--white);
+    stroke: var(--ink);
+    stroke-width: 1.6;
+    transition: fill 0.5s, stroke 0.5s;
+  }
+  .node.hub .dot {
+    fill: var(--ink);
+  }
+  .mark {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+  }
+  .name {
+    fill: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 13px;
+    text-anchor: middle;
+  }
+  .pulse {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 1.5;
+    opacity: 0;
+  }
+  .scope {
+    stroke: var(--orange);
+    stroke-width: 1.6;
+    stroke-dasharray: 2 1.4;
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .scope-label {
+    fill: var(--orange-ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .scan {
+    stroke: var(--orange);
+    stroke-width: 2;
+    opacity: 0;
+  }
+  .flag {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.4s;
+  }
+  .flag circle {
+    fill: var(--orange);
+    transition: fill 0.5s;
+  }
+  .flag path {
+    stroke: var(--white);
+    stroke-width: 2;
+    stroke-linecap: round;
+    fill: none;
+  }
+  .flag .tick {
+    opacity: 0;
+  }
+
+  /* Step 1: a message arrives – the hub pulses */
+  .stage[data-step='1'] .pulse {
+    animation: pulse 2s ease-out infinite;
+  }
+  /* Step 2+: scope boundary */
+  .stage:is([data-step='2'], [data-step='3'], [data-step='4'], [data-step='5']) :is(.scope, .scope-label) {
+    opacity: 1;
+  }
+  .stage[data-step='2'] .scope {
+    animation: dash 6s linear infinite;
+  }
+  /* Step 3: scan sweeps, vulnerable nodes light up */
+  .stage[data-step='3'] .scan {
+    animation: sweep 2.6s ease-in-out infinite;
+  }
+  .stage:is([data-step='3'], [data-step='4']) .vuln .dot {
+    fill: #fde3d9;
+    stroke: var(--orange);
+  }
+  .stage:is([data-step='3'], [data-step='4'], [data-step='5']) .flag {
+    opacity: 1;
+  }
+  .stage[data-step='3'] .flag {
+    animation: pop 0.5s var(--ease) both;
+  }
+  .stage[data-step='3'] [data-v='1'] .flag {
+    animation-delay: 0.5s;
+  }
+  .stage[data-step='3'] [data-v='2'] .flag {
+    animation-delay: 1s;
+  }
+  /* Step 5: fixed */
+  .stage[data-step='5'] .flag circle {
+    fill: var(--ok);
+  }
+  .stage[data-step='5'] .flag .bang {
+    opacity: 0;
+  }
+  .stage[data-step='5'] .flag .tick {
+    opacity: 1;
+  }
+  .stage[data-step='5'] .vuln .dot {
+    stroke: var(--ok);
+  }
+
+  /* Report card (step 4+) */
+  .report {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 5%;
+    padding: 14px 16px;
+    border: 1px solid var(--ink);
+    border-radius: var(--r-s);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.5s,
+      transform 0.6s var(--ease);
+  }
+  .stage:is([data-step='4'], [data-step='5']) .report {
+    opacity: 1;
+    transform: none;
+  }
+  .report-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .ex {
+    color: var(--orange-ink);
+  }
+  .report ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .report li {
+    display: grid;
+    grid-template-columns: 78px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 0.875rem;
+  }
+  .risk {
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--white);
+  }
+  .risk.crit {
+    background: #a3241a;
+  }
+  .risk.high {
+    background: var(--orange-ink);
+  }
+  .risk.med {
+    background: #8a6d1b;
+  }
+  .ok {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--ok);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .stage[data-step='5'] .ok {
+    opacity: 1;
+  }
+  .stage[data-step='5'] .fname {
+    text-decoration: line-through;
+    text-decoration-color: rgb(9 23 39 / 0.4);
+    color: var(--ink-3);
+  }
+
+  @keyframes pulse {
+    from {
+      r: 22;
+      opacity: 0.9;
+    }
+    to {
+      r: 70;
+      opacity: 0;
+    }
+  }
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+  @keyframes sweep {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    10%,
+    85% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(255px);
+      opacity: 0;
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.2);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @media (max-width: 860px) {
+    .map {
+      inset: 2% 2% 30%;
+      width: 96%;
+      height: 68%;
+    }
+    .name {
+      font-size: 15px;
+    }
+    .report {
+      left: 3%;
+      right: 3%;
+      bottom: 3%;
+      padding: 8px 10px;
+    }
+    .report li {
+      grid-template-columns: 64px 1fr auto;
+      padding: 3px 0;
+      font-size: 0.75rem;
+    }
+  }
+</style>

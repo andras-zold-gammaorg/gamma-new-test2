@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base lang="hu" title="Az oldal nem található – Page not found" description="A keresett oldal nem található." alternates={{ hu: '/', en: '/en/' }} noindex>
+  <section class="section nf">
+    <div class="wrap wrap--narrow">
+      <p class="code">404</p>
+      <h1>Az oldal nem található</h1>
+      <p class="sub">Page not found – the page you are looking for does not exist or has moved.</p>
+      <div class="actions">
+        <a class="btn btn--lg" href="/">Vissza a főoldalra <Icon name="arrow" class="arrow" /></a>
+        <a class="btn btn--ghost btn--lg" href="/en/">Go to the homepage</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { text-align: center; min-height: 60vh; display: grid; place-items: center; }
+  .code { margin: 0; font-size: clamp(4rem, 12vw, 8rem); font-weight: 700; line-height: 1; color: var(--orange); text-align: center; }
+  .sub { color: var(--text-muted); text-align: center; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+</style>

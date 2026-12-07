@@ -1,0 +1,328 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { routes, serviceUrl, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { getService, getServices, type Service, type ServiceSection } from '../data/services';
+
+interface Props {
+  lang: Lang;
+  service: Service;
+}
+const { lang, service: s } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+const other: Lang = hu ? 'en' : 'hu';
+const otherSvc = getService(other, s.id)!;
+const alternates = { [lang]: serviceUrl(lang, s.slug), [other]: serviceUrl(other, otherSvc.slug) } as Record<Lang, string>;
+const quoteHref = `${routes.quote[lang]}?service=${s.id}`;
+
+const all = getServices(lang);
+const idx = all.findIndex((x) => x.id === s.id);
+const num = String(idx + 1).padStart(2, '0');
+const prev = all[(idx - 1 + all.length) % all.length];
+const next = all[(idx + 1) % all.length];
+
+// Mini story: map the existing sections into 4 chapters (presentation only)
+const isGet = (x: ServiceSection) => /Mit nyújt|Mit kap|Eredmény|Amit kapsz|eredménydokumentáció|What you get|^Result|result documentation/i.test(x.title ?? '');
+const isWho = (x: ServiceSection) => /Kinek|Who is it/i.test(x.title ?? '');
+const isWhy = (x: ServiceSection) => /Miért|^Why/i.test(x.title ?? '');
+const chapters = [
+  { id: 'vizsgalat', title: hu ? 'Mit vizsgálunk?' : 'What we test', intro: true, secs: s.sections.filter((x) => !isGet(x) && !isWho(x) && !isWhy(x)) },
+  { id: 'eredmeny', title: hu ? 'Mit kapsz?' : 'What you get', secs: s.sections.filter(isGet) },
+  { id: 'kinek', title: hu ? 'Kinek ajánljuk?' : 'Who it is for', secs: s.sections.filter(isWho) },
+  { id: 'kovetkezo', title: hu ? 'Következő lépés' : 'Next step', secs: s.sections.filter(isWhy), cta: true },
+].filter((c) => c.intro || c.cta || c.secs.length);
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.title,
+  description: s.seoDescription,
+  serviceType: 'IT security',
+  provider: { '@type': 'Organization', name: 'Gammaorg Zrt.' },
+  areaServed: { '@type': 'Country', name: 'Hungary' },
+};
+---
+
+<Base lang={lang} title={s.seoTitle} description={s.seoDescription} alternates={alternates} current="services" jsonLd={[serviceLd]}>
+  <PageHero
+    size="l"
+    label={`IT Security ${num} / ${String(all.length).padStart(2, '0')}`}
+    title={s.title}
+    lead={s.lead}
+    crumbs={[
+      { label: t('nav.services'), href: routes.services[lang] },
+      { label: 'IT Security', href: routes.itsec[lang] },
+      { label: s.title },
+    ]}
+  />
+
+  <div class="wrap layout" data-svc-story>
+    <aside class="aside">
+      <nav aria-label={hu ? 'Fejezetek' : 'Chapters'}>
+        <ol class="toc">
+          {
+            chapters.map((c, i) => (
+              <li>
+                <a href={`#${c.id}`} data-toc={c.id}>
+                  <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+                  {c.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <div class="cta-box">
+        <p>{hu ? 'Kérdésed van ezzel a vizsgálattal kapcsolatban?' : 'Questions about this assessment?'}</p>
+        <a class="btn btn--accent" href={quoteHref}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
+      </div>
+    </aside>
+
+    <article class="content">
+      {
+        chapters.map((c, i) => (
+          <section class="chapter" id={c.id} data-chapter={c.title}>
+            <p class="label">
+              {String(i + 1).padStart(2, '0')} — {c.title}
+            </p>
+            {c.intro && (
+              <div class="intro">
+                {s.intro.map((p) => (
+                  <p>{p}</p>
+                ))}
+              </div>
+            )}
+            {c.secs.map((sec) => (
+              <div class="block">
+                {sec.title && c.id !== 'kinek' && <h2>{sec.title}</h2>}
+                {sec.text?.map((p) => <p>{p}</p>)}
+                {sec.items && sec.items.length > 0 && (
+                  <ul class="list">
+                    {sec.items.map((it) => (
+                      <li>{it}</li>
+                    ))}
+                  </ul>
+                )}
+                {sec.after?.map((p) => <p>{p}</p>)}
+              </div>
+            ))}
+            {c.cta && (
+              <div class="cta">
+                {!c.secs.length && (
+                  <p class="cta-text">
+                    {hu
+                      ? 'Írd le röviden, mit szeretnél vizsgáltatni – szakembereink egyeztetik veled a módszert és a terjedelmet.'
+                      : 'Briefly describe what you would like to have tested – our experts will agree the method and scope with you.'}
+                  </p>
+                )}
+                <a class="btn btn--accent btn--lg" href={quoteHref}>
+                  {s.cta} <Icon name="arrow" class="arrow" />
+                </a>
+              </div>
+            )}
+          </section>
+        ))
+      }
+    </article>
+  </div>
+
+  <div class="wrap">
+    <nav class="pager" aria-label={hu ? 'További szolgáltatások' : 'More services'}>
+      <a href={serviceUrl(lang, prev.slug)} class="pg">
+        <small class="mono">← {t('common.prev')}</small>
+        <span>{prev.title}</span>
+      </a>
+      <a href={serviceUrl(lang, next.slug)} class="pg pg--next">
+        <small class="mono">{t('common.next')} →</small>
+        <span>{next.title}</span>
+      </a>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 40px clamp(24px, 5vw, 80px);
+    align-items: start;
+    padding-top: clamp(40px, 5vw, 72px);
+  }
+  .aside {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .toc {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+  .toc a {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    min-height: 56px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-3);
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      color 0.25s,
+      padding 0.3s var(--ease);
+  }
+  .toc a .mono {
+    color: var(--ink-3);
+    font-size: 0.9375rem;
+  }
+  .toc a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+  .toc a:hover,
+  .toc a.on {
+    color: var(--ink);
+    padding-left: 6px;
+  }
+  .toc a.on .mono {
+    color: var(--orange-ink);
+  }
+  .toc a.on::after {
+    transform: none;
+  }
+  .cta-box {
+    padding: 24px;
+    border-radius: var(--r);
+    background: var(--navy);
+    color: var(--white);
+  }
+  .cta-box p {
+    color: var(--on-navy-2);
+  }
+  .content {
+    max-width: 72ch;
+  }
+  .chapter {
+    padding-bottom: clamp(48px, 6vw, 88px);
+    scroll-margin-top: calc(var(--header-h) + 24px);
+  }
+  .chapter + .chapter {
+    padding-top: clamp(32px, 4vw, 56px);
+    border-top: 1px solid var(--ink);
+  }
+  .intro p:first-child {
+    font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .intro p {
+    color: var(--ink-2);
+  }
+  .block {
+    margin-top: 32px;
+  }
+  .block h2 {
+    font-size: 1.375rem;
+    letter-spacing: -0.01em;
+  }
+  .block p {
+    color: var(--ink-2);
+  }
+  .cta {
+    margin-top: 24px;
+  }
+  .cta-text {
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+  .cta .btn {
+    white-space: normal;
+    max-width: 100%;
+    text-align: left;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: clamp(24px, 4vw, 56px) 0 clamp(64px, 8vw, 112px);
+    border-top: 1px solid var(--ink);
+  }
+  .pg {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 24px 8px 0;
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .pg small {
+    color: var(--ink-3);
+    font-size: 0.9375rem;
+    font-weight: 400;
+  }
+  .pg:hover {
+    color: var(--orange-ink);
+  }
+  .pg--next {
+    align-items: flex-end;
+    text-align: right;
+    padding: 24px 0 8px 24px;
+    border-left: 1px solid var(--rule);
+  }
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .aside {
+      position: static;
+    }
+    .toc a {
+      min-height: 48px;
+      font-size: 1rem;
+    }
+  }
+  @media (max-width: 600px) {
+    .pager {
+      grid-template-columns: 1fr;
+    }
+    .pg--next {
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+      padding-left: 0;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-svc-story]').forEach((root) => {
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) links.forEach((l) => l.classList.toggle('on', l.dataset.toc === e.target.id));
+        }),
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    root.querySelectorAll('section[data-chapter]').forEach((s) => io.observe(s));
+  });
+</script>

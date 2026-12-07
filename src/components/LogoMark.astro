@@ -1,0 +1,32 @@
+---
+/** Gammaorg triangle mark – taken from the current gammaorg.hu site (also saved as src/assets/brand/logo-mark.svg). */
+interface Props {
+  size?: number | string;
+  class?: string;
+  title?: string;
+  color?: string;
+}
+const { size = 40, class: cls, title, color = '#eb4d21' } = Astro.props;
+---
+
+<svg
+  class={cls}
+  width={size}
+  height={typeof size === 'number' ? Math.round((size * 146) / 169) : size}
+  viewBox="0 0 169 146"
+  xmlns="http://www.w3.org/2000/svg"
+  style={`color:${color}`}
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+>
+  <path d="M90.5378 145.992H102.104L87.6728 130.383L78.2899 132.268L90.5378 145.992Z" fill="currentColor"></path>
+  <path d="M70.9509 145.992H82.5257L71.6405 133.988L61.9374 135.881L70.9509 145.992Z" fill="currentColor"></path>
+  <path d="M124.893 66.564L118.72 56.7974L113.203 77.3057L119.803 84.221L124.893 66.564Z" fill="currentColor"></path>
+  <path d="M135.343 83.0985L129.17 73.3236L124.802 88.9159L131.583 96.0934L135.343 83.0985Z" fill="currentColor"></path>
+  <path d="M39.6662 77.15L33.8378 87.1297L54.6149 82.5413L57.7097 73.5039L39.6662 77.15Z" fill="currentColor"></path>
+  <path d="M49.5335 60.2632L43.7051 70.2429L59.5732 66.8999L62.824 57.5839L49.5335 60.2632Z" fill="currentColor"></path>
+  <path d="M63.2919 112.39L52.6776 115.168L86.1705 0L115.132 52.5449L109.049 73.4547L101.472 65.7774L104.994 53.6674L88.8713 24.4166L63.2919 112.39Z" fill="currentColor"></path>
+  <path d="M169 146L108.926 144.763L93.7393 128.966L104.272 126.344L113.022 135.447L146.458 136.135L82.9854 70.1036L86.0556 59.7224L169 146Z" fill="currentColor"></path>
+  <path d="M0 145.992L31.1124 94.6841L52.7104 89.5877L49.4186 99.8706L37.146 102.886L19.8331 131.44L109.772 109.367L116.667 117.356L0 145.992Z" fill="currentColor"></path>
+</svg>

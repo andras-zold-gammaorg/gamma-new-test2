@@ -1,0 +1,78 @@
+---
+/** Inner page opener: mono chapter line (breadcrumb), oversized full-width title, lead at reading width. */
+interface Props {
+  title: string;
+  lead?: string;
+  label?: string;
+  crumbs?: { label: string; href?: string }[];
+  size?: 'xl' | 'l';
+}
+const { title, lead, label, crumbs, size = 'xl' } = Astro.props;
+---
+
+<section class:list={['phero', `phero--${size}`]}>
+  <div class="wrap">
+    <div class="top">
+      {
+        crumbs && crumbs.length > 0 ? (
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              {crumbs.map((c) => (
+                <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+              ))}
+            </ol>
+          </nav>
+        ) : (
+          <span />
+        )
+      }
+      {label && <p class="label">{label}</p>}
+    </div>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .phero {
+    padding-block: clamp(40px, 6vw, 88px) clamp(40px, 5vw, 72px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 24px;
+    padding-bottom: 18px;
+    margin-bottom: clamp(28px, 4vw, 56px);
+    border-bottom: 1px solid var(--ink);
+  }
+  .top :global(.breadcrumb),
+  .top .label {
+    margin: 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 1.3rem + 5.4vw, 6.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    max-width: 18ch;
+  }
+  .phero--l h1 {
+    font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.5rem);
+    line-height: 1.02;
+    max-width: 22ch;
+  }
+  .lead {
+    max-width: 60ch;
+    margin: clamp(24px, 3vw, 40px) 0 0 auto;
+    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  }
+  @media (max-width: 860px) {
+    .lead {
+      margin-left: 0;
+    }
+  }
+</style>

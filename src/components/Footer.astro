@@ -1,0 +1,203 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { routes, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { contact, offices } from '../data/contact';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const intro =
+  lang === 'hu'
+    ? 'A Gammaorg Zrt. 2019 óta segíti a vállalatok biztonságos működését. Fő profilunk az IT biztonság: etikus hackelés, penetrációs tesztelés, IT biztonsági tanácsadás és egyedi szoftverfejlesztés.'
+    : 'Since 2019, Gammaorg Zrt. has been helping companies operate securely. Our core focus is IT security: ethical hacking, penetration testing, IT security consulting and custom software development.';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="brand">
+      <Logo tone="light" href={routes.home[lang]} label={t('site.name')} />
+      <p>{intro}</p>
+      <div class="social">
+        <a href={contact.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn – Gammaorg Zrt.">
+          <Icon name="linkedin" size={20} />
+        </a>
+        <a href={contact.youtube} target="_blank" rel="noopener" aria-label={`YouTube – ${t('footer.video')}`}>
+          <Icon name="youtube" size={20} />
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="f-title">{t('footer.contact')}</h2>
+      <ul class="f-list">
+        <li>
+          <a href={contact.phoneHref}><Icon name="phone" size={18} />{contact.phone}</a>
+        </li>
+        <li>
+          <a href={`mailto:${contact.email}`}><Icon name="mail" size={18} />{contact.email}</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="f-title">{t('footer.offices')}</h2>
+      <ul class="f-list">
+        {
+          offices.map((o) => (
+            <li>
+              <a href={`${routes.contact[lang]}#${o.id}`}>
+                <Icon name="pin" size={18} />
+                <span>{o.address[lang]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="f-title">{t('footer.links')}</h2>
+      <ul class="f-list">
+        <li><a href={routes.services[lang]}>{t('nav.services')}</a></li>
+        <li><a href={routes.careers[lang]}>{t('nav.careers')}</a></li>
+        <li><a href={routes.blog[lang]}>{t('nav.blog')}</a></li>
+        <li><a href={routes.quote[lang]}>{t('nav.quote')}</a></li>
+        <li><a href={contact.youtube} target="_blank" rel="noopener">{t('footer.video')}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap bottom">
+    <p>© {year} {contact.company} {t('footer.rights')}</p>
+    <ul>
+      <li><a href={routes.privacy[lang]}>{t('footer.privacy')}</a></li>
+      <li><a href={routes.legal[lang]}>{t('footer.legal')}</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    padding-top: clamp(64px, 8vw, 104px);
+    background: var(--navy);
+    color: var(--on-navy);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.1fr 0.9fr;
+    gap: 40px;
+  }
+  .brand p {
+    max-width: 380px;
+    margin-top: 20px;
+    color: var(--on-navy-2);
+    font-size: 0.9375rem;
+  }
+  .social {
+    display: flex;
+    gap: 8px;
+  }
+  .social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--on-navy-rule);
+    border-radius: var(--r-s);
+    color: var(--white);
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .social a:hover {
+    border-color: var(--orange);
+    background: var(--orange);
+  }
+  .f-title {
+    margin: 12px 0 18px;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+  .f-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .f-list li {
+    margin-bottom: 2px;
+  }
+  .f-list a {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 40px;
+    padding: 8px 0;
+    color: var(--on-navy-2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .f-list a :global(svg) {
+    flex: none;
+    margin-top: 1px;
+    color: var(--orange);
+  }
+  .f-list a:hover {
+    color: var(--white);
+  }
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: 56px;
+    padding-block: 20px;
+    border-top: 1px solid var(--on-navy-rule);
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    color: var(--on-navy-2);
+  }
+  .bottom p {
+    margin: 0;
+  }
+  .bottom ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--on-navy-2);
+    text-decoration: none;
+  }
+  .bottom a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

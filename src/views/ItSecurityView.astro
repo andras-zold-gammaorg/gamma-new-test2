@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import ServiceIndex from '../components/ServiceIndex.astro';
+import { alt, routes, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+---
+
+<Base
+  lang={lang}
+  title={hu ? 'IT Security szolgáltatások – penetrációs tesztelés, etikus hackelés' : 'IT security services – penetration testing, ethical hacking'}
+  description={hu
+    ? 'Sérülékenységvizsgálat, penetrációs tesztelés, etikus hackelés és IT biztonsági tanácsadás: 15 IT security szolgáltatásunk a vállalati rendszerek, hálózatok és adatok védelméért.'
+    : 'Vulnerability assessment, penetration testing, ethical hacking and IT security consulting: our 15 IT security services protecting corporate systems, networks and data.'}
+  keywords={hu
+    ? 'IT security, sérülékenységvizsgálat, penetrációs tesztelés, etikus hackelés, IT biztonsági tanácsadás, Red Teaming, webalkalmazás biztonsági tesztelés'
+    : 'IT security, vulnerability assessment, penetration testing, ethical hacking, IT security consulting, red teaming'}
+  alternates={alt('itsec')}
+  current="services"
+>
+  <PageHero
+    title="IT Security"
+    crumbs={[{ label: t('nav.services'), href: routes.services[lang] }, { label: 'IT Security' }]}
+    lead={hu
+      ? 'A Gammaorg IT security szolgáltatásaival segít a vállalatok informatikai rendszereinek, hálózatainak és adatainak védelmében. Sérülékenységvizsgálattal, penetrációs teszteléssel, etikus hackeléssel és információbiztonsági tanácsadással tárjuk fel a kockázatokat, és támogatjuk a biztonságosabb IT-környezet kialakítását.'
+      : 'With its IT security services, Gammaorg helps protect companies’ IT systems, networks and data. Through vulnerability assessment, penetration testing, ethical hacking and information security consulting, we uncover risks and support building a more secure IT environment.'}
+  />
+
+  <section class="section section--tight" aria-label={hu ? 'IT Security szolgáltatások' : 'IT security services'}>
+    <div class="wrap">
+      <ServiceIndex lang={lang} />
+      <div class="more">
+        <p class="mono">{hu ? 'Nem találod, amit keresel?' : 'Can’t find what you need?'}</p>
+        <a class="btn btn--accent btn--lg" href={routes.quote[lang]}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .svc {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .svc li {
+    display: flex;
+  }
+  .svc-row {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    flex: 1;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    min-height: 76px;
+    padding: 16px 18px;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-s);
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: color 0.35s var(--ease), border-color 0.35s;
+  }
+  .svc-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ink);
+    transform: translateX(-101%);
+    transition: transform 0.4s var(--ease);
+  }
+  .svc-row:hover {
+    color: var(--white);
+    border-color: var(--ink);
+  }
+  .svc-row:hover::before {
+    transform: none;
+  }
+  .n {
+    color: var(--orange-ink);
+    font-size: 1.0625rem;
+    transition: color 0.35s;
+  }
+  .svc-row:hover .n {
+    color: var(--orange);
+  }
+  .svc-row :global(.arr) {
+    color: var(--orange);
+    transition: transform 0.35s var(--ease);
+  }
+  .svc-row:hover :global(.arr) {
+    transform: translateX(4px);
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+  }
+  .more p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 1.125rem;
+  }
+  @media (max-width: 1000px) {
+    .svc {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .svc {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

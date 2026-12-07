@@ -1,0 +1,10 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import BlogListView from '../../../views/BlogListView.astro';
+import { getPosts, PAGE_SIZE, type Post } from '../../../lib/blog';
+
+export const getStaticPaths = (async ({ paginate }) => paginate(await getPosts('en'), { pageSize: PAGE_SIZE })) satisfies GetStaticPaths;
+const { page } = Astro.props as { page: Page<Post> };
+---
+
+<BlogListView lang="en" page={page} />

@@ -1,0 +1,37 @@
+---
+import LogoMark from './LogoMark.astro';
+import wordmarkLight from '../assets/brand/wordmark.svg';
+import wordmarkNavy from '../assets/brand/wordmark-navy.svg';
+interface Props {
+  href: string;
+  label: string;
+  /** 'dark' = navy wordmark for light backgrounds, 'light' = white wordmark for navy backgrounds */
+  tone?: 'dark' | 'light';
+}
+const { href, label, tone = 'dark' } = Astro.props;
+const wordmark = tone === 'dark' ? wordmarkNavy : wordmarkLight;
+---
+
+<a class="logo" href={href} aria-label={label}>
+  <LogoMark size={34} />
+  <img class="wordmark" src={wordmark.src} width="150" height="17" alt="" />
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .wordmark {
+    width: 146px;
+    height: auto;
+  }
+  @media (max-width: 380px) {
+    .wordmark {
+      width: 120px;
+    }
+  }
+</style>

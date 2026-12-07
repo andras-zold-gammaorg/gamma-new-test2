@@ -1,0 +1,465 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { routes, type Lang, type Alternates } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  alternates: Alternates;
+  current?: 'about' | 'services' | 'careers' | 'blog' | 'contact' | 'quote';
+}
+const { lang, alternates, current } = Astro.props;
+const t = useT(lang);
+const other: Lang = lang === 'hu' ? 'en' : 'hu';
+
+type Item = { id: NonNullable<Props['current']>; label: string; href: string; children?: { label: string; href: string }[] };
+const home = routes.home[lang];
+const svc = routes.services[lang];
+const car = routes.careers[lang];
+const con = routes.contact[lang];
+const items: Item[] = [
+  {
+    id: 'about',
+    label: t('nav.about'),
+    href: home,
+    children: [
+      { label: t('nav.about.about'), href: `${home}#rolunk` },
+      { label: t('nav.about.certs'), href: `${home}#kepesitesek` },
+      { label: t('nav.about.partners'), href: `${home}#partnerek` },
+      { label: t('nav.about.leaders'), href: `${home}#vezetoink` },
+      { label: t('nav.about.faq'), href: `${home}#gyik` },
+    ],
+  },
+  {
+    id: 'services',
+    label: t('nav.services'),
+    href: svc,
+    children: [
+      { label: 'IT Security', href: routes.itsec[lang] },
+      { label: 'Research', href: routes.research[lang] },
+      { label: 'Software', href: routes.software[lang] },
+      { label: 'Recruitment', href: routes.recruitment[lang] },
+      { label: t('nav.services.faq'), href: `${svc}#gyik` },
+    ],
+  },
+  {
+    id: 'careers',
+    label: t('nav.careers'),
+    href: car,
+    children: [
+      { label: t('nav.careers.join'), href: `${car}#csatlakozz` },
+      { label: t('nav.careers.projects'), href: `${car}#projektek` },
+      { label: t('nav.careers.why'), href: `${car}#miert-mi` },
+      { label: t('nav.careers.offer'), href: `${car}#amit-kinalunk` },
+      { label: t('nav.careers.quotes'), href: `${car}#velemenyek` },
+      { label: t('nav.careers.process'), href: `${car}#kivalasztas` },
+      { label: t('nav.careers.jobs'), href: `${car}#poziciok` },
+      { label: t('nav.careers.cv'), href: `${car}#cv` },
+      { label: t('nav.careers.contact'), href: `${car}#kapcsolat` },
+    ],
+  },
+  { id: 'blog', label: t('nav.blog'), href: routes.blog[lang] },
+  {
+    id: 'contact',
+    label: t('nav.contact'),
+    href: con,
+    children: [
+      { label: t('nav.contact.bp'), href: `${con}#budapest` },
+      { label: t('nav.contact.szeged'), href: `${con}#szeged` },
+    ],
+  },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <Logo tone="dark" href={home} label={`${t('site.name')} – ${t('nav.about')}`} />
+
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger>
+      <Icon name="menu" size={24} class="i-open" />
+      <Icon name="x" size={24} class="i-close" />
+      <span class="sr-only" data-label-open={t('nav.open')} data-label-close={t('nav.close')}>{t('nav.open')}</span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label={t('nav.label')} data-nav>
+      <ul class="menu">
+        {
+          items.map((item) => (
+            <li class:list={['menu-item', { 'has-sub': item.children }]} data-item>
+              <a class="menu-link" href={item.href} aria-current={current === item.id ? 'page' : undefined}>
+                {item.label}
+              </a>
+              {item.children && (
+                <>
+                  <button class="sub-toggle" type="button" aria-expanded="false" data-sub-toggle>
+                    <Icon name="chevron" size={16} />
+                    <span class="sr-only">
+                      {item.label} {t('nav.submenu')}
+                    </span>
+                  </button>
+                  <ul class="submenu">
+                    {item.children.map((c) => (
+                      <li>
+                        <a href={c.href}>{c.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn--accent quote-btn" href={routes.quote[lang]} aria-current={current === 'quote' ? 'page' : undefined}>
+          {t('nav.quote')}
+        </a>
+        <a class="lang" href={alternates[other]} hreflang={other} lang={other} aria-label={t('lang.switch.label')}>
+          <Icon name="globe" size={18} />
+          <span>{t('lang.switch.short')}</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: rgb(245 243 238 / 0.86);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid var(--rule);
+    transition: background-color 0.3s;
+  }
+  .site-header[data-scrolled] {
+    background: rgb(255 255 255 / 0.92);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 100%;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .menu {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .menu-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .menu-link::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
+  }
+  .menu-link:hover::after,
+  .menu-link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .has-sub .menu-link {
+    padding-right: 2px;
+  }
+  .has-sub .menu-link::after {
+    right: 2px;
+  }
+  .sub-toggle {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-3);
+    cursor: pointer;
+  }
+  .sub-toggle :global(svg) {
+    transition: transform 0.2s;
+  }
+  .submenu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 280px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition:
+      opacity 0.2s,
+      transform 0.25s var(--ease),
+      visibility 0.2s;
+  }
+  .submenu::before {
+    content: '';
+    position: absolute;
+    inset: -14px 0 auto;
+    height: 14px;
+  }
+  .submenu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: var(--r-s);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    text-decoration: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      padding 0.2s var(--ease);
+  }
+  .submenu a:hover {
+    background: var(--paper);
+    color: var(--ink);
+    padding-left: 16px;
+  }
+  @media (hover: hover) and (min-width: 1101px) {
+    .menu-item:hover .submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+  }
+  .menu-item[data-open] .submenu,
+  .menu-item:focus-within .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .menu-item[data-open] .sub-toggle :global(svg) {
+    transform: rotate(180deg);
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .quote-btn {
+    min-height: 42px;
+    padding: 0.55em 1.15em;
+    font-size: 0.9375rem;
+  }
+  .lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--rule-2);
+    border-radius: var(--r-s);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .lang:hover {
+    border-color: var(--ink);
+  }
+  .burger {
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--rule-2);
+    border-radius: var(--r-s);
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .burger :global(.i-close) {
+    display: none;
+  }
+  .burger[aria-expanded='true'] :global(.i-close) {
+    display: block;
+  }
+  .burger[aria-expanded='true'] :global(.i-open) {
+    display: none;
+  }
+
+  @media (max-width: 1100px) {
+    .burger {
+      display: grid;
+    }
+    .nav {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px var(--gutter) 32px;
+      overflow-y: auto;
+      background: var(--paper);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition:
+        opacity 0.25s,
+        transform 0.25s var(--ease),
+        visibility 0.25s;
+    }
+    .nav[data-open] {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+    .menu {
+      flex-direction: column;
+      gap: 0;
+    }
+    .menu-item {
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--rule);
+    }
+    .menu-link {
+      flex: 1;
+      min-height: 60px;
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .menu-link::after {
+      display: none;
+    }
+    .sub-toggle {
+      width: 52px;
+      height: 60px;
+    }
+    .submenu {
+      position: static;
+      flex-basis: 100%;
+      display: none;
+      min-width: 0;
+      margin: 0 0 12px;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+    .menu-item[data-open] .submenu {
+      display: block;
+    }
+    .menu-item:focus-within:not([data-open]) .submenu {
+      display: none;
+    }
+    .submenu a {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .nav-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .quote-btn,
+    .lang {
+      justify-content: center;
+      min-height: 52px;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+
+  const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setMenu = (open: boolean) => {
+    if (!burger || !nav) return;
+    burger.setAttribute('aria-expanded', String(open));
+    nav.toggleAttribute('data-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    const label = burger.querySelector<HTMLElement>('.sr-only');
+    if (label) label.textContent = (open ? label.dataset.labelClose : label.dataset.labelOpen) ?? '';
+  };
+  burger?.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+
+  document.querySelectorAll<HTMLButtonElement>('[data-sub-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest<HTMLElement>('[data-item]');
+      const open = !item?.hasAttribute('data-open');
+      document.querySelectorAll('[data-item][data-open]').forEach((el) => {
+        if (el !== item) {
+          el.removeAttribute('data-open');
+          el.querySelector('[data-sub-toggle]')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+      item?.toggleAttribute('data-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  // Close menus after following an in-page link, on Escape and on outside click
+  nav?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) {
+      setMenu(false);
+      document.querySelectorAll('[data-item][data-open]').forEach((el) => el.removeAttribute('data-open'));
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('[data-item][data-open]').forEach((el) => el.removeAttribute('data-open'));
+    if (burger?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      burger.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('[data-item]'))
+      document.querySelectorAll('[data-item][data-open]').forEach((el) => {
+        el.removeAttribute('data-open');
+        el.querySelector('[data-sub-toggle]')?.setAttribute('aria-expanded', 'false');
+      });
+  });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', (m) => m.matches && setMenu(false));
+</script>

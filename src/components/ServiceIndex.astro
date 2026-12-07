@@ -1,0 +1,204 @@
+---
+import Icon from './Icon.astro';
+import { serviceUrl, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { getServices } from '../data/services';
+/**
+ * Typographic index of the 15 IT security services. Hover/focus a row → preview panel
+ * (lead + first "who is it for" line). On small screens the lead shows under each title.
+ */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+const services = getServices(lang).map((s) => {
+  const who = s.sections.find((x) => /Kinek|Who is it/i.test(x.title ?? ''));
+  return { ...s, who: who?.items?.[0] };
+});
+---
+
+<div class="sindex" data-sindex>
+  <ol class="rows">
+    {
+      services.map((s, i) => (
+        <li>
+          <a class="row" href={serviceUrl(lang, s.slug)} data-i={i}>
+            <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
+            <span class="t">{s.title}</span>
+            <Icon name="arrow" size={20} class="arr" />
+            <span class="m-lead">{s.lead}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  <aside class="preview" aria-hidden="true">
+    {
+      services.map((s, i) => (
+        <div class:list={['card', 'pv', { on: i === 0 }]} data-pv={i}>
+          <p class="label">{String(i + 1).padStart(2, '0')} — IT Security</p>
+          <p class="pv-title">{s.title}</p>
+          <p class="pv-lead">{s.lead}</p>
+          {s.who && (
+            <p class="pv-who">
+              <span class="mono">{hu ? 'Kinek?' : 'For whom?'}</span> {s.who}
+            </p>
+          )}
+          <span class="pv-more">
+            {t('common.details')} <Icon name="arrow" size={18} />
+          </span>
+        </div>
+      ))
+    }
+  </aside>
+</div>
+
+<style>
+  .sindex {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: baseline;
+    gap: 6px 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      padding 0.35s var(--ease),
+      color 0.2s;
+  }
+  .n {
+    color: var(--orange-ink);
+  }
+  .t {
+    font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .row :global(.arr) {
+    align-self: center;
+    color: var(--orange);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity 0.25s,
+      transform 0.35s var(--ease);
+  }
+  .row:hover,
+  .row:focus-visible,
+  .row.on {
+    padding-left: 14px;
+  }
+  .row:hover :global(.arr),
+  .row:focus-visible :global(.arr),
+  .row.on :global(.arr) {
+    opacity: 1;
+    transform: none;
+  }
+  .m-lead {
+    display: none;
+  }
+  .preview {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+    display: grid;
+  }
+  .pv {
+    grid-area: 1 / 1;
+    padding: clamp(24px, 3vw, 36px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+      opacity 0.3s,
+      transform 0.35s var(--ease),
+      visibility 0.3s;
+  }
+  .pv.on {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .pv-title {
+    margin-bottom: 12px;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .pv-lead {
+    color: var(--ink-2);
+    font-size: 1.0625rem;
+  }
+  .pv-who {
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  .pv-who .mono {
+    color: var(--orange-ink);
+    margin-right: 4px;
+  }
+  .pv-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+  }
+  @media (max-width: 900px) {
+    .sindex {
+      grid-template-columns: 1fr;
+    }
+    .preview {
+      display: none;
+    }
+    .m-lead {
+      display: block;
+      grid-column: 2 / 4;
+      color: var(--ink-2);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .row :global(.arr) {
+      opacity: 1;
+      transform: none;
+    }
+    .row:hover,
+    .row.on {
+      padding-left: 0;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sindex]').forEach((root) => {
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-i]')];
+    const pvs = [...root.querySelectorAll<HTMLElement>('[data-pv]')];
+    const show = (i: number) => {
+      pvs.forEach((p, k) => p.classList.toggle('on', k === i));
+      rows.forEach((r, k) => r.classList.toggle('on', k === i));
+    };
+    rows.forEach((r) => {
+      const i = Number(r.dataset.i);
+      r.addEventListener('mouseenter', () => show(i));
+      r.addEventListener('focus', () => show(i));
+    });
+    show(0);
+  });
+</script>

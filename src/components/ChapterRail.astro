@@ -1,0 +1,137 @@
+---
+/**
+ * Sticky chapter navigation for long pages (desktop ≥ 1180px). Reads every section[data-chapter]
+ * on the page (label = data-chapter), lists them with numbers and a progress line, highlights the active one.
+ */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<nav class="rail" aria-label={label} data-rail hidden>
+  <ol data-rail-list></ol>
+</nav>
+
+<style>
+  .rail {
+    position: fixed;
+    left: 18px;
+    top: 50%;
+    z-index: 40;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .rail.show {
+    opacity: 1;
+  }
+  .rail ol {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0 0 0 12px;
+    list-style: none;
+  }
+  .rail ol::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--rule-2);
+  }
+  .rail :global(a) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+    text-decoration: none;
+  }
+  .rail :global(a::before) {
+    content: '';
+    position: absolute;
+    left: -15px;
+    width: 7px;
+    height: 7px;
+    background: var(--paper);
+    border: 1px solid var(--rule-2);
+    transition:
+      background-color 0.3s,
+      border-color 0.3s;
+  }
+  .rail :global(.t) {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition:
+      max-width 0.4s var(--ease),
+      opacity 0.3s;
+  }
+  .rail:hover :global(.t),
+  .rail:focus-within :global(.t) {
+    max-width: 220px;
+    opacity: 1;
+  }
+  .rail :global(a.on) {
+    color: var(--ink);
+  }
+  .rail :global(a.on::before) {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+  .rail :global(a:hover) {
+    color: var(--ink);
+  }
+  .rail :global(.t) {
+    padding: 2px 6px;
+    background: rgb(245 243 238 / 0.92);
+  }
+  @media (max-width: 1379px) {
+    .rail {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const rail = document.querySelector<HTMLElement>('[data-rail]');
+  const list = rail?.querySelector<HTMLOListElement>('[data-rail-list]');
+  const sections = [...document.querySelectorAll<HTMLElement>('section[data-chapter]')];
+  if (rail && list && sections.length > 1) {
+    const links = sections.map((s, i) => {
+      if (!s.id) s.id = `fejezet-${i + 1}`;
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${s.id}`;
+      a.innerHTML = `<span>${String(i + 1).padStart(2, '0')}</span><span class="t"></span>`;
+      a.querySelector('.t')!.textContent = s.dataset.chapter ?? '';
+      li.append(a);
+      list.append(li);
+      return a;
+    });
+    rail.hidden = false;
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const i = sections.indexOf(e.target as HTMLElement);
+          links.forEach((l, k) => l.classList.toggle('on', k === i));
+        }),
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((s) => io.observe(s));
+    // show only once the reader is past the first screen
+    const onScroll = () => rail.classList.toggle('show', window.scrollY > window.innerHeight * 0.6);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

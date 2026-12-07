@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { type Lang, type Alternates } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { contact, offices } from '../data/contact';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  alternates: Alternates;
+  current?: 'about' | 'services' | 'careers' | 'blog' | 'contact' | 'quote';
+  keywords?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  alternates,
+  current,
+  keywords,
+  ogImage = '/og-image.jpg',
+  ogType = 'website',
+  jsonLd = [],
+  noindex = false,
+} = Astro.props;
+const t = useT(lang);
+const site = Astro.site ?? new URL('https://gammaorg.hu');
+const canonical = new URL(alternates[lang], site).href;
+const fullTitle = title.includes('Gammaorg') ? title : `${title} | Gammaorg Zrt.`;
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': new URL('/#organization', site).href,
+  name: 'Gammaorg Zrt.',
+  url: site.href,
+  logo: new URL('/favicon.svg', site).href,
+  email: contact.email,
+  telephone: contact.phone.replace(/\s/g, ''),
+  foundingDate: '2019',
+  sameAs: [contact.linkedin],
+  address: offices.map((o) => ({
+    '@type': 'PostalAddress',
+    streetAddress: o.street,
+    postalCode: o.postalCode,
+    addressLocality: o.city,
+    addressCountry: 'HU',
+  })),
+};
+const ld = [organization, ...jsonLd];
+---
+
+<!doctype html>
+<html lang={lang} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="hu" href={new URL(alternates.hu, site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(alternates.en, site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates.hu, site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#091727" />
+    <meta name="generator" content={Astro.generator} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Gammaorg Zrt." />
+    <meta property="og:locale" content={lang === 'hu' ? 'hu_HU' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'hu' ? 'en_US' : 'hu_HU'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('skip')}</a>
+    <Header lang={lang} alternates={alternates} current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
+
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  main {
+    flex: 1;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

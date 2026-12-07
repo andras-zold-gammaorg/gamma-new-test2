@@ -1,0 +1,271 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import Accordion from '../components/Accordion.astro';
+import LineIcon from '../components/LineIcon.astro';
+import Icon from '../components/Icon.astro';
+import { alt, routes, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { servicesFaq, faqJsonLd } from '../data/faq';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+
+const lines = [
+  { name: 'IT Security', icon: 'security', href: routes.itsec[lang], note: hu ? '15 szolgáltatás' : '15 services' },
+  { name: 'Research', icon: 'research', href: routes.research[lang], note: t('common.comingSoon') },
+  { name: 'Software', icon: 'software', href: routes.software[lang], note: t('common.comingSoon') },
+  { name: 'Recruitment', icon: 'recruitment', href: routes.recruitment[lang], note: t('common.comingSoon') },
+] as const;
+const groups = servicesFaq[lang];
+---
+
+<Base
+  lang={lang}
+  title={hu ? 'Szolgáltatásaink – IT Security, Research, Software, Recruitment' : 'Our services – IT Security, Research, Software, Recruitment'}
+  description={hu
+    ? 'Ismerd meg a Gammaorg négy üzletágát: IT security (penetrációs tesztelés, etikus hackelés, IT biztonsági tanácsadás), research, egyedi szoftverfejlesztés és recruitment.'
+    : 'Discover Gammaorg’s four business lines: IT security (penetration testing, ethical hacking, IT security consulting), research, custom software development and recruitment.'}
+  keywords={hu
+    ? 'IT security, penetrációs tesztelés, etikus hacker szolgáltatás, IT biztonsági tanácsadás, egyedi szoftverfejlesztés, vállalati szoftverfejlesztés'
+    : 'IT security, penetration testing, ethical hacking services, IT security consulting, custom software development'}
+  alternates={alt('services')}
+  current="services"
+  jsonLd={[faqJsonLd(groups.flatMap((g) => g.items))]}
+>
+  <PageHero
+    label={hu ? 'Üzletágaink' : 'Business lines'}
+    title={hu ? 'Szolgáltatásaink' : 'Our services'}
+    lead={hu
+      ? 'Négy üzletágban dolgozunk. Válaszd ki a téged érdeklő területet, és nézd meg, kinek és miben segítünk.'
+      : 'We work in four business lines. Choose the area you are interested in and see whom we help and how.'}
+  />
+
+  <section class="section section--tight" aria-label={hu ? 'Üzletágaink' : 'Our business lines'}>
+    <div class="wrap">
+      <ul class="lines">
+        {
+          lines.map((l, i) => (
+            <li>
+              <a class="line" href={l.href}>
+                <span class="num mono">0{i + 1}</span>
+                <h2>{l.name}</h2>
+                <span class="icon">
+                  <LineIcon name={l.icon} size={56} />
+                </span>
+                <span class="note mono">{l.note}</span>
+                <span class="more">
+                  {t('common.details')} <Icon name="arrow" size={18} />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="gyik" aria-labelledby="sfaq-title">
+    <div class="wrap faq-layout">
+      <aside class="topics-col">
+        <SectionTitle label={t('faq.title')} title={hu ? 'Kérdések témák szerint' : 'Questions by topic'} id="sfaq-title" />
+        <nav class="topics" aria-label={hu ? 'Témák' : 'Topics'}>
+          {groups.map((g, i) => <a href={`#${g.id}`}><span class="mono">{String(i + 1).padStart(2, '0')}</span>{g.title}</a>)}
+        </nav>
+      </aside>
+      <div>
+        {
+          groups.map((g, i) => (
+            <div class="group" id={g.id}>
+              <h3>
+                <span class="mono">{String(i + 1).padStart(2, '0')}</span> {g.title}
+              </h3>
+              <Accordion items={g.items} columns={1} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lines {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+    background: var(--white);
+    overflow: hidden;
+  }
+  .lines li {
+    flex: 1 1 0;
+    min-width: 0;
+    transition: flex-grow 0.6s var(--ease);
+  }
+  .lines li:hover,
+  .lines li:focus-within {
+    flex-grow: 1.7;
+  }
+  .lines li + li {
+    border-left: 1px solid var(--rule);
+  }
+  .line {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: min(64vh, 560px);
+    padding: 28px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 0.3s;
+  }
+  .line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+  .line:hover {
+    background: var(--paper);
+  }
+  .line:hover::after {
+    transform: none;
+  }
+  .num {
+    color: var(--orange-ink);
+  }
+  .line h2 {
+    margin: auto 0 0;
+    font-size: clamp(1.625rem, 0.9rem + 1.9vw, 2.625rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+  .icon {
+    order: -1;
+    margin: 18px 0 0;
+    padding: 0;
+    color: var(--ink);
+    transition: color 0.3s, transform 0.4s var(--ease);
+  }
+  .line:hover .icon {
+    color: var(--orange);
+    transform: translateX(4px);
+  }
+  .note {
+    color: var(--ink-3);
+    font-size: 0.9375rem;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-weight: 500;
+  }
+  .more :global(svg) {
+    transition: transform 0.3s var(--ease);
+  }
+  .line:hover .more :global(svg) {
+    transform: translateX(4px);
+  }
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 40px clamp(24px, 5vw, 72px);
+    align-items: start;
+  }
+  .topics-col {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+  .topics-col :global(.sec-head) {
+    margin-bottom: 28px;
+  }
+  .topics {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--rule);
+  }
+  .topics a {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 0.2s, padding 0.25s var(--ease);
+  }
+  .topics a .mono {
+    color: var(--orange-ink);
+  }
+  .topics a:hover {
+    color: var(--ink);
+    padding-left: 6px;
+  }
+  .group + .group {
+    margin-top: 48px;
+  }
+  .group h3 {
+    margin-bottom: 18px;
+    font-size: 1.5rem;
+  }
+  .group h3 .mono {
+    color: var(--orange-ink);
+    font-weight: 400;
+    margin-right: 6px;
+  }
+  @media (max-width: 1000px) {
+    .lines {
+      flex-wrap: wrap;
+    }
+    .lines li {
+      flex: 1 1 45%;
+    }
+    .lines li:hover {
+      flex-grow: 1;
+    }
+    .line {
+      min-height: 320px;
+    }
+    .lines li:nth-child(3) {
+      border-left: 0;
+    }
+    .lines li:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+    .faq-layout {
+      grid-template-columns: 1fr;
+    }
+    .topics-col {
+      position: static;
+    }
+  }
+  @media (max-width: 560px) {
+    .lines li {
+      flex-basis: 100%;
+    }
+    .lines li + li {
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .line {
+      min-height: 0;
+    }
+  }
+</style>

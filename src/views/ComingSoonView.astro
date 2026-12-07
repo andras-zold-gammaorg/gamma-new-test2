@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LineIcon from '../components/LineIcon.astro';
+import Icon from '../components/Icon.astro';
+import { alt, routes, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+
+/** Research / Software / Recruitment – content not provided yet (see TODO.md). */
+interface Props {
+  lang: Lang;
+  line: 'research' | 'software' | 'recruitment';
+}
+const { lang, line } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+const name = { research: 'Research', software: 'Software', recruitment: 'Recruitment' }[line];
+---
+
+<Base
+  lang={lang}
+  title={hu ? `${name} – Gammaorg szolgáltatások` : `${name} – Gammaorg services`}
+  description={hu
+    ? `A Gammaorg ${name} üzletágának bemutatása hamarosan. Kérj ajánlatot vagy konzultációt szakembereinktől.`
+    : `An introduction of Gammaorg’s ${name} business line is coming soon. Request a quote or a consultation from our experts.`}
+  alternates={alt(line)}
+  current="services"
+>
+  <PageHero title={name} crumbs={[{ label: t('nav.services'), href: routes.services[lang] }, { label: name }]} />
+  <section class="section section--tight">
+    <div class="wrap soon">
+      <div class="icon"><LineIcon name={line} size={120} /></div>
+      <div>
+        <p class="label">{t('common.comingSoon')}</p>
+        <p class="lead">{t('common.comingSoonText')}</p>
+        <div class="actions">
+          <a class="btn btn--accent btn--lg" href={`${routes.quote[lang]}?service=${line}`}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
+          <a class="btn btn--ghost btn--lg" href={routes.services[lang]}>{t('nav.services')}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .soon {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 32px 64px;
+    align-items: center;
+    max-width: 960px;
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 200px;
+    height: 200px;
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+    background: var(--white);
+    color: var(--orange);
+  }
+  .lead {
+    max-width: 56ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 640px) {
+    .soon {
+      grid-template-columns: 1fr;
+    }
+    .icon {
+      width: 140px;
+      height: 140px;
+    }
+  }
+</style>

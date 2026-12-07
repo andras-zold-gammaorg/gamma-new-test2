@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { routes, jobUrl, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { getJobs, type Job } from '../data/jobs';
+import { offices } from '../data/contact';
+
+interface Props {
+  lang: Lang;
+  job: Job;
+}
+const { lang, job } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+const other: Lang = hu ? 'en' : 'hu';
+const otherJob = getJobs(other).find((j) => j.id === job.id)!;
+const alternates = { [lang]: jobUrl(lang, job.slug), [other]: jobUrl(other, otherJob.slug) } as Record<Lang, string>;
+const site = Astro.site ?? new URL('https://gammaorg.hu');
+
+const jobLd = {
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  title: job.title,
+  description: [...job.intro, ...job.about].join(' '),
+  datePosted: job.datePosted,
+  employmentType: 'FULL_TIME',
+  hiringOrganization: { '@type': 'Organization', name: 'Gammaorg Zrt.', sameAs: site.href },
+  jobLocation: offices.map((o) => ({
+    '@type': 'Place',
+    address: { '@type': 'PostalAddress', streetAddress: o.street, postalCode: o.postalCode, addressLocality: o.city, addressCountry: 'HU' },
+  })),
+};
+---
+
+<Base
+  lang={lang}
+  title={hu ? `${job.title} állás – Budapest vagy Szeged` : `${job.title} job – Budapest or Szeged`}
+  description={job.intro[0]}
+  alternates={alternates}
+  current="careers"
+  jsonLd={[jobLd]}
+>
+  <PageHero
+    size="l"
+    title={job.title}
+    crumbs={[{ label: t('nav.careers'), href: routes.careers[lang] }, { label: t('nav.careers.jobs'), href: `${routes.careers[lang]}#poziciok` }, { label: job.title }]}
+  >
+    <ul class="meta">
+      <li><Icon name="pin" size={18} />{job.location}</li>
+      <li><Icon name="file" size={18} />{hu ? 'Alkalmazotti munkaviszony' : 'Permanent employment'}</li>
+    </ul>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="wrap wrap--narrow">
+      <article class="card ad">
+        {job.intro.map((p) => <p>{p}</p>)}
+        <div class="about">{job.about.map((p) => <p>{p}</p>)}</div>
+        {
+          job.sections.map((s) => (
+            <section class="block">
+              <h2>{s.title}</h2>
+              {s.groups?.map((g) => (
+                <>
+                  <h3>{g.title}</h3>
+                  <ul class="list">
+                    {g.items.map((i) => (
+                      <li>{i}</li>
+                    ))}
+                  </ul>
+                </>
+              ))}
+              {s.items.length > 0 && (
+                <ul class="list">
+                  {s.items.map((i) => (
+                    <li>{i}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+        <section class="block">
+          <h2>{hu ? 'Munkavégzés helye' : 'Place of work'}</h2>
+          <ul class="list">{offices.map((o) => <li>{o.address[lang]}</li>)}</ul>
+        </section>
+        <div class="cta">
+          <a class="btn btn--lg" href={`${routes.careers[lang]}#cv`}>{hu ? 'Jelentkezem' : 'Apply now'} <Icon name="arrow" class="arrow" /></a>
+          <a class="back" href={`${routes.careers[lang]}#poziciok`}><Icon name="arrow-left" size={18} /> {t('nav.careers.jobs')}</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-muted);
+  }
+  .meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .meta :global(svg) {
+    color: var(--orange);
+  }
+  .ad {
+    padding: clamp(24px, 4vw, 48px);
+  }
+  .about {
+    margin-top: 20px;
+    padding: 20px 22px;
+    border-left: 3px solid var(--orange);
+    border-radius: 0 12px 12px 0;
+    background: #f4f6fa;
+  }
+  .about p:last-child {
+    margin-bottom: 0;
+  }
+  .block {
+    margin-top: 30px;
+  }
+  .block h2 {
+    margin: 0 0 14px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: left;
+  }
+  .block h3 {
+    margin: 18px 0 10px;
+    font-size: 1.0625rem;
+    text-align: left;
+    color: var(--ink);
+  }
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--card-line);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--orange-btn);
+    text-decoration: underline;
+  }
+</style>

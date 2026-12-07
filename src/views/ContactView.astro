@@ -1,0 +1,239 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { alt, routes, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { contact, offices, mapEmbed, mapLink } from '../data/contact';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+---
+
+<Base
+  lang={lang}
+  title={hu ? 'Kapcsolat – irodáink Budapesten és Szegeden' : 'Contact – our offices in Budapest and Szeged'}
+  description={hu
+    ? 'Vedd fel velünk a kapcsolatot! Irodáink: 1051 Budapest, Szent István tér 11. és 6725 Szeged, Boldogasszony sugárút 63. Telefon: +36 70 638 0467, e-mail: info@gammaorg.hu.'
+    : 'Get in touch! Our offices: Szent István tér 11, 1051 Budapest and Boldogasszony sugárút 63, 6725 Szeged. Phone: +36 70 638 0467, email: info@gammaorg.hu.'}
+  alternates={alt('contact')}
+  current="contact"
+>
+  <PageHero
+    title={t('nav.contact')}
+    lead={hu ? 'Keress minket telefonon, e-mailben, vagy látogass el budapesti és szegedi irodánkba.' : 'Reach us by phone or email, or visit our offices in Budapest and Szeged.'}
+  />
+
+  <section class="section section--tight contact-sec dotgrid">
+    <div class="shield" aria-hidden="true">
+      <svg viewBox="0 0 400 460" fill="none">
+        <defs>
+          <radialGradient id="sg" cx="50%" cy="45%" r="60%">
+            <stop offset="0" stop-color="#eb4d21" stop-opacity=".35"></stop>
+            <stop offset="1" stop-color="#eb4d21" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <path d="M200 20 50 78v120c0 110 66 196 150 238 84-42 150-128 150-238V78L200 20Z" fill="url(#sg)" stroke="#eb4d21" stroke-opacity=".5" stroke-width="2"></path>
+        <path d="M200 62 88 106v94c0 86 50 152 112 186 62-34 112-100 112-186v-94L200 62Z" stroke="#091727" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="6 8"></path>
+        <rect x="160" y="210" width="80" height="66" rx="10" stroke="#eb4d21" stroke-opacity=".7" stroke-width="3"></rect>
+        <path d="M174 210v-22a26 26 0 0 1 52 0v22" stroke="#eb4d21" stroke-opacity=".7" stroke-width="3"></path>
+        <circle cx="200" cy="240" r="7" fill="#eb4d21" fill-opacity=".8"></circle>
+        <path d="M200 247v14" stroke="#eb4d21" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"></path>
+        <g stroke="#091727" stroke-opacity=".2">
+          <path d="M0 150h60M0 300h70M340 150h60M330 300h70M60 150l30 20M70 300l25-18M340 150l-30 20M330 300l-25-18"></path>
+        </g>
+      </svg>
+    </div>
+
+    <div class="wrap">
+      <div class="offices">
+        {
+          offices.map((o) => (
+            <article class="card office" id={o.id}>
+              <a class="map" href={mapLink(o)} target="_blank" rel="noopener" aria-label={`${hu ? 'Útvonaltervezés Google Térképen' : 'Get directions on Google Maps'}: ${o.address[lang]}`}>
+                <iframe
+                  src={mapEmbed(o, lang)}
+                  title={`${o.city} – Google Maps`}
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  tabindex="-1"
+                  aria-hidden="true"
+                />
+                <span class="map-cta">
+                  <Icon name="pin" size={16} /> {hu ? 'Útvonaltervezés' : 'Get directions'}
+                </span>
+              </a>
+              <h2>{o.city}</h2>
+              <p class="addr">{o.address[lang]}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="central">
+        <h2 class="sr-only">{hu ? 'Központi elérhetőségek' : 'Main contacts'}</h2>
+        <a class="big-link" href={contact.phoneHref}>
+          <span class="ic"><Icon name="phone" size={24} /></span>
+          <span><small>{hu ? 'Központi telefonszám' : 'Main phone'}</small>{contact.phone}</span>
+        </a>
+        <a class="big-link" href={`mailto:${contact.email}`}>
+          <span class="ic"><Icon name="mail" size={24} /></span>
+          <span><small>{hu ? 'Központi e-mail cím' : 'Main email'}</small>{contact.email}</span>
+        </a>
+      </div>
+
+      <div class="center">
+        <a class="btn btn--lg" href={routes.quote[lang]}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-sec {
+    overflow: hidden;
+  }
+  .shield {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: min(760px, 120vw);
+    transform: translate(-50%, -50%);
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.4;
+      transform: translate(-50%, -50%) scale(0.98);
+    }
+    50% {
+      opacity: 0.65;
+      transform: translate(-50%, -50%) scale(1.02);
+    }
+  }
+  .offices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(16px, 3vw, 32px);
+  }
+  .office {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 14px 24px;
+    background: var(--white);
+    backdrop-filter: blur(6px);
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .map {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+  .map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+    filter: grayscale(0.2) contrast(1.05);
+  }
+  .map-cta {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--pill);
+    background: var(--orange-btn);
+    color: var(--white);
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s var(--ease);
+  }
+  .map:hover .map-cta {
+    transform: translateY(-2px);
+  }
+  .office h2 {
+    margin: 22px 0 4px;
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    font-weight: 700;
+  }
+  .addr {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .central {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 40px;
+    margin: clamp(40px, 6vw, 72px) 0 40px;
+  }
+  .big-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 26px;
+    border: 1px solid rgb(235 77 33 / 0.45);
+    border-radius: var(--radius-l);
+    background: var(--white);
+    backdrop-filter: blur(6px);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      transform 0.2s var(--ease),
+      border-color 0.2s;
+  }
+  .big-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--orange);
+  }
+  .big-link > span:last-child {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--mono);
+    font-size: clamp(1.375rem, 1rem + 1.2vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .big-link small {
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+    font-weight: 400;
+  }
+  .ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--orange-btn);
+    color: var(--white);
+  }
+  @media (max-width: 760px) {
+    .offices {
+      grid-template-columns: 1fr;
+    }
+    .big-link {
+      width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shield {
+      animation: none;
+    }
+  }
+</style>
