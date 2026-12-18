@@ -50,6 +50,18 @@ const hu = lang === 'hu';
     </div>
 
     <div class="wrap">
+      <div class="central">
+        <h2 class="sr-only">{hu ? 'Központi elérhetőségek' : 'Main contacts'}</h2>
+        <a class="big-link" href={contact.phoneHref}>
+          <span class="ic"><Icon name="phone" size={24} /></span>
+          <span><small>{hu ? 'Központi telefonszám' : 'Main phone'}</small>{contact.phone}</span>
+        </a>
+        <a class="big-link" href={`mailto:${contact.email}`}>
+          <span class="ic"><Icon name="mail" size={24} /></span>
+          <span><small>{hu ? 'Központi e-mail cím' : 'Main email'}</small>{contact.email}</span>
+        </a>
+      </div>
+
       <div class="offices">
         {
           offices.map((o) => (
@@ -74,20 +86,8 @@ const hu = lang === 'hu';
         }
       </div>
 
-      <div class="central">
-        <h2 class="sr-only">{hu ? 'Központi elérhetőségek' : 'Main contacts'}</h2>
-        <a class="big-link" href={contact.phoneHref}>
-          <span class="ic"><Icon name="phone" size={24} /></span>
-          <span><small>{hu ? 'Központi telefonszám' : 'Main phone'}</small>{contact.phone}</span>
-        </a>
-        <a class="big-link" href={`mailto:${contact.email}`}>
-          <span class="ic"><Icon name="mail" size={24} /></span>
-          <span><small>{hu ? 'Központi e-mail cím' : 'Main email'}</small>{contact.email}</span>
-        </a>
-      </div>
-
-      <div class="center">
-        <a class="btn btn--lg" href={routes.quote[lang]}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
+      <div class="center quote">
+        <a class="btn btn--accent btn--lg" href={routes.quote[lang]}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
       </div>
     </div>
   </section>
@@ -96,6 +96,9 @@ const hu = lang === 'hu';
 <style>
   .contact-sec {
     overflow: hidden;
+  }
+  .quote {
+    margin-top: 32px;
   }
   .shield {
     position: absolute;
@@ -177,9 +180,9 @@ const hu = lang === 'hu';
   .central {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 18px 40px;
-    margin: clamp(40px, 6vw, 72px) 0 40px;
+    justify-content: flex-start;
+    gap: 14px 24px;
+    margin: 0 0 clamp(28px, 4vw, 44px);
   }
   .big-link {
     display: flex;

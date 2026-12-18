@@ -1,0 +1,315 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SubNav from '../components/SubNav.astro';
+import ContentBlocks from '../components/ContentBlocks.astro';
+import StoryChapters from '../components/StoryChapters.astro';
+import ServiceIndex from '../components/ServiceIndex.astro';
+import Accordion from '../components/Accordion.astro';
+import LineIcon from '../components/LineIcon.astro';
+import Icon from '../components/Icon.astro';
+import { alt, routes, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { pageLabel } from '../i18n/pages';
+import { pentest, itaudit, training, type ContentPage } from '../data/pages';
+import { servicesFaq, faqJsonLd } from '../data/faq';
+
+type Page = 'itsec' | 'pentest' | 'itaudit' | 'training' | 'itsecFaq';
+interface Props {
+  lang: Lang;
+  page: Page;
+}
+const { lang, page } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+const crumbs = page === 'itsec' ? [{ label: 'IT Security' }] : [{ label: 'IT Security', href: routes.itsec[lang] }, { label: pageLabel(page, lang) }];
+
+const pt = pentest[lang];
+const content: Partial<Record<Page, ContentPage>> = { itaudit: itaudit[lang], training: training[lang] };
+const groups = servicesFaq[lang];
+
+const overview = {
+  title: hu ? 'Kiberbiztonsági szolgáltatásaink' : 'Our cybersecurity services',
+  lead: hu
+    ? 'A Gammaorg IT security szolgáltatásaival segít a vállalatok informatikai rendszereinek, hálózatainak és adatainak védelmében. Sérülékenységvizsgálattal, penetrációs teszteléssel, etikus hackeléssel és információbiztonsági tanácsadással tárjuk fel a kockázatokat, és támogatjuk a biztonságosabb IT-környezet kialakítását.'
+    : 'With its IT security services, Gammaorg helps protect companies’ IT systems, networks and data. Through vulnerability assessment, penetration testing, ethical hacking and information security consulting, we uncover risks and support building a more secure IT environment.',
+  cards: [
+    { key: 'pentest', icon: 'security', text: hu ? 'Fő szakterületünk: 15 vizsgálattípus a webalkalmazásoktól a Red Teamingig.' : 'Our core expertise: 15 assessment types from web apps to Red Teaming.' },
+    { key: 'itaudit', icon: 'research', text: hu ? 'Felkészítés IT- és információbiztonsági auditokra, intézkedési tervvel.' : 'Preparation for IT and information security audits, with an action plan.' },
+    { key: 'training', icon: 'recruitment', text: hu ? 'Gyakorlatorientált vállalati IT Security képzések.' : 'Hands-on corporate IT security training.' },
+  ] as const,
+};
+
+const seo: Record<Page, { title: string; description: string }> = {
+  itsec: hu
+    ? { title: 'IT Security – penetrációs tesztelés, IT audit felkészítés, oktatás', description: overview.lead }
+    : { title: 'IT Security – penetration testing, IT audit preparation, training', description: overview.lead },
+  pentest: pt.seo,
+  itaudit: itaudit[lang].seo,
+  training: training[lang].seo,
+  itsecFaq: hu
+    ? { title: 'Gyakori kérdések – IT Security', description: 'Kérdések és válaszok etikus hackelésről, penetrációs tesztről, red teamingről, IT auditról, incidensekről és tanúsítványokról.' }
+    : { title: 'FAQ – IT Security', description: 'Questions and answers about ethical hacking, penetration testing, red teaming, IT audits, incidents and certifications.' },
+};
+const title =
+  page === 'itsec' ? overview.title : page === 'pentest' ? pt.title : page === 'itsecFaq' ? t('faq.title') : content[page]!.title;
+---
+
+<Base
+  lang={lang}
+  title={seo[page].title}
+  description={seo[page].description}
+  alternates={alt(page)}
+  current="itsec"
+  jsonLd={page === 'itsecFaq' ? [faqJsonLd(groups.flatMap((g) => g.items))] : []}
+>
+  <PageHero crumbs={crumbs} label={pageLabel(page, lang)} title={title} lead={page === 'itsec' ? overview.lead : undefined} />
+  <SubNav lang={lang} section="itsec" current={page} />
+
+  {
+    page === 'itsec' && (
+      <section class="section">
+        <div class="wrap">
+          <ul class="areas">
+            {overview.cards.map((c, i) => (
+              <li>
+                <a class="card card-link area" href={routes[c.key][lang]}>
+                  <span class="icon">
+                    <LineIcon name={c.icon} size={48} />
+                  </span>
+                  <span class="mono n">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="t">{pageLabel(c.key, lang)}</span>
+                  <span class="d">{c.text}</span>
+                  <span class="more">
+                    {t('common.details')} <Icon name="arrow" size={18} />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="faq-link">
+            <a class="tlink" href={routes.itsecFaq[lang]}>
+              {t('faq.title')} <Icon name="arrow" size={18} />
+            </a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    page === 'pentest' && (
+      <>
+        <section class="section">
+          <div class="wrap split">
+            <div class="prose intro">
+              {pt.intro.map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+            <ContentBlocks blocks={pt.blocks} />
+          </div>
+        </section>
+        <section class="section section--alt" aria-labelledby="proc-title">
+          <div class="wrap">
+            <p class="label">03</p>
+            <h2 id="proc-title">{hu ? 'Hogyan zajlik egy penetrációs teszt?' : 'How does a penetration test work?'}</h2>
+            <StoryChapters lang={lang} items={pt.steps} />
+          </div>
+        </section>
+        <section class="section" aria-labelledby="svc-title">
+          <div class="wrap">
+            <p class="label">04</p>
+            <h2 id="svc-title">{hu ? 'Vizsgálattípusaink' : 'Our assessment types'}</h2>
+            <ServiceIndex lang={lang} />
+          </div>
+        </section>
+        <section class="section on-navy depth">
+          <div class="wrap split">
+            <h2>{pt.depth.title}</h2>
+            <div>
+              {pt.depth.paras.map((p) => (
+                <p>{p}</p>
+              ))}
+              <a class="btn btn--accent" href={routes.quote[lang]}>
+                {t('nav.quote')} <Icon name="arrow" class="arrow" />
+              </a>
+            </div>
+          </div>
+        </section>
+      </>
+    )
+  }
+
+  {
+    (page === 'itaudit' || page === 'training') && (
+      <section class="section">
+        <div class="wrap split">
+          <div class="prose intro">
+            {content[page]!.intro.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+          <div>
+            <ContentBlocks blocks={content[page]!.blocks} />
+            {content[page]!.closing && (
+              <div class="closing">
+                {content[page]!.closing!.title && <h2>{content[page]!.closing!.title}</h2>}
+                {content[page]!.closing!.paras.map((p) => (
+                  <p>{p}</p>
+                ))}
+                {content[page]!.closing!.strong && <p class="callout">{content[page]!.closing!.strong}</p>}
+                <a class="btn btn--accent" href={`${routes.quote[lang]}?service=${page}`}>
+                  {t('nav.quote')} <Icon name="arrow" class="arrow" />
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    page === 'itsecFaq' && (
+      <section class="section">
+        <div class="wrap faq-layout">
+          <nav class="topics" aria-label={hu ? 'Témák' : 'Topics'}>
+            {groups.map((g, i) => (
+              <a href={`#${g.id}`}>
+                <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+                {g.title}
+              </a>
+            ))}
+          </nav>
+          <div>
+            {groups.map((g, i) => (
+              <div class="group" id={g.id}>
+                <h2>
+                  <span class="mono">{String(i + 1).padStart(2, '0')}</span> {g.title}
+                </h2>
+                <Accordion items={g.items} columns={1} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <SubNav lang={lang} section="itsec" current={page} variant="next" />
+</Base>
+
+<style>
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .area {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    color: var(--ink);
+  }
+  .icon {
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+  .n {
+    color: var(--orange-ink);
+    font-size: 0.875rem;
+  }
+  .t {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .d {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    font-weight: 500;
+  }
+  .faq-link {
+    margin: 18px 0 0;
+  }
+  .intro p:first-child {
+    color: var(--ink);
+    font-size: 1.0625rem;
+  }
+  .closing {
+    margin-top: 32px;
+  }
+  .closing .btn {
+    margin-top: 8px;
+  }
+  .depth p {
+    color: var(--on-navy-2);
+  }
+  .depth .btn {
+    margin-top: 8px;
+  }
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 32px clamp(24px, 4vw, 64px);
+    align-items: start;
+  }
+  .topics {
+    position: sticky;
+    top: calc(var(--header-h) + 64px);
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--ink);
+  }
+  .topics a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .topics a .mono {
+    color: var(--orange-ink);
+  }
+  .topics a:hover {
+    color: var(--ink);
+  }
+  .group {
+    scroll-margin-top: calc(var(--header-h) + 64px);
+  }
+  .group + .group {
+    margin-top: 36px;
+  }
+  .group h2 {
+    font-size: 1.25rem;
+  }
+  .group h2 .mono {
+    color: var(--orange-ink);
+    font-weight: 400;
+  }
+  @media (max-width: 900px) {
+    .areas {
+      grid-template-columns: 1fr;
+    }
+    .faq-layout {
+      grid-template-columns: 1fr;
+    }
+    .topics {
+      position: static;
+    }
+  }
+</style>

@@ -29,10 +29,10 @@ const alternates = { hu: `${routes.blog.hu}${suffix}`, en: `${routes.blog.en}${s
   current="blog"
 >
   <PageHero
-    title="Blog"
+    title={hu ? 'Szakmai tudás, aktuális megoldások, kiberbiztonsági hírek' : 'Expert knowledge, current solutions, cybersecurity news'}
     lead={hu
-      ? 'Szakmai cikkek, hírek és aktualitások a kiberbiztonság világából – nemcsak IT-szakembereknek.'
-      : 'Articles, news and insights from the world of cybersecurity – not only for IT professionals.'}
+      ? 'A digitális világ folyamatosan változik, és ezzel együtt az informatikai biztonság kihívásai is egyre összetettebbé válnak. Blogunkban naprakész szakmai cikkekkel, gyakorlati tanácsokkal és szakértői meglátásokkal segítünk eligazodni a kiberbiztonság, az etikus hackelés, a penetration testing és az informatikai fejlesztések világában. Ismerd meg a legújabb IT-biztonsági trendeket, tájékozódj a vállalatokat érintő fenyegetésekről, és tudj meg többet arról, hogyan teheted biztonságosabbá vállalkozásod digitális működését. A Gammaorg szakértői valós tapasztalatokon alapuló tudással segítenek, hogy mindig egy lépéssel a digitális kockázatok előtt járhass.'
+      : 'The digital world keeps changing, and IT security challenges are becoming ever more complex. Our blog helps you find your way in cybersecurity, ethical hacking, penetration testing and IT development with up-to-date articles, practical advice and expert insights. Learn about the latest IT security trends and the threats affecting companies, and find out how to make your business’s digital operations more secure. Gammaorg’s experts share knowledge based on real experience, so you can stay one step ahead of digital risks.'}
   />
   <section class="section section--tight">
     <div class="wrap">

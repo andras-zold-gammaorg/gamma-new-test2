@@ -3,7 +3,8 @@
 Az oldal ezek nélkül is működik; a helyükön ideiglenes tartalom vagy „Hamarosan” állapot látható.
 
 ## Képek és logók
-- [ ] **Vezetők fotói**: Bartalus Károly, Csatai Bálint, Dr. Németh Zoltán, Zöld András, Szárics Diána, Sales Manager. Most monogram látszik.
+- [x] ~~**Vezetők fotói**~~ (megérkeztek, 2026. december)
+- [ ] (régi) **Vezetők fotói**: Bartalus Károly, Csatai Bálint, Dr. Németh Zoltán, Zöld András, Szárics Diána, Sales Manager. Most monogram látszik.
   → Fájl: `src/assets/team/<nev>.jpg` (négyzetes, min. 400×400), majd a `photo` mező a `src/data/about.ts`-ben.
 - [ ] **HR csapat fotói**: Szárics Diána, Gottschling Petra (`hrTeam`, `src/data/about.ts`).
 - [ ] **Kollégák profilképei a véleményekhez**: Tamás, Gergő, Petra, Csaba, Diána, Josh, Bálint, Ádám, András (`src/data/careers.ts`).
@@ -23,6 +24,17 @@ Az oldal ezek nélkül is működik; a helyükön ideiglenes tartalom vagy „Ha
 - [ ] **Blogcikk**: a cikk címe és dátuma (2026-11-20) tőlünk származik, a magyar szöveg pedig fordítás. Kérjük, nézzétek át.
 - [ ] **Angol fordítások**: minden angol szöveg a magyarból készült. Anyanyelvi vagy szakmai átnézés javasolt.
 - [ ] **Megszólítás**: a specifikáció tegező hangnemet kér, ezért néhány szolgáltatásleírásban a „Növelje”, „Ön … kap” stb. tegező alakra változott.
+
+## Új specifikáció (2026. december) – nyitott pontok
+- [ ] **Research** oldal tartalma (a specifikáció szerint Bálint és Károly segítségével készül) – most „Hamarosan” oldal.
+- [ ] **GYIK a Research, Software és Recruitment menükhöz** – a specifikáció minden almenü végére GYIK-et kér, de ezekhez nincs tartalom; most csak a Rólunk és az IT Security alatt van GYIK oldal.
+- [ ] **Partnercégek nyitott pozíciói** (Recruitment oldal) – nincs megadva, most üres állapot + CV beküldés gomb jelenik meg (`src/data/recruitment.ts` → `recruitmentJobs`).
+- [ ] **Tanúsítvány-logók**: OSEE, OSWE, ARTE, HTB Dante, CISA – most rövidítéses helyőrző látszik (`src/data/about.ts` → `featuredCerts`, `otherCerts`).
+- [ ] **Vezetők területe** – kérjük, erősítsétek meg: Bartalus Károly → IT Security, Zöld András → Software, Cseke Anna → Ajánlatkérés (a specifikáció nem nevezi meg). A többi a specifikáció szerint: Csatai Bálint → Research, Dr. Németh Zoltán → Penetration Test, Szárics Diána → Recruitment.
+- [ ] **Kiemelt tanúsítványok**: a szöveg OSEE, OSWE, OSCP leírást ad, a mintakép OSEE, OSCP, CISM-et mutat – a szöveget követtük.
+- [ ] **Angol fordítás** az új tartalmakhoz (IT audit felkészítés, Oktatás, Software, Recruitment, Penetration test, Képesítéseink, Partnereink, blog bevezető) – anyanyelvi átnézés javasolt.
+- [ ] **Megszólítás**: az új ügyfélszövegek (IT audit, Oktatás, Recruitment) magázó formában érkeztek („Készüljön fel”, „Fejlessze”), a korábbi szövegek tegezők – változatlanul hagytuk, kérjük döntsetek az egységesítésről.
+- [x] Az első verzió URL-jei (`/szolgaltatasok/...`, `/en/services/...`) átirányítanak az új oldalakra.
 
 ## Design-döntések, amelyek eltérnek a specifikációtól
 - [x] **Igazítás**: a specifikáció középre igazított címeket és sorkizárt szöveget kért; a megrendelő kérésére a weboldal **balra igazított, szerkesztőségi elrendezést** kapott (a kollégák véleményei sorkizártak maradtak).

@@ -11,8 +11,8 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const messages = JSON.stringify(errorMessages(lang));
 const groups = [
-  { label: 'IT Security', options: getServices(lang).map((s) => ({ id: s.id, label: s.title })) },
-  { label: lang === 'hu' ? 'További üzletágak' : 'Other business lines', options: businessLines[lang] },
+  { label: 'IT Security – Penetration test', options: getServices(lang).map((s) => ({ id: s.id, label: s.title })) },
+  { label: lang === 'hu' ? 'További szolgáltatások' : 'Other services', options: businessLines[lang] },
 ];
 ---
 

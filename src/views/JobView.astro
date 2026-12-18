@@ -45,7 +45,7 @@ const jobLd = {
   <PageHero
     size="l"
     title={job.title}
-    crumbs={[{ label: t('nav.careers'), href: routes.careers[lang] }, { label: t('nav.careers.jobs'), href: `${routes.careers[lang]}#poziciok` }, { label: job.title }]}
+    crumbs={[{ label: t('nav.careers'), href: routes.careers[lang] }, { label: t('nav.careers.jobs'), href: routes.openPositions[lang] }, { label: job.title }]}
   >
     <ul class="meta">
       <li><Icon name="pin" size={18} />{job.location}</li>
@@ -87,8 +87,8 @@ const jobLd = {
           <ul class="list">{offices.map((o) => <li>{o.address[lang]}</li>)}</ul>
         </section>
         <div class="cta">
-          <a class="btn btn--lg" href={`${routes.careers[lang]}#cv`}>{hu ? 'Jelentkezem' : 'Apply now'} <Icon name="arrow" class="arrow" /></a>
-          <a class="back" href={`${routes.careers[lang]}#poziciok`}><Icon name="arrow-left" size={18} /> {t('nav.careers.jobs')}</a>
+          <a class="btn btn--lg" href={routes.sendCv[lang]}>{hu ? 'Jelentkezem' : 'Apply now'} <Icon name="arrow" class="arrow" /></a>
+          <a class="back" href={routes.openPositions[lang]}><Icon name="arrow-left" size={18} /> {t('nav.careers.jobs')}</a>
         </div>
       </article>
     </div>

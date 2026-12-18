@@ -67,3 +67,53 @@ for (const f of await readdir(logoSrc)) {
     .toFile(out);
   console.log('logo', f, '->', path.basename(out), `${trimmed.info.width}x${trimmed.info.height}`);
 }
+
+// ── December 2026 image set ("Weboldal képek 2") ──
+const set2 = path.join(root, 'Weboldal képek 2');
+const teamSrc = path.join(set2, 'területekért felelősek');
+const careersSrc = path.join(set2, 'weboldalon megjelenő képek', 'Weboldal karrier oldal képek');
+const office2Src = path.join(set2, 'weboldalon megjelenő képek', 'Weboldal képek');
+const teamOut = path.join(root, 'src', 'assets', 'team');
+const careersOut = path.join(root, 'src', 'assets', 'photos', 'careers');
+await mkdir(teamOut, { recursive: true });
+await mkdir(careersOut, { recursive: true });
+
+// Leader portraits: "Name_Role.png" → team/<name-slug>.png, square-ish, white background kept
+for (const f of await readdir(teamSrc)) {
+  if (!/\.png$/i.test(f)) continue;
+  const name = f.replace(/_.*$/, '').replace(/^Csatali/, 'Csatai'); // client confirmed: Csatai Bálint
+  const out = path.join(teamOut, `${slug(name)}.png`);
+  await sharp(path.join(teamSrc, f))
+    .resize({ width: 640, height: 640, fit: 'cover', position: 'top' })
+    .png({ compressionLevel: 9 })
+    .toFile(out);
+  console.log('team', f, '->', path.basename(out));
+}
+for (const f of await readdir(careersSrc)) {
+  if (!/\.(jpe?g|png)$/i.test(f)) continue;
+  const out = path.join(careersOut, `${slug(f)}.jpg`);
+  await sharp(path.join(careersSrc, f))
+    .rotate()
+    .resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true })
+    .jpeg({ quality: 80, mozjpeg: true })
+    .toFile(out);
+  console.log('careers', f, '->', path.basename(out));
+}
+for (const f of await readdir(office2Src)) {
+  if (!/\.(jpe?g|png)$/i.test(f)) continue;
+  const out = path.join(photoOut, `${slug(f)}.jpg`);
+  await sharp(path.join(office2Src, f))
+    .rotate()
+    .resize({ width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(out);
+  console.log('photo', f, '->', path.basename(out));
+}
+const badge = (await readdir(set2)).find((f) => /^signal-.*\.jpe?g$/i.test(f));
+if (badge) {
+  await sharp(path.join(set2, badge))
+    .resize({ width: 480, height: 480, fit: 'inside' })
+    .jpeg({ quality: 86 })
+    .toFile(path.join(root, 'src', 'assets', 'brand', 'szeretheto-munkahely-2026.jpg'));
+  console.log('badge', badge);
+}

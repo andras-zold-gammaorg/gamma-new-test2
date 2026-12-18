@@ -1,0 +1,260 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Timeline from '../components/Timeline.astro';
+import Avatar from '../components/Avatar.astro';
+import Icon from '../components/Icon.astro';
+import { alt, routes, jobUrl, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { recruitment, recruitmentJobs } from '../data/recruitment';
+import { dianaPhoto } from '../data/about';
+import { contact, offices } from '../data/contact';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+const c = recruitment[lang];
+const jobs = recruitmentJobs[lang];
+---
+
+<Base lang={lang} title={c.seo.title} description={c.seo.description} alternates={alt('recruitment')} current="recruitment">
+  <PageHero crumbs={[{ label: 'Recruitment' }]} label="Recruitment" title={c.title} lead={c.subtitle} />
+
+  <section class="section section--tight">
+    <div class="wrap split">
+      <div class="prose">{c.intro.map((p) => <p>{p}</p>)}</div>
+      <div class="jobs">
+        <h2 class="h-sm">{c.jobsTitle}</h2>
+        {
+          jobs.length ? (
+            <ul class="job-list">
+              {jobs.map((j) => (
+                <li>
+                  <a class="card card-link job" href={jobUrl(lang, j.slug)}>
+                    <h3>{j.title}</h3>
+                    <ul class="list">
+                      {j.summary.map((s) => (
+                        <li>{s}</li>
+                      ))}
+                    </ul>
+                    <span class="more">
+                      {t('common.readMore')} <Icon name="arrow" size={18} />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div class="card empty">
+              <p>{c.jobsEmpty}</p>
+              <a class="btn btn--accent" href={routes.sendCv[lang]}>
+                {t('nav.careers.cv')} <Icon name="arrow" class="arrow" />
+              </a>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="proc-title">
+    <div class="wrap">
+      <p class="label">{hu ? 'Jelölteknek' : 'For candidates'}</p>
+      <h2 id="proc-title">{c.processTitle}</h2>
+      <Timeline steps={c.process} lang={lang} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="areas-title">
+    <div class="wrap">
+      <div class="split about">
+        <p class="label">{hu ? 'Partnereinknek' : 'For partners'}</p>
+        <div class="prose">{c.about.map((p) => <p>{p}</p>)}</div>
+      </div>
+      <div class="blocks two">
+        <div class="block">
+          <h2 id="areas-title">{c.areasTitle}</h2>
+          <ul class="items items--single">{c.areas.map((a) => <li><strong>{a.t}</strong>{a.d.charAt(0).toUpperCase() + a.d.slice(1)}</li>)}</ul>
+        </div>
+        <div class="block">
+          <h2>{c.flowTitle}</h2>
+          <ul class="items items--single items--num">{c.flow.map((a) => <li><strong>{a.t}</strong>{a.d.charAt(0).toUpperCase() + a.d.slice(1)}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="why-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="why-title">{c.whyTitle}</h2>
+        <ul class="items items--single">{c.why.map((a) => <li><strong>{a.t}</strong>{a.d.charAt(0).toUpperCase() + a.d.slice(1)}</li>)}</ul>
+      </div>
+      <div class="cta-card">
+        <h2>{c.closing.title}</h2>
+        <p>{c.closing.text}</p>
+        <p class="strong">{c.closing.strong}</p>
+        <a class="btn btn--accent" href={`${routes.quote[lang]}?service=recruitment`}>{hu ? 'Ingyenes konzultációt kérek' : 'Request a free consultation'} <Icon name="arrow" class="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="lead-title">
+    <div class="wrap">
+      <h2 id="lead-title">{c.lead.title}</h2>
+      <div class="lead-grid">
+        <div class="person">
+          <Avatar name={c.lead.name} photo={dianaPhoto} size={180} class="portrait" />
+          <p class="pname">{c.lead.name}</p>
+          <p class="role mono">{c.lead.role}</p>
+          <a class="tlink" href={c.lead.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" size={18} /> LinkedIn</a>
+        </div>
+        <div class="prose bio">{c.lead.bio.map((p) => <p>{p}</p>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="rc-title">
+    <div class="wrap">
+      <h2 id="rc-title">{hu ? 'Lépj velünk kapcsolatba' : 'Get in touch'}</h2>
+      <ul class="contacts">
+        <li>
+          <span class="ic"><Icon name="mail" size={20} /></span>
+          <span><small>{t('common.email')}</small><a href={`mailto:${contact.hrEmail}`}>{contact.hrEmail}</a></span>
+        </li>
+        {
+          offices.map((o) => (
+            <li>
+              <span class="ic">
+                <Icon name="pin" size={20} />
+              </span>
+              <span>
+                <small>{o.city}</small>
+                {o.address[lang]}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .h-sm {
+    font-size: 1.125rem;
+  }
+  .empty p {
+    color: var(--ink-2);
+  }
+  .job-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .job {
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+  }
+  .more {
+    display: inline-flex;
+    gap: 8px;
+    font-weight: 500;
+  }
+  .about {
+    margin-bottom: 32px;
+  }
+  .two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cta-card {
+    align-self: start;
+    padding: 28px;
+    border-radius: var(--r);
+    background: var(--navy);
+    color: var(--white);
+  }
+  .cta-card h2 {
+    color: var(--white);
+  }
+  .cta-card p {
+    color: var(--on-navy-2);
+  }
+  .cta-card .strong {
+    color: var(--white);
+    font-weight: 700;
+  }
+  .lead-grid {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px 48px;
+    margin-top: 20px;
+  }
+  .person :global(.portrait) {
+    background: var(--white);
+    border: 1px solid var(--rule);
+  }
+  .pname {
+    margin: 14px 0 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .role {
+    margin: 2px 0 8px;
+    color: var(--ink-3);
+    font-size: 0.875rem;
+  }
+  .bio {
+    max-width: 72ch;
+  }
+  .contacts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .contacts li {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-s);
+    background: var(--white);
+  }
+  .contacts li > span:last-child {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.45;
+  }
+  .contacts small {
+    color: var(--ink-3);
+  }
+  .contacts a {
+    font-weight: 500;
+  }
+  .ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-s);
+    background: rgb(235 77 33 / 0.12);
+    color: var(--orange-ink);
+  }
+  @media (max-width: 860px) {
+    .two,
+    .lead-grid,
+    .contacts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

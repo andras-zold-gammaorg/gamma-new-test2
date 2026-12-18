@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { type Lang, type Alternates } from '../i18n/routes';
+import { type Lang, type Alternates, type NavId } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { contact, offices } from '../data/contact';
 
@@ -11,7 +11,7 @@ interface Props {
   title: string;
   description: string;
   alternates: Alternates;
-  current?: 'about' | 'services' | 'careers' | 'blog' | 'contact' | 'quote';
+  current?: NavId;
   keywords?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';

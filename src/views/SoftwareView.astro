@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContentBlocks from '../components/ContentBlocks.astro';
+import Icon from '../components/Icon.astro';
+import { alt, routes, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { software } from '../data/pages';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+const c = software[lang];
+---
+
+<Base lang={lang} title={c.seo.title} description={c.seo.description} alternates={alt('software')} current="software">
+  <PageHero crumbs={[{ label: 'Software' }]} label={c.label} title={c.title} />
+  <section class="section section--tight">
+    <div class="wrap split">
+      <div class="prose intro">
+        <h2 class="h-sm">{hu ? 'Egyedi szoftverfejlesztés' : 'Custom software development'}</h2>
+        {c.intro.map((p) => <p>{p}</p>)}
+      </div>
+      <div>
+        <ContentBlocks blocks={c.blocks} />
+        {
+          c.closing && (
+            <div class="closing">
+              {c.closing.paras.map((p) => (
+                <p>{p}</p>
+              ))}
+              <a class="btn btn--accent" href={`${routes.quote[lang]}?service=software`}>
+                {t('nav.quote')} <Icon name="arrow" class="arrow" />
+              </a>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .h-sm {
+    font-size: 1.125rem;
+  }
+  .intro {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    align-self: start;
+  }
+  .intro p:first-of-type {
+    color: var(--ink);
+  }
+  .closing {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--ink);
+  }
+  .closing p {
+    color: var(--ink);
+  }
+  @media (max-width: 860px) {
+    .intro {
+      position: static;
+    }
+  }
+</style>

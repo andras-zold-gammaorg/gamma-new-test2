@@ -12,6 +12,21 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
   trailingSlash: 'ignore',
+  // URLs of the first build → new structure (Dec 2026 spec: IT Security / Software / Recruitment as main menus)
+  redirects: {
+    '/szolgaltatasok': '/it-security/',
+    '/szolgaltatasok/it-security': '/it-security/penetracios-teszt/',
+    '/szolgaltatasok/it-security/[slug]': '/it-security/penetracios-teszt/[slug]',
+    '/szolgaltatasok/research': '/research/',
+    '/szolgaltatasok/software': '/software/',
+    '/szolgaltatasok/recruitment': '/recruitment/',
+    '/en/services': '/en/it-security/',
+    '/en/services/it-security': '/en/it-security/penetration-testing/',
+    '/en/services/it-security/[slug]': '/en/it-security/penetration-testing/[slug]',
+    '/en/services/research': '/en/research/',
+    '/en/services/software': '/en/software/',
+    '/en/services/recruitment': '/en/recruitment/',
+  },
   i18n: {
     defaultLocale: 'hu',
     locales: ['hu', 'en'],

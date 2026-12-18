@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LineIcon from '../components/LineIcon.astro';
+import Icon from '../components/Icon.astro';
+import { alt, routes, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+
+/** Research – content still to be written by the client (spec: "Ezt meg kell írni még"). See TODO.md. */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const hu = lang === 'hu';
+---
+
+<Base
+  lang={lang}
+  title={hu ? 'Research – Gammaorg' : 'Research – Gammaorg'}
+  description={hu ? 'A Gammaorg kutatási tevékenységének bemutatása hamarosan.' : 'An introduction of Gammaorg’s research activities is coming soon.'}
+  alternates={alt('research')}
+  current="research"
+>
+  <PageHero crumbs={[{ label: 'Research' }]} label="Research" title={hu ? 'Kutatás és fejlesztés' : 'Research and development'} />
+  <section class="section section--tight">
+    <div class="wrap soon">
+      <div class="icon"><LineIcon name="research" size={96} /></div>
+      <div>
+        <p class="label">{t('common.comingSoon')}</p>
+        <p class="lead">
+          {
+            hu
+              ? 'Saját kutatási és fejlesztési tevékenységünk részletes bemutatása hamarosan elkészül. Addig is szívesen válaszolunk a kérdéseidre.'
+              : 'A detailed introduction of our own research and development is on its way. In the meantime, we are happy to answer your questions.'
+          }
+        </p>
+        <div class="actions">
+          <a class="btn btn--accent" href={`${routes.quote[lang]}?service=research`}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
+          <a class="btn btn--ghost" href={routes.pentest[lang]}>Penetration test</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .soon {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 24px 48px;
+    align-items: center;
+    max-width: 900px;
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 160px;
+    height: 160px;
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+    background: var(--white);
+    color: var(--orange);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .soon {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

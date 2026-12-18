@@ -1,74 +1,31 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { routes, type Lang, type Alternates } from '../i18n/routes';
+import { routes, sections, type Lang, type Alternates, type RouteKey, type NavId } from '../i18n/routes';
 import { useT } from '../i18n/ui';
+import { pageLabel } from '../i18n/pages';
 
 interface Props {
   lang: Lang;
   alternates: Alternates;
-  current?: 'about' | 'services' | 'careers' | 'blog' | 'contact' | 'quote';
+  current?: NavId;
 }
 const { lang, alternates, current } = Astro.props;
 const t = useT(lang);
 const other: Lang = lang === 'hu' ? 'en' : 'hu';
-
-type Item = { id: NonNullable<Props['current']>; label: string; href: string; children?: { label: string; href: string }[] };
 const home = routes.home[lang];
-const svc = routes.services[lang];
-const car = routes.careers[lang];
-const con = routes.contact[lang];
+
+type Item = { id: NavId; label: string; href: string; children?: { label: string; href: string }[] };
+const kids = (keys: readonly RouteKey[]) => keys.map((k) => ({ label: pageLabel(k, lang), href: routes[k][lang] }));
 const items: Item[] = [
-  {
-    id: 'about',
-    label: t('nav.about'),
-    href: home,
-    children: [
-      { label: t('nav.about.about'), href: `${home}#rolunk` },
-      { label: t('nav.about.certs'), href: `${home}#kepesitesek` },
-      { label: t('nav.about.partners'), href: `${home}#partnerek` },
-      { label: t('nav.about.leaders'), href: `${home}#vezetoink` },
-      { label: t('nav.about.faq'), href: `${home}#gyik` },
-    ],
-  },
-  {
-    id: 'services',
-    label: t('nav.services'),
-    href: svc,
-    children: [
-      { label: 'IT Security', href: routes.itsec[lang] },
-      { label: 'Research', href: routes.research[lang] },
-      { label: 'Software', href: routes.software[lang] },
-      { label: 'Recruitment', href: routes.recruitment[lang] },
-      { label: t('nav.services.faq'), href: `${svc}#gyik` },
-    ],
-  },
-  {
-    id: 'careers',
-    label: t('nav.careers'),
-    href: car,
-    children: [
-      { label: t('nav.careers.join'), href: `${car}#csatlakozz` },
-      { label: t('nav.careers.projects'), href: `${car}#projektek` },
-      { label: t('nav.careers.why'), href: `${car}#miert-mi` },
-      { label: t('nav.careers.offer'), href: `${car}#amit-kinalunk` },
-      { label: t('nav.careers.quotes'), href: `${car}#velemenyek` },
-      { label: t('nav.careers.process'), href: `${car}#kivalasztas` },
-      { label: t('nav.careers.jobs'), href: `${car}#poziciok` },
-      { label: t('nav.careers.cv'), href: `${car}#cv` },
-      { label: t('nav.careers.contact'), href: `${car}#kapcsolat` },
-    ],
-  },
+  { id: 'about', label: t('nav.about'), href: home, children: kids(sections.about) },
+  { id: 'itsec', label: 'IT Security', href: routes.itsec[lang], children: kids(sections.itsec.slice(1)) },
+  { id: 'research', label: 'Research', href: routes.research[lang] },
+  { id: 'software', label: 'Software', href: routes.software[lang] },
+  { id: 'recruitment', label: 'Recruitment', href: routes.recruitment[lang] },
+  { id: 'careers', label: t('nav.careers'), href: routes.careers[lang], children: kids(sections.careers) },
   { id: 'blog', label: t('nav.blog'), href: routes.blog[lang] },
-  {
-    id: 'contact',
-    label: t('nav.contact'),
-    href: con,
-    children: [
-      { label: t('nav.contact.bp'), href: `${con}#budapest` },
-      { label: t('nav.contact.szeged'), href: `${con}#szeged` },
-    ],
-  },
+  { id: 'contact', label: t('nav.contact'), href: routes.contact[lang] },
 ];
 ---
 
@@ -168,17 +125,17 @@ const items: Item[] = [
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0 10px;
+    padding: 0 8px;
     color: var(--ink);
     font-weight: 500;
-    font-size: 0.9375rem;
+    font-size: 0.9063rem;
     text-decoration: none;
   }
   .menu-link::after {
     content: '';
     position: absolute;
-    left: 10px;
-    right: 10px;
+    left: 8px;
+    right: 8px;
     bottom: 8px;
     height: 2px;
     background: var(--orange);
@@ -254,7 +211,7 @@ const items: Item[] = [
     color: var(--ink);
     padding-left: 16px;
   }
-  @media (hover: hover) and (min-width: 1101px) {
+  @media (hover: hover) and (min-width: 1261px) {
     .menu-item:hover .submenu {
       opacity: 1;
       visibility: visible;
@@ -319,7 +276,7 @@ const items: Item[] = [
     display: none;
   }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1260px) {
     .burger {
       display: grid;
     }
@@ -461,5 +418,5 @@ const items: Item[] = [
         el.querySelector('[data-sub-toggle]')?.setAttribute('aria-expanded', 'false');
       });
   });
-  window.matchMedia('(min-width: 1101px)').addEventListener('change', (m) => m.matches && setMenu(false));
+  window.matchMedia('(min-width: 1261px)').addEventListener('change', (m) => m.matches && setMenu(false));
 </script>

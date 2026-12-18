@@ -5,9 +5,11 @@ import { chapters } from '../data/story';
 /** Pinned story: sticky stage + scrolling steps. Each step in view sets data-step on the stage. */
 interface Props {
   lang: Lang;
+  /** Override the default chapters (e.g. the penetration test process from the spec). */
+  items?: { title: string; text: string[] | string }[];
 }
-const { lang } = Astro.props;
-const steps = chapters[lang];
+const { lang, items } = Astro.props;
+const steps = (items ?? chapters[lang]).map((c) => ({ ...c, text: Array.isArray(c.text) ? c.text : [c.text] }));
 ---
 
 <div class="story" data-story>
@@ -43,7 +45,7 @@ const steps = chapters[lang];
   .stage-pin {
     position: sticky;
     top: calc(var(--header-h) + 4vh);
-    height: min(78vh, 680px);
+    height: min(70vh, 600px);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -70,7 +72,7 @@ const steps = chapters[lang];
     list-style: none;
   }
   .step {
-    min-height: 72vh;
+    min-height: 56vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -82,9 +84,9 @@ const steps = chapters[lang];
     opacity: 1;
   }
   .step:first-child {
-    min-height: 56vh;
+    min-height: 46vh;
     justify-content: flex-start;
-    padding-top: 12vh;
+    padding-top: 8vh;
   }
   .step:last-child {
     min-height: 64vh;
@@ -95,14 +97,14 @@ const steps = chapters[lang];
     font-size: 1rem;
   }
   .step h3 {
-    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
     line-height: 1.05;
     letter-spacing: -0.025em;
   }
   .step p:not(.num) {
     max-width: 44ch;
     color: var(--ink-2);
-    font-size: 1.125rem;
+    font-size: 1rem;
   }
   /* no JS: everything readable */
   :global(html:not(.js)) .step {

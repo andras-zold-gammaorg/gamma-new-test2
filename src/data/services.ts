@@ -47,17 +47,21 @@ const byLang: Record<Lang, Service[]> = { hu: servicesHu, en: servicesEn };
 export const getServices = (lang: Lang) => byLang[lang];
 export const getService = (lang: Lang, id: string) => byLang[lang].find((s) => s.id === id);
 
-/** Other business lines, for the quote form's multi-select. */
+/** Other services and business lines, for the quote form's multi-select (spec Dec 2026). */
 export const businessLines = {
   hu: [
+    { id: 'itaudit', label: 'IT audit felkészítés' },
+    { id: 'training', label: 'Oktatás – IT Security képzések' },
+    { id: 'software', label: 'Software – egyedi szoftverfejlesztés' },
+    { id: 'recruitment', label: 'Recruitment – IT szakemberek toborzása' },
     { id: 'research', label: 'Research' },
-    { id: 'software', label: 'Software – egyedi szoftver- és alkalmazásfejlesztés' },
-    { id: 'recruitment', label: 'Recruitment' },
   ],
   en: [
+    { id: 'itaudit', label: 'IT audit preparation' },
+    { id: 'training', label: 'Training – IT security courses' },
+    { id: 'software', label: 'Software – custom software development' },
+    { id: 'recruitment', label: 'Recruitment – hiring IT professionals' },
     { id: 'research', label: 'Research' },
-    { id: 'software', label: 'Software – custom software and application development' },
-    { id: 'recruitment', label: 'Recruitment' },
   ],
 } satisfies Record<Lang, { id: string; label: string }[]>;
 

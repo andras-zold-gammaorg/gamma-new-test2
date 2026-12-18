@@ -46,15 +46,15 @@ const serviceLd = {
 };
 ---
 
-<Base lang={lang} title={s.seoTitle} description={s.seoDescription} alternates={alternates} current="services" jsonLd={[serviceLd]}>
+<Base lang={lang} title={s.seoTitle} description={s.seoDescription} alternates={alternates} current="itsec" jsonLd={[serviceLd]}>
   <PageHero
     size="l"
     label={`IT Security ${num} / ${String(all.length).padStart(2, '0')}`}
     title={s.title}
     lead={s.lead}
     crumbs={[
-      { label: t('nav.services'), href: routes.services[lang] },
       { label: 'IT Security', href: routes.itsec[lang] },
+      { label: 'Penetration test', href: routes.pentest[lang] },
       { label: s.title },
     ]}
   />

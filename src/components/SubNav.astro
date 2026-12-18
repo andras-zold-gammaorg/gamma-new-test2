@@ -1,0 +1,152 @@
+---
+/**
+ * Sibling-page navigation for a menu section: a compact tab bar (top) or a "next page" pager (bottom).
+ * Every subpage has its own URL (client feedback), this ties them together.
+ */
+import Icon from './Icon.astro';
+import { routes, sections, type Lang, type RouteKey, type SectionKey } from '../i18n/routes';
+import { tabLabel, pageLabel } from '../i18n/pages';
+
+interface Props {
+  lang: Lang;
+  section: SectionKey;
+  current: RouteKey;
+  variant?: 'tabs' | 'next';
+}
+const { lang, section, current, variant = 'tabs' } = Astro.props;
+const keys = sections[section] as readonly RouteKey[];
+const idx = keys.indexOf(current);
+const next = idx >= 0 && idx < keys.length - 1 ? keys[idx + 1] : undefined;
+const hu = lang === 'hu';
+---
+
+{
+  variant === 'tabs' ? (
+    <nav class="subnav" aria-label={hu ? 'Aloldalak' : 'Subpages'}>
+      <div class="wrap">
+        <ul>
+          {keys.map((k, i) => (
+            <li>
+              <a href={routes[k][lang]} aria-current={k === current ? 'page' : undefined}>
+                <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+                {tabLabel(k, lang)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  ) : (
+    next && (
+      <div class="wrap">
+        <a class="next" href={routes[next][lang]}>
+          <span class="mono">{hu ? 'Következő oldal' : 'Next page'}</span>
+          <span class="t">
+            {pageLabel(next, lang)} <Icon name="arrow" size={20} />
+          </span>
+        </a>
+      </div>
+    )
+  )
+}
+
+<style>
+  .subnav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 30;
+    border-bottom: 1px solid var(--rule);
+    background: rgb(245 243 238 / 0.94);
+    backdrop-filter: blur(10px);
+  }
+  .subnav ul {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .subnav ul::-webkit-scrollbar {
+    display: none;
+  }
+  .subnav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 12px;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .subnav a .mono {
+    color: var(--ink-3);
+    font-size: 0.8125rem;
+  }
+  .subnav a::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: -1px;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
+  }
+  .subnav a:hover {
+    color: var(--ink);
+  }
+  .subnav a[aria-current='page'] {
+    color: var(--ink);
+  }
+  .subnav a[aria-current='page'] .mono {
+    color: var(--orange-ink);
+  }
+  .subnav a[aria-current='page']::after,
+  .subnav a:hover::after {
+    transform: none;
+  }
+  .next {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    margin: 0 0 clamp(48px, 6vw, 80px);
+    padding: 20px 0 0;
+    border-top: 1px solid var(--ink);
+    color: var(--ink);
+    text-align: right;
+    text-decoration: none;
+  }
+  .next .mono {
+    color: var(--ink-3);
+    font-size: 0.875rem;
+  }
+  .next .t {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    transition: color 0.2s;
+  }
+  .next .t :global(svg) {
+    color: var(--orange);
+    transition: transform 0.3s var(--ease);
+  }
+  .next:hover .t {
+    color: var(--orange-ink);
+  }
+  .next:hover .t :global(svg) {
+    transform: translateX(4px);
+  }
+</style>

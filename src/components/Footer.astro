@@ -1,6 +1,8 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
+import badge from '../assets/brand/szeretheto-munkahely-2026.jpg';
 import { routes, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { contact, offices } from '../data/contact';
@@ -30,6 +32,9 @@ const year = new Date().getFullYear();
           <Icon name="youtube" size={20} />
         </a>
       </div>
+      <a class="badge" href={routes.careers[lang]} title={lang === 'hu' ? 'Szerethető Munkahelyek 2026' : 'Lovable Workplaces 2026'}>
+        <Image src={badge} alt={lang === 'hu' ? 'Szerethető Munkahelyek 2026 díj' : 'Lovable Workplaces 2026 award'} width={96} height={96} />
+      </a>
     </div>
 
     <div>
@@ -50,7 +55,7 @@ const year = new Date().getFullYear();
         {
           offices.map((o) => (
             <li>
-              <a href={`${routes.contact[lang]}#${o.id}`}>
+              <a href={routes.contact[lang]}>
                 <Icon name="pin" size={18} />
                 <span>{o.address[lang]}</span>
               </a>
@@ -63,7 +68,9 @@ const year = new Date().getFullYear();
     <div>
       <h2 class="f-title">{t('footer.links')}</h2>
       <ul class="f-list">
-        <li><a href={routes.services[lang]}>{t('nav.services')}</a></li>
+        <li><a href={routes.itsec[lang]}>IT Security</a></li>
+        <li><a href={routes.software[lang]}>Software</a></li>
+        <li><a href={routes.recruitment[lang]}>Recruitment</a></li>
         <li><a href={routes.careers[lang]}>{t('nav.careers')}</a></li>
         <li><a href={routes.blog[lang]}>{t('nav.blog')}</a></li>
         <li><a href={routes.quote[lang]}>{t('nav.quote')}</a></li>
@@ -84,7 +91,7 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     margin-top: auto;
-    padding-top: clamp(64px, 8vw, 104px);
+    padding-top: clamp(48px, 6vw, 72px);
     background: var(--navy);
     color: var(--on-navy);
   }
@@ -102,6 +109,20 @@ const year = new Date().getFullYear();
   .social {
     display: flex;
     gap: 8px;
+  }
+  .badge {
+    display: inline-block;
+    margin-top: 20px;
+    border-radius: var(--r);
+    overflow: hidden;
+    transition: transform 0.3s var(--ease);
+  }
+  .badge:hover {
+    transform: translateY(-2px);
+  }
+  .badge :global(img) {
+    width: 88px;
+    height: 88px;
   }
   .social a {
     display: grid;

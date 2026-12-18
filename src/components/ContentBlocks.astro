@@ -1,0 +1,54 @@
+---
+import type { Block } from '../data/pages';
+/** Renders the text/list/strong blocks of the Dec 2026 content pages consistently. */
+interface Props {
+  blocks: Block[];
+  startIndex?: number;
+}
+const { blocks, startIndex = 1 } = Astro.props;
+let n = startIndex - 1;
+const num = () => String(++n).padStart(2, '0');
+---
+
+<div class="blocks">
+  {
+    blocks.map((b) =>
+      b.kind === 'strong' ? (
+        <p class="callout">{b.text}</p>
+      ) : (
+        <div class="block">
+          {b.title && (
+            <>
+              <p class="label">{num()}</p>
+              <h2>{b.title}</h2>
+            </>
+          )}
+          {b.kind === 'text' && b.paras.map((p) => <p>{p}</p>)}
+          {b.kind === 'list' && (
+            <>
+              {b.lead && <p>{b.lead}</p>}
+              <ul class:list={['items', { 'items--num': b.numbered }]}>
+                {b.items.map((it) => (
+                  <li>
+                    {it.t && <strong>{it.t}</strong>}
+                    {it.t ? it.d.charAt(0).toUpperCase() + it.d.slice(1) : it.d}
+                  </li>
+                ))}
+              </ul>
+              {b.after?.map((p) => <p class="after">{p}</p>)}
+            </>
+          )}
+        </div>
+      ),
+    )
+  }
+</div>
+
+<style>
+  .block :global(.label) {
+    margin-bottom: 6px;
+  }
+  .after {
+    margin-top: 14px;
+  }
+</style>
