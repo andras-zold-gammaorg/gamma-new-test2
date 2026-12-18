@@ -39,7 +39,7 @@ Set `SITE_URL` before building, since it's used for canonical URLs, the sitemap 
 | Contacts, offices, maps | `src/data/contact.ts` |
 | Form email logic | `src/pages/api/*.ts`, `src/lib/mail.ts`, validation shared with the browser in `src/lib/validate.ts` |
 | Design tokens / base styles | `src/styles/global.css` |
-| Photos and partner logos | `npm run prepare-images` regenerates `src/assets/photos` and `src/assets/partners` from the client folders |
+| Photos, portraits, partner logos, badges | Processed images in `src/assets/` (photos, team, partners, brand, certs) |
 
 ### Adding a blog post
 Create `src/content/blog/hu/<slug>.md` and optionally `src/content/blog/en/<slug>.md` with frontmatter

@@ -15,7 +15,7 @@ import { pageLabel } from '../i18n/pages';
 import { careersHero, whyUs, offer, testimonials, process, cvBlock } from '../data/careers';
 import { getJobs } from '../data/jobs';
 
-import badge from '../assets/brand/szeretheto-munkahely-2026.jpg';
+import badge from '../assets/brand/szeretheto-munkahely-2026.png';
 import pTeam from '../assets/photos/careers/csapat2025.jpg';
 import pAward from '../assets/photos/careers/szeretheto-munkahely.jpg';
 import pSail from '../assets/photos/careers/vitorlazas.jpg';
@@ -95,7 +95,7 @@ const seoDesc = A(
                 {t('nav.careers.cv')} <Icon name="arrow" class="arrow" />
               </a>
               <a class="award" href={routes.whyUs[lang]} title="Szerethető Munkahelyek 2026">
-                <Image src={badge} alt={A('Szerethető Munkahelyek 2026 díj', 'Lovable Workplaces 2026 award')} width={88} height={88} />
+                <Image src={badge} alt={A('Szerethető Munkahelyek 2026 díj', 'Lovable Workplaces 2026 award')} width={144} />
                 <span>{A('Szerethető Munkahely 2026', 'Lovable Workplace 2026')}</span>
               </a>
             </div>
@@ -278,9 +278,8 @@ const seoDesc = A(
     text-decoration: none;
   }
   .award :global(img) {
-    width: 64px;
-    height: 64px;
-    border-radius: var(--r);
+    width: 72px;
+    height: auto;
   }
   .jobs {
     display: grid;

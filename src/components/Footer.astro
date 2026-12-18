@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { Image } from 'astro:assets';
-import badge from '../assets/brand/szeretheto-munkahely-2026.jpg';
+import badge from '../assets/brand/szeretheto-munkahely-2026-light.png'; // reversed (white) version for the navy footer
 import { routes, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { contact, offices } from '../data/contact';
@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
         </a>
       </div>
       <a class="badge" href={routes.careers[lang]} title={lang === 'hu' ? 'Szerethető Munkahelyek 2026' : 'Lovable Workplaces 2026'}>
-        <Image src={badge} alt={lang === 'hu' ? 'Szerethető Munkahelyek 2026 díj' : 'Lovable Workplaces 2026 award'} width={96} height={96} />
+        <Image src={badge} alt={lang === 'hu' ? 'Szerethető Munkahelyek 2026 díj' : 'Lovable Workplaces 2026 award'} width={160} />
       </a>
     </div>
 
@@ -113,16 +113,14 @@ const year = new Date().getFullYear();
   .badge {
     display: inline-block;
     margin-top: 20px;
-    border-radius: var(--r);
-    overflow: hidden;
     transition: transform 0.3s var(--ease);
   }
   .badge:hover {
     transform: translateY(-2px);
   }
   .badge :global(img) {
-    width: 88px;
-    height: 88px;
+    width: 96px;
+    height: auto;
   }
   .social a {
     display: grid;
