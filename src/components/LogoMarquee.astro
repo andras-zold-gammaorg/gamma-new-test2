@@ -1,18 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import type { Lang } from '../i18n/routes';
 import { partners } from '../data/about';
-/** Two slow rows of white client logos (on navy), opposite directions, with a pause button. Static grid under reduced motion. */
-interface Props {
-  lang: Lang;
-}
-const { lang } = Astro.props;
-const hu = lang === 'hu';
+/** Two slow rows of white client logos (on navy), opposite directions, paused on hover. Static grid under reduced motion. */
 const half = Math.ceil(partners.length / 2);
 const rows = [partners.slice(0, half), partners.slice(half)];
 ---
 
-<div class="marquee" data-marquee>
+<div class="marquee">
   <ul class="sr-only">{partners.map((p) => <li>{p.name}</li>)}</ul>
   <div class="view">
     {
@@ -31,10 +25,6 @@ const rows = [partners.slice(0, half), partners.slice(half)];
       ))
     }
   </div>
-  <button type="button" class="pause" data-pause data-l-pause={hu ? 'Logók megállítása' : 'Pause logos'} data-l-play={hu ? 'Logók indítása' : 'Play logos'} aria-label={hu ? 'Logók megállítása' : 'Pause logos'}>
-    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" class="i-pause"><rect x="1.5" y="1" width="3" height="10" fill="currentColor"></rect><rect x="7.5" y="1" width="3" height="10" fill="currentColor"></rect></svg>
-    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" class="i-play"><path d="M2.5 1v10l8-5z" fill="currentColor"></path></svg>
-  </button>
 </div>
 
 <style>
@@ -55,7 +45,6 @@ const rows = [partners.slice(0, half), partners.slice(half)];
     animation-direction: reverse;
     animation-duration: 70s;
   }
-  .marquee[data-paused] .track,
   .view:hover .track {
     animation-play-state: paused;
   }
@@ -79,28 +68,6 @@ const rows = [partners.slice(0, half), partners.slice(half)];
     object-fit: contain;
     opacity: 0.85;
   }
-  .pause {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    margin: 4px 0 0 auto;
-    border: 1px solid var(--on-navy-rule);
-    border-radius: var(--r-s);
-    background: none;
-    color: var(--white);
-    cursor: pointer;
-  }
-  .pause:hover {
-    border-color: var(--orange);
-  }
-  .pause .i-play,
-  .marquee[data-paused] .pause .i-pause {
-    display: none;
-  }
-  .marquee[data-paused] .pause .i-play {
-    display: block;
-  }
   @keyframes slide {
     to {
       transform: translateX(-50%);
@@ -123,18 +90,5 @@ const rows = [partners.slice(0, half), partners.slice(half)];
       flex-wrap: wrap;
       justify-content: center;
     }
-    .pause {
-      display: none;
-    }
   }
 </style>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((m) => {
-    const b = m.querySelector<HTMLButtonElement>('[data-pause]')!;
-    b.addEventListener('click', () => {
-      const p = m.toggleAttribute('data-paused');
-      b.setAttribute('aria-label', (p ? b.dataset.lPlay : b.dataset.lPause) ?? '');
-    });
-  });
-</script>
