@@ -3,11 +3,12 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import HeroMark from '../components/HeroMark.astro';
 import Industries from '../components/Industries.astro';
+import LogoMarquee from '../components/LogoMarquee.astro';
 import Leaders from '../components/Leaders.astro';
 import Icon from '../components/Icon.astro';
 import { alt, homeAnchors, routes, type Lang } from '../i18n/routes';
 import { pageLabel } from '../i18n/pages';
-import { aboutText, aboutAddition, certBadges, certPage, homeHero, partners, partnersPage } from '../data/about';
+import { aboutText, aboutAddition, certBadges, certPage, homeHero, partnersPage } from '../data/about';
 import { pentest } from '../data/pages';
 import { inline } from '../lib/text';
 
@@ -98,15 +99,7 @@ const lines = [
       <h2 id="partners-title">{pp.subtitle}</h2>
       <p>{pp.lead} {pp.paras.join(' ')} <strong>{pp.strong}</strong></p>
       <p>{pp.note}</p>
-      <ul class="logos">
-        {
-          partners.map((p) => (
-            <li>
-              <Image src={p.img} alt={p.name} height={56} densities={[1, 2]} />
-            </li>
-          ))
-        }
-      </ul>
+      <LogoMarquee lang={lang} />
       <h3 class="ind-title">{pp.industriesTitle}</h3>
       <Industries lang={lang} />
     </div>
@@ -219,32 +212,6 @@ const lines = [
   .certs :global(img:hover) {
     transform: translateY(-3px) scale(1.03);
   }
-  /* Partner list as on the first version of the site: loose white logos, no cells */
-  .logos {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 20px 28px;
-    align-items: center;
-    margin: 24px 0 28px;
-    padding: 0;
-    list-style: none;
-  }
-  .logos li {
-    display: grid;
-    place-items: center;
-    height: 56px;
-  }
-  .logos :global(img) {
-    width: auto;
-    max-width: 130px;
-    max-height: 44px;
-    object-fit: contain;
-    opacity: 0.82;
-    transition: opacity 0.2s;
-  }
-  .logos :global(img:hover) {
-    opacity: 1;
-  }
   .ind-title {
     margin-bottom: 12px;
   }
@@ -299,10 +266,6 @@ const lines = [
   @media (max-width: 520px) {
     .certs {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .logos {
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 18px;
     }
   }
 </style>
