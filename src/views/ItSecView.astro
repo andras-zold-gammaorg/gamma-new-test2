@@ -101,7 +101,7 @@ const title =
     page === 'pentest' && (
       <>
         <section class="section">
-          <div class="wrap split">
+          <div class="wrap blocks">
             <div class="prose intro">
               {pt.intro.map((p) => (
                 <p>{p}</p>
@@ -112,20 +112,20 @@ const title =
         </section>
         <section class="section section--alt" aria-labelledby="proc-title">
           <div class="wrap">
-            <p class="label">03</p>
-            <h2 id="proc-title">{hu ? 'Hogyan zajlik egy penetrációs teszt?' : 'How does a penetration test work?'}</h2>
+            <h2 id="proc-title">
+              <span class="h-num">03</span>{hu ? 'Hogyan zajlik egy penetrációs teszt?' : 'How does a penetration test work?'}</h2>
             <StoryChapters lang={lang} items={pt.steps} />
           </div>
         </section>
         <section class="section" aria-labelledby="svc-title">
           <div class="wrap">
-            <p class="label">04</p>
-            <h2 id="svc-title">{hu ? 'Vizsgálattípusaink' : 'Our assessment types'}</h2>
+            <h2 id="svc-title">
+              <span class="h-num">04</span>{hu ? 'Vizsgálattípusaink' : 'Our assessment types'}</h2>
             <ServiceIndex lang={lang} />
           </div>
         </section>
         <section class="section on-navy depth">
-          <div class="wrap split">
+          <div class="wrap">
             <h2>{pt.depth.title}</h2>
             <div>
               {pt.depth.paras.map((p) => (
@@ -144,7 +144,7 @@ const title =
   {
     (page === 'itaudit' || page === 'training') && (
       <section class="section">
-        <div class="wrap split">
+        <div class="wrap blocks">
           <div class="prose intro">
             {content[page]!.intro.map((p) => (
               <p>{p}</p>
@@ -212,7 +212,7 @@ const title =
   .area {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     height: 100%;
     color: var(--ink);
   }
@@ -248,7 +248,7 @@ const title =
     font-size: 1.0625rem;
   }
   .closing {
-    margin-top: 32px;
+    margin-top: 20px;
   }
   .closing .btn {
     margin-top: 8px;
@@ -292,7 +292,7 @@ const title =
     scroll-margin-top: calc(var(--header-h) + 64px);
   }
   .group + .group {
-    margin-top: 36px;
+    margin-top: 22px;
   }
   .group h2 {
     font-size: 1.25rem;

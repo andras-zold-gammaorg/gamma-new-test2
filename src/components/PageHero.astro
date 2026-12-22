@@ -1,5 +1,5 @@
 ---
-/** Compact inner-page header: mono breadcrumb, title (max ~2 lines), lead beside it on desktop. */
+/** Compact inner-page header: mono breadcrumb, title (max ~2 lines), lead directly under it. */
 interface Props {
   title: string;
   lead?: string;
@@ -24,44 +24,25 @@ const { title, lead, label, crumbs } = Astro.props;
         </nav>
       )
     }
-    <div class:list={['grid', { solo: !lead }]}>
-      <div>
-        {label && <p class="label">{label}</p>}
-        <h1>{title}</h1>
-      </div>
-      {lead && <p class="lead">{lead}</p>}
-    </div>
+    {label && <p class="label">{label}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
     <slot />
   </div>
 </section>
 
 <style>
   .phero {
-    padding-block: clamp(28px, 4vw, 52px) clamp(24px, 3vw, 40px);
+    padding-block: clamp(18px, 2.2vw, 30px) clamp(14px, 1.8vw, 24px);
   }
   .phero :global(.breadcrumb) {
-    margin-bottom: 18px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    gap: 16px clamp(24px, 4vw, 64px);
-    align-items: end;
-  }
-  .grid.solo {
-    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 10px;
   }
   h1 {
     margin: 0;
-    max-width: 26ch;
+    max-width: 34ch;
   }
   .lead {
-    margin: 0;
-    max-width: 62ch;
-  }
-  @media (max-width: 860px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
+    margin: 10px 0 0;
   }
 </style>

@@ -40,12 +40,12 @@ const steps = (items ?? chapters[lang]).map((c) => ({ ...c, text: Array.isArray(
   .story {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: clamp(32px, 5vw, 80px);
+    gap: clamp(24px, 4vw, 56px);
   }
   .stage-pin {
     position: sticky;
     top: calc(var(--header-h) + 4vh);
-    height: min(70vh, 600px);
+    height: min(58vh, 480px);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -72,11 +72,11 @@ const steps = (items ?? chapters[lang]).map((c) => ({ ...c, text: Array.isArray(
     list-style: none;
   }
   .step {
-    min-height: 56vh;
+    min-height: 34vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 24px 0;
+    padding: 12px 0;
     opacity: 0.35;
     transition: opacity 0.5s;
   }
@@ -84,21 +84,19 @@ const steps = (items ?? chapters[lang]).map((c) => ({ ...c, text: Array.isArray(
     opacity: 1;
   }
   .step:first-child {
-    min-height: 46vh;
-    justify-content: flex-start;
-    padding-top: 8vh;
+    min-height: 30vh;
   }
   .step:last-child {
-    min-height: 64vh;
+    min-height: 40vh;
   }
   .num {
-    margin: 0 0 12px;
+    margin: 0 0 6px;
     color: var(--orange-ink);
     font-size: 1rem;
   }
   .step h3 {
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-    line-height: 1.05;
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    line-height: 1.15;
     letter-spacing: -0.025em;
   }
   .step p:not(.num) {
@@ -133,12 +131,12 @@ const steps = (items ?? chapters[lang]).map((c) => ({ ...c, text: Array.isArray(
     .step,
     .step:first-child,
     .step:last-child {
-      min-height: 52svh;
+      min-height: 38svh;
       justify-content: center;
-      padding-top: 24px;
+      padding-top: 12px;
     }
     .step h3 {
-      font-size: 1.875rem;
+      font-size: 1.375rem;
     }
   }
 </style>

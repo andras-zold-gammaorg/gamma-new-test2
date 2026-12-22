@@ -70,7 +70,7 @@ const jobs = recruitmentJobs[lang];
 
   <section class="section" aria-labelledby="areas-title">
     <div class="wrap">
-      <div class="split about">
+      <div class="about">
         <p class="label">{hu ? 'Partnereinknek' : 'For partners'}</p>
         <div class="prose">{c.about.map((p) => <p>{p}</p>)}</div>
       </div>
@@ -168,14 +168,14 @@ const jobs = recruitmentJobs[lang];
     font-weight: 500;
   }
   .about {
-    margin-bottom: 32px;
+    margin-bottom: 20px;
   }
   .two {
     grid-template-columns: 1fr 1fr;
   }
   .cta-card {
     align-self: start;
-    padding: 28px;
+    padding: 22px;
     border-radius: var(--r);
     background: var(--navy);
     color: var(--white);
@@ -193,8 +193,8 @@ const jobs = recruitmentJobs[lang];
   .lead-grid {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
-    gap: 24px 48px;
-    margin-top: 20px;
+    gap: 16px 36px;
+    margin-top: 12px;
   }
   .person :global(.portrait) {
     background: var(--white);
@@ -211,13 +211,12 @@ const jobs = recruitmentJobs[lang];
     font-size: 0.875rem;
   }
   .bio {
-    max-width: 72ch;
   }
   .contacts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
-    margin: 16px 0 0;
+    margin: 10px 0 0;
     padding: 0;
     list-style: none;
   }
