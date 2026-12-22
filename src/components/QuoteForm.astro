@@ -71,7 +71,7 @@ const groups = [
               </span>
               <Icon name="chevron" size={18} class="ms-chev" />
             </button>
-            <fieldset class="ms-panel" id="q-svc-panel" data-ms-panel>
+            <fieldset class="ms-panel" id="q-svc-panel" data-ms-panel tabindex="-1">
               <legend class="sr-only">{t('form.services')}</legend>
               {
                 groups.map((g) => (
@@ -163,6 +163,9 @@ const groups = [
     max-height: 320px;
     overflow-y: auto;
   }
+  .ms-panel:focus {
+    outline: none;
+  }
   :global(.js) .ms-panel {
     position: absolute;
     z-index: 20;
@@ -204,7 +207,7 @@ const groups = [
   }
   .ms-opt:hover,
   .ms-opt:focus-within {
-    background: var(--paper);
+    background: var(--paper-2);
   }
   .ms-opt input {
     position: absolute;
@@ -348,8 +351,11 @@ const groups = [
     document.addEventListener('click', (e) => {
       if (!ms.contains(e.target as Node)) open(false);
     });
+    // Close when the focus moves to another field. The panel has tabindex="-1" so that pressing the mouse on an
+    // option or the scrollbar keeps the focus inside; otherwise it jumps to <main> (also focusable) and the list
+    // would close before the click counts.
     ms.addEventListener('focusout', (e) => {
-      if (!ms.contains(e.relatedTarget as Node)) open(false);
+      if (e.relatedTarget && !ms.contains(e.relatedTarget as Node)) open(false);
     });
 
     // Pre-select from ?service=<id> (CTA buttons on service pages)
