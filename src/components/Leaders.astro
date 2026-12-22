@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import { owner, leaders, type Person } from '../data/about';
 import { routes, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
-/** Leaders one under another: portrait, position, clickable area, contacts. */
+/** Leaders in two columns: portrait, position, clickable area, contacts. */
 interface Props {
   lang: Lang;
 }
@@ -12,40 +12,55 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const hu = lang === 'hu';
 const people: Person[] = [owner, ...leaders];
+const reachable = (p: Person) => Boolean(p.email || p.linkedin);
+// left: people with direct contacts, right: the others
+const columns = [people.filter(reachable), people.filter((p) => !reachable(p))];
 ---
 
-<ul class="people">
-  {people.map((p, i) => (
-    <li class:list={{ first: i === 0 }}>
-      <Avatar name={p.name} photo={p.photo} size={i === 0 ? 112 : 88} class="portrait" />
-      <div class="who">
-        <h3 class="pname">{p.name}</h3>
-        <p class="role mono">{p.role[lang]}</p>
-        {p.area && (
-          <a class="area tlink" href={routes[p.area.route][lang]}>
-            <span class="mono">{hu ? 'Terület:' : 'Area:'}</span> {p.area.label[lang]} <Icon name="arrow" size={16} />
-          </a>
-        )}
-      </div>
-      {(p.email || p.linkedin) && (
-        <div class="contact-icons">
-          {p.email && (
-            <a href={`mailto:${p.email}`} aria-label={`${t('common.email')}: ${p.name}`} title={p.email}>
-              <Icon name="mail" size={18} />
-            </a>
-          )}
-          {p.linkedin && (
-            <a href={p.linkedin} target="_blank" rel="noopener" aria-label={`LinkedIn: ${p.name}`}>
-              <Icon name="linkedin" size={18} />
-            </a>
-          )}
-        </div>
-      )}
-    </li>
-  ))}
-</ul>
+<div class="cols">
+  {
+    columns.map((col) => (
+      <ul class="people">
+        {col.map((p) => (
+          <li>
+            <Avatar name={p.name} photo={p.photo} size={96} shape="round" class="portrait" />
+            <div class="who">
+              <h3 class="pname">{p.name}</h3>
+              <p class="role mono">{p.role[lang]}</p>
+              {p.area && (
+                <a class="area tlink" href={routes[p.area.route][lang]}>
+                  <span class="mono">{hu ? 'Terület:' : 'Area:'}</span> {p.area.label[lang]} <Icon name="arrow" size={16} />
+                </a>
+              )}
+            </div>
+            {reachable(p) && (
+              <div class="contact-icons">
+                {p.email && (
+                  <a href={`mailto:${p.email}`} aria-label={`${t('common.email')}: ${p.name}`} title={p.email}>
+                    <Icon name="mail" size={18} />
+                  </a>
+                )}
+                {p.linkedin && (
+                  <a href={p.linkedin} target="_blank" rel="noopener" aria-label={`LinkedIn: ${p.name}`}>
+                    <Icon name="linkedin" size={18} />
+                  </a>
+                )}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    ))
+  }
+</div>
 
 <style>
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
   .people {
     margin: 0;
     padding: 0;
@@ -54,14 +69,15 @@ const people: Person[] = [owner, ...leaders];
   .people li {
     display: grid;
     grid-template-columns: auto 1fr auto;
-    gap: 20px;
+    gap: 16px;
     align-items: center;
     padding: 9px 0;
     border-bottom: 1px solid var(--rule);
   }
   .people :global(.portrait) {
     background: var(--white);
-    border: 1px solid var(--rule);
+    border: 3px solid var(--navy-4);
+    box-shadow: none;
   }
   .people :global(.portrait img) {
     object-fit: cover;
@@ -70,9 +86,6 @@ const people: Person[] = [owner, ...leaders];
   .pname {
     margin: 0;
     font-size: 1.25rem;
-  }
-  .first .pname {
-    font-size: 1.5rem;
   }
   .role {
     margin: 0;
@@ -111,6 +124,17 @@ const people: Person[] = [owner, ...leaders];
   }
   .people li:last-child {
     border-bottom: 0;
+  }
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+    .people li:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+    .people:last-child li:last-child {
+      border-bottom: 0;
+    }
   }
   @media (max-width: 640px) {
     .people li {
