@@ -6,7 +6,7 @@ import badge from '../assets/brand/szeretheto-munkahely-2026-light.png'; // reve
 import { routes, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { contact, offices } from '../data/contact';
-import { certBadges } from '../data/about';
+import { mainCerts } from '../data/about';
 
 interface Props {
   lang: Lang;
@@ -17,8 +17,8 @@ const intro =
   lang === 'hu'
     ? 'A Gammaorg Zrt. 2019 óta segíti a vállalatok biztonságos működését. Fő profilunk az IT biztonság: etikus hackelés, penetrációs tesztelés, IT biztonsági tanácsadás és egyedi szoftverfejlesztés.'
     : 'Since 2019, Gammaorg Zrt. has been helping companies operate securely. Our core focus is IT security: ethical hacking, penetration testing, IT security consulting and custom software development.';
-// Offensive Security certificates, shown next to the award badge
-const osCerts = certBadges.filter((c) => c.name.startsWith('OS'));
+// the award badge is left out on the main page (client request)
+const isHome = Astro.url.pathname.replace(/\/?$/, '/') === routes.home[lang];
 const year = new Date().getFullYear();
 ---
 
@@ -36,10 +36,10 @@ const year = new Date().getFullYear();
         </a>
       </div>
       <div class="badges">
-        <a class="badge" href={routes.careers[lang]} title={lang === 'hu' ? 'Szerethető Munkahelyek 2026' : 'Lovable Workplaces 2026'}>
+        {!isHome && <a class="badge" href={routes.careers[lang]} title={lang === 'hu' ? 'Szerethető Munkahelyek 2026' : 'Lovable Workplaces 2026'}>
           <Image src={badge} alt={lang === 'hu' ? 'Szerethető Munkahelyek 2026 díj' : 'Lovable Workplaces 2026 award'} width={160} />
-        </a>
-        {osCerts.map((c) => <Image src={c.img} alt={c.name} width={160} class="cert" />)}
+        </a>}
+        {mainCerts.map((c) => <Image src={c.img} alt={c.name} width={160} class="cert" />)}
       </div>
     </div>
 
@@ -121,13 +121,13 @@ const year = new Date().getFullYear();
   .badges {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 12px;
     margin-top: 14px;
   }
   .badges :global(.cert) {
-    flex: 0 1 84px;
+    flex: 0 1 60px;
     min-width: 0;
-    width: 84px;
+    width: 60px;
     height: auto;
   }
   .badge {

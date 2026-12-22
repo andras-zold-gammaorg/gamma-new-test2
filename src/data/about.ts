@@ -1,12 +1,11 @@
 import type { ImageMetadata } from 'astro';
 import type { Lang, RouteKey } from '../i18n/routes';
 
-import ceh from '../assets/certs/CEH.png';
-import cism from '../assets/certs/CISM.png';
-import istqb from '../assets/certs/ISQB.png';
-import osce from '../assets/certs/OSCE.png';
+import osce3 from '../assets/certs/OSCE3.png';
+import osee from '../assets/certs/OSEE.png';
 import oscp from '../assets/certs/OSCP.png';
 import oswp from '../assets/certs/OSWP.png';
+import oswe from '../assets/certs/OSWE.png';
 import pKaroly from '../assets/team/bartalus-karoly.png';
 import pBalint from '../assets/team/csatai-balint.png';
 import pAnna from '../assets/team/cseke-anna.png';
@@ -79,17 +78,18 @@ export const certPage: Record<Lang, { title: string; paras: string[]; closing: s
 };
 
 /**
- * Badge logos taken from the current gammaorg.hu site. Still missing (TODO.md):
- * OSEE, OSWE, HTB Dante, ARTE, CISA – add PNG/SVG files to src/assets/certs/ and list them here.
+ * OffSec badges from the client (Dec 2026; originals in source-material/certs/, lettering filled with white for dark
+ * backgrounds). Main page and footer show mainCerts; the penetration test page shows all five.
+ * Still missing (TODO.md): HTB Dante, ARTE, CISA.
  */
-export const certBadges: { name: string; img: ImageMetadata }[] = [
+export const offsecCerts: { name: string; img: ImageMetadata }[] = [
+  { name: 'OSEE', img: osee },
+  { name: 'OSCE³', img: osce3 },
   { name: 'OSCP', img: oscp },
-  { name: 'OSCE', img: osce },
   { name: 'OSWP', img: oswp },
-  { name: 'CEH', img: ceh },
-  { name: 'CISM', img: cism },
-  { name: 'ISTQB', img: istqb },
+  { name: 'OSWE', img: oswe },
 ];
+export const mainCerts = offsecCerts.slice(0, 4);
 
 /** Partnereink section (spec p. 46). */
 export const partnersPage: Record<Lang, { title: string; subtitle: string; lead: string; paras: string[]; strong: string; note: string; industriesTitle: string }> = {

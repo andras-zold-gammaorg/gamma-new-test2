@@ -8,7 +8,7 @@ Az oldal ezek nélkül is működik; a helyükön ideiglenes tartalom vagy „Ha
   → Fájl: `src/assets/team/<nev>.jpg` (négyzetes, min. 400×400), majd a `photo` mező a `src/data/about.ts`-ben.
 - [ ] **HR csapat fotói**: Szárics Diána, Gottschling Petra (`hrTeam`, `src/data/about.ts`).
 - [ ] **Kollégák profilképei a véleményekhez**: Tamás, Gergő, Petra, Csaba, Diána, Josh, Bálint, Ádám, András (`src/data/careers.ts`).
-- [ ] **Tanúsítvány logók**: a régi gammaorg.hu-ról átvettük ezeket: OSCP, OSCE, OSWP, CEH, CISM, ISTQB. Hiányzik: **OSEE, OSWE, HTB Dante, ARTE, CISA**.
+- [ ] **Tanúsítvány logók**: OSEE, OSCE³, OSCP, OSWP, OSWE megérkezett (2026. december). A szövegek „OSCE”-t írnak, a kapott logó OSCE³ – ellenőrizni. CEH, CISM és ISTQB logó most nem jelenik meg (fájlok: `src/assets/certs/`). Hiányzik: **HTB Dante, ARTE, CISA**.
   → PNG/SVG a `src/assets/certs/` mappába (legalább 400 px széles), és bejegyzés a `certBadges` listába (`src/data/about.ts`). A főoldalon csak a meglévő 6 logó látszik; az ARTE és a HTB Dante jelenleg sehol nincs megemlítve.
 - [ ] **Céglogó**: a triangle jel és a GAMMAORG felirat a régi gammaorg.hu oldalról származik (`src/assets/brand/`). Ha van hivatalos vektoros logó (Gammaorg_logo_fooldal.pdf), érdemes lecserélni.
 - [ ] **Partnerlogók**: a specifikáció szerint fehér, csak körvonalas (outline) logók kellenének. Most **fehér, kitöltött (sziluett)** verzió látszik, mert a vonalas átalakítás torzítaná pl. a Cisco és KPMG logót, és a moodboard is így mutatja. Kérjük, erősítsétek meg, hogy ez így jó-e.

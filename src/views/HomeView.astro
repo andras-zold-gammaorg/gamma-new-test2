@@ -8,7 +8,7 @@ import Leaders from '../components/Leaders.astro';
 import Icon from '../components/Icon.astro';
 import { alt, homeAnchors, routes, type Lang } from '../i18n/routes';
 import { pageLabel } from '../i18n/pages';
-import { aboutText, aboutAddition, certBadges, certPage, homeHero, partnersPage } from '../data/about';
+import { aboutText, aboutAddition, certPage, homeHero, mainCerts, partnersPage } from '../data/about';
 import { pentest } from '../data/pages';
 import { inline } from '../lib/text';
 
@@ -83,7 +83,7 @@ const lines = [
       <div class="prose">{cp.paras.map((p) => <p>{p}</p>)}</div>
       <ul class="certs">
         {
-          certBadges.map((c) => (
+          mainCerts.map((c) => (
             <li>
               <Image src={c.img} alt={c.name} width={240} />
             </li>
@@ -139,8 +139,15 @@ const lines = [
     gap: clamp(16px, 2vw, 28px);
     align-items: center;
   }
+  /* at most two lines, on phones too */
   .hero-copy h1 {
     margin-bottom: 14px;
+    font-size: clamp(1.05rem, 5.1vw, 2.25rem);
+  }
+  @media (min-width: 861px) {
+    .hero-copy h1 {
+      font-size: min(3vw, 2.25rem);
+    }
   }
   .hero-copy .lead {
     margin-bottom: 18px;
@@ -193,18 +200,15 @@ const lines = [
   }
   .certs {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
-    /* wider than the text so the logos can be large */
-    width: min(100vw - 2 * var(--gutter), var(--wrap-wide));
-    margin: 14px 0 14px 50%;
-    transform: translateX(-50%);
+    margin: 20px 0;
     padding: 0;
     list-style: none;
   }
   .certs :global(img) {
     width: 100%;
-    max-width: 196px;
+    max-width: 160px;
     height: auto;
     margin-inline: auto;
     transition: transform 0.3s var(--ease);
@@ -258,9 +262,6 @@ const lines = [
     .hero-art {
       width: min(100%, 340px);
       margin-inline: auto;
-    }
-    .certs {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   @media (max-width: 520px) {

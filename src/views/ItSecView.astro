@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SubNav from '../components/SubNav.astro';
@@ -12,6 +13,7 @@ import { alt, routes, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { pageLabel } from '../i18n/pages';
 import { pentest, itaudit, training, type ContentPage } from '../data/pages';
+import { offsecCerts } from '../data/about';
 import { servicesFaq, faqJsonLd } from '../data/faq';
 
 type Page = 'itsec' | 'pentest' | 'itaudit' | 'training' | 'itsecFaq';
@@ -100,6 +102,13 @@ const title =
   {
     page === 'pentest' && (
       <>
+        <section class="section" aria-labelledby="svc-title">
+          <div class="wrap">
+            <h2 id="svc-title">
+              <span class="h-num">01</span>{hu ? 'Vizsgálat Típusok' : 'Assessment types'}</h2>
+            <ServiceIndex lang={lang} />
+          </div>
+        </section>
         <section class="section">
           <div class="wrap blocks">
             <div class="prose intro">
@@ -107,21 +116,14 @@ const title =
                 <p>{p}</p>
               ))}
             </div>
-            <ContentBlocks blocks={pt.blocks} />
+            <ContentBlocks blocks={pt.blocks} startIndex={2} />
           </div>
         </section>
         <section class="section section--alt" aria-labelledby="proc-title">
           <div class="wrap">
             <h2 id="proc-title">
-              <span class="h-num">03</span>{hu ? 'Hogyan zajlik egy penetrációs teszt?' : 'How does a penetration test work?'}</h2>
+              <span class="h-num">04</span>{hu ? 'Hogyan zajlik egy penetrációs teszt?' : 'How does a penetration test work?'}</h2>
             <ProcessSteps steps={pt.steps} />
-          </div>
-        </section>
-        <section class="section" aria-labelledby="svc-title">
-          <div class="wrap">
-            <h2 id="svc-title">
-              <span class="h-num">04</span>{hu ? 'Vizsgálattípusaink' : 'Our assessment types'}</h2>
-            <ServiceIndex lang={lang} />
           </div>
         </section>
         <section class="section on-navy depth fade-warm">
@@ -131,6 +133,13 @@ const title =
               {pt.depth.paras.map((p) => (
                 <p>{p}</p>
               ))}
+              <ul class="certs">
+                {offsecCerts.map((c) => (
+                  <li>
+                    <Image src={c.img} alt={c.name} width={240} />
+                  </li>
+                ))}
+              </ul>
               <a class="btn btn--accent" href={routes.quote[lang]}>
                 {t('nav.quote')} <Icon name="arrow" class="arrow" />
               </a>
@@ -255,6 +264,18 @@ const title =
   }
   .depth p {
     color: var(--on-navy-2);
+  }
+  .certs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px clamp(14px, 3vw, 32px);
+    margin: 18px 0;
+    padding: 0;
+    list-style: none;
+  }
+  .certs :global(img) {
+    width: clamp(76px, 9vw, 104px);
+    height: auto;
   }
   .depth .btn {
     margin-top: 8px;
