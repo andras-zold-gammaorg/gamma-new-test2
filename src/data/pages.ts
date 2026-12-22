@@ -8,7 +8,7 @@ import type { Lang } from '../i18n/routes';
 export type Item = { t?: string; d: string };
 export type Block =
   | { kind: 'text'; title?: string; paras: string[] }
-  | { kind: 'list'; title?: string; lead?: string; items: Item[]; after?: string[]; numbered?: boolean; visual?: 'system' }
+  | { kind: 'list'; title?: string; lead?: string; items: Item[]; after?: string[]; numbered?: boolean; visual?: 'system' | 'timeline' }
   | { kind: 'strong'; text: string };
 
 export type ContentPage = {
@@ -335,7 +335,7 @@ export const software: L<ContentPage> = {
       {
         kind: 'list',
         title: 'A fejlesztés folyamata',
-        numbered: true,
+        visual: 'timeline',
         items: [
           { t: 'Koncepció és követelményelemzés', d: 'az üzleti elképzelések, célok és funkcionális igények megismerése.' },
           { t: 'Rendszertervezés', d: 'a technológiai háttér, az architektúra és a működési logika kialakítása, a biztonsági követelmények figyelembevételével.' },
@@ -389,7 +389,7 @@ export const software: L<ContentPage> = {
       {
         kind: 'list',
         title: 'The development process',
-        numbered: true,
+        visual: 'timeline',
         items: [
           { t: 'Concept and requirements analysis', d: 'understanding the business ideas, goals and functional needs.' },
           { t: 'System design', d: 'shaping the technology stack, architecture and operating logic, with security requirements in mind.' },

@@ -1,6 +1,7 @@
 ---
 import type { Block } from '../data/pages';
 import type { Lang } from '../i18n/routes';
+import ProjectTimeline from './ProjectTimeline.astro';
 import SystemMap from './SystemMap.astro';
 /** Renders the text/list/strong blocks of the Dec 2026 content pages consistently. */
 interface Props {
@@ -33,6 +34,8 @@ const num = () => String(++n).padStart(2, '0');
               {b.lead && <p>{b.lead}</p>}
               {b.visual === 'system' ? (
                 <SystemMap items={b.items} lang={lang} />
+              ) : b.visual === 'timeline' ? (
+                <ProjectTimeline steps={b.items} lang={lang} />
               ) : (
                 <ul class:list={['items', { 'items--num': b.numbered }]}>
                   {b.items.map((it) => (
