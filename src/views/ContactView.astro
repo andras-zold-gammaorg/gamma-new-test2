@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { alt, routes, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
@@ -23,7 +22,8 @@ const hu = lang === 'hu';
   alternates={alt('contact')}
   current="contact"
 >
-  <PageHero title={t('nav.contact')} />
+  {/* no visible title; it stays for screen readers and search engines */}
+  <div class="top tint-top"><h1 class="sr-only">{t('nav.contact')}</h1></div>
 
   <section class="section section--tight contact-sec dotgrid">
     <div class="wrap wrap--wide">
@@ -102,6 +102,10 @@ const hu = lang === 'hu';
 </Base>
 
 <style>
+  .top {
+    position: relative;
+    height: clamp(28px, 4vw, 56px);
+  }
   .contact-sec {
     overflow: hidden;
   }
