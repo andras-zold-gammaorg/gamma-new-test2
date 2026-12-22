@@ -5,7 +5,7 @@ import BlogCover from '../components/BlogCover.astro';
 import Icon from '../components/Icon.astro';
 import { postUrl, routes, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
-import { formatDate, translationUrl, type Post } from '../lib/blog';
+import { postYear, translationUrl, type Post } from '../lib/blog';
 
 interface Props {
   lang: Lang;
@@ -59,7 +59,7 @@ const ld = {
       </nav>
       <h1>{post.data.title}</h1>
       <p class="meta">
-        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
+        <time>{postYear(post.data.date)}</time>
         {post.data.tags.length > 0 && <span>· {post.data.tags.join(' · ')}</span>}
       </p>
     </header>

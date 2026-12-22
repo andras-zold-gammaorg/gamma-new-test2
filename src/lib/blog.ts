@@ -17,5 +17,5 @@ export async function translationUrl(post: Post, target: Lang) {
   return all[0] ? postUrl(target, all[0].data.slug) : target === 'hu' ? '/blog/' : '/en/blog/';
 }
 
-export const formatDate = (d: Date, lang: Lang) =>
-  d.toLocaleDateString(lang === 'hu' ? 'hu-HU' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+/** Posts show only their year; the full date is still used for sorting and structured data. */
+export const postYear = (d: Date) => String(d.getUTCFullYear());

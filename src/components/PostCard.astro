@@ -3,7 +3,7 @@ import BlogCover from './BlogCover.astro';
 import Icon from './Icon.astro';
 import { postUrl, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
-import { formatDate, type Post } from '../lib/blog';
+import { postYear, type Post } from '../lib/blog';
 /** Blog post card, used on the blog list and for the case studies on the Software page. */
 interface Props {
   post: Post;
@@ -19,7 +19,7 @@ const d = post.data;
 <a class="card card-link post" href={postUrl(lang, d.slug)}>
   <BlogCover seed={d.slug} art={d.art} cover={d.cover} alt={d.coverAlt} eager={eager} />
   <div class="body">
-    <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
+    <time>{postYear(d.date)}</time>
     <Heading class="title">{d.title}</Heading>
     <p>{d.description}</p>
     <span class="more">
