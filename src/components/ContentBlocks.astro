@@ -1,11 +1,15 @@
 ---
 import type { Block } from '../data/pages';
+import type { Lang } from '../i18n/routes';
+import SystemMap from './SystemMap.astro';
 /** Renders the text/list/strong blocks of the Dec 2026 content pages consistently. */
 interface Props {
   blocks: Block[];
   startIndex?: number;
+  /** Needed only for blocks with a `visual`. */
+  lang?: Lang;
 }
-const { blocks, startIndex = 1 } = Astro.props;
+const { blocks, startIndex = 1, lang = 'hu' } = Astro.props;
 let n = startIndex - 1;
 const num = () => String(++n).padStart(2, '0');
 ---
@@ -27,14 +31,18 @@ const num = () => String(++n).padStart(2, '0');
           {b.kind === 'list' && (
             <>
               {b.lead && <p>{b.lead}</p>}
-              <ul class:list={['items', { 'items--num': b.numbered }]}>
-                {b.items.map((it) => (
-                  <li>
-                    {it.t && <strong>{it.t}</strong>}
-                    {it.t ? it.d.charAt(0).toUpperCase() + it.d.slice(1) : it.d}
-                  </li>
-                ))}
-              </ul>
+              {b.visual === 'system' ? (
+                <SystemMap items={b.items} lang={lang} />
+              ) : (
+                <ul class:list={['items', { 'items--num': b.numbered }]}>
+                  {b.items.map((it) => (
+                    <li>
+                      {it.t && <strong>{it.t}</strong>}
+                      {it.t ? it.d.charAt(0).toUpperCase() + it.d.slice(1) : it.d}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {b.after?.map((p) => <p class="after">{p}</p>)}
             </>
           )}

@@ -8,7 +8,7 @@ import type { Lang } from '../i18n/routes';
 export type Item = { t?: string; d: string };
 export type Block =
   | { kind: 'text'; title?: string; paras: string[] }
-  | { kind: 'list'; title?: string; lead?: string; items: Item[]; after?: string[]; numbered?: boolean }
+  | { kind: 'list'; title?: string; lead?: string; items: Item[]; after?: string[]; numbered?: boolean; visual?: 'system' }
   | { kind: 'strong'; text: string };
 
 export type ContentPage = {
@@ -322,6 +322,7 @@ export const software: L<ContentPage> = {
       {
         kind: 'list',
         title: 'Fejlesztési kompetenciáink',
+        visual: 'system',
         items: [
           { t: 'Egyedi szoftverfejlesztés', d: 'teljesen új alkalmazások és vállalati rendszerek tervezése és létrehozása.' },
           { t: 'Rendszertervezés és architektúra', d: 'az üzleti követelményekhez és technológiai célokhoz illeszkedő rendszerstruktúra kialakítása.' },
@@ -375,6 +376,7 @@ export const software: L<ContentPage> = {
       {
         kind: 'list',
         title: 'Our development competencies',
+        visual: 'system',
         items: [
           { t: 'Custom software development', d: 'designing and building entirely new applications and corporate systems.' },
           { t: 'System design and architecture', d: 'a system structure that fits your business requirements and technology goals.' },

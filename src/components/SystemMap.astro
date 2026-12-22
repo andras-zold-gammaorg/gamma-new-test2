@@ -1,0 +1,314 @@
+---
+import type { Lang } from '../i18n/routes';
+/**
+ * Development competencies as a layered system diagram next to the texts. Pointing at (or tapping) a text
+ * or a part of the drawing highlights the matching pair. The drawing is decorative: every text is always
+ * visible, so it is hidden from screen readers and needs no keyboard stops.
+ * The order of `items` must match `keys`.
+ */
+interface Props {
+  items: { t?: string; d: string }[];
+  lang: Lang;
+}
+const { items, lang } = Astro.props;
+const keys = ['app', 'arch', 'code', 'data', 'integ', 'sec'];
+if (items.length !== keys.length) throw new Error('SystemMap expects exactly 6 items');
+const L =
+  lang === 'hu'
+    ? { sec: 'Biztonság', app: 'Egyedi szoftver', arch: 'Architektúra', db: 'Adatbázis', ext: ['Külső szolgáltatások', 'Vállalati rendszerek'] }
+    : { sec: 'Security', app: 'Custom software', arch: 'Architecture', db: 'Database', ext: ['External services', 'Corporate systems'] };
+---
+
+<div class="sysmap" data-sysmap>
+  <div class="panel" aria-hidden="true">
+    <div class="part sec" data-k="sec">
+      <span class="tag">
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M7 1l6 2.2v4.3c0 3.6-2.5 6.2-6 7.5-3.5-1.3-6-3.9-6-7.5V3.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>
+        {L.sec}
+      </span>
+      <div class="part app" data-k="app">
+        <div class="bar"><i></i><i></i><i></i><span>{L.app}</span></div>
+        <div class="part arch" data-k="arch">
+          <span class="tag">{L.arch}</span>
+          <div class="part tile" data-k="code">Frontend</div>
+          <div class="part tile" data-k="code">Backend</div>
+          <div class="part tile" data-k="data">API</div>
+          <div class="part tile" data-k="data">{L.db}</div>
+        </div>
+      </div>
+    </div>
+    <div class="part integ" data-k="integ">
+      {L.ext.map((x) => <div class="ext">{x}</div>)}
+    </div>
+  </div>
+  <ul>
+    {
+      items.map((it, i) => (
+        <li data-k={keys[i]}>
+          <strong>{it.t}</strong>
+          {it.d.charAt(0).toUpperCase() + it.d.slice(1)}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .sysmap {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(20px, 3vw, 40px);
+    align-items: stretch;
+    margin-top: 14px;
+  }
+  .panel {
+    --line: rgb(255 255 255 / 0.32);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 44px;
+    padding: 34px clamp(16px, 2.4vw, 30px) 28px;
+    border-radius: 14px;
+    background:
+      radial-gradient(closest-side, var(--bub-b)) calc(100% + 200px) -190px / 560px 460px no-repeat,
+      radial-gradient(closest-side, var(--bub-o)) -200px calc(100% + 190px) / 500px 420px no-repeat,
+      var(--navy);
+    color: var(--white);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .part {
+    position: relative;
+    transition:
+      opacity 0.25s var(--ease),
+      border-color 0.25s var(--ease),
+      background-color 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+  .tag {
+    position: absolute;
+    top: 0;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 11px;
+    border-radius: var(--pill);
+    background: #24405f;
+    font-size: 0.8125rem;
+    transform: translateY(-50%);
+    transition: background-color 0.25s var(--ease);
+  }
+  .sec {
+    padding: 28px 16px 16px;
+    border: 2px dashed var(--line);
+    border-radius: 20px;
+  }
+  .app {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgb(9 23 39 / 0.55);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.25s var(--ease);
+  }
+  .bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.4);
+  }
+  .bar span {
+    margin-left: 6px;
+  }
+  .arch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 26px 14px 14px;
+    padding: 24px 12px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .tile,
+  .ext {
+    display: grid;
+    place-items: center;
+    min-height: 62px;
+    padding: 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.13);
+  }
+  .integ {
+    display: grid;
+    gap: 18px;
+    width: 124px;
+  }
+  .ext {
+    position: relative;
+    border-color: var(--line);
+    background: rgb(9 23 39 / 0.55);
+    transition: inherit;
+  }
+  .ext::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: 44px;
+    height: 2px;
+    margin-top: -1px;
+    background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px);
+    opacity: 0.6;
+  }
+
+  /* highlighted pair */
+  [data-on='app'] .app,
+  [data-on='arch'] .arch,
+  [data-on='sec'] .sec,
+  [data-on='code'] .tile[data-k='code'],
+  [data-on='data'] .tile[data-k='data'],
+  [data-on='integ'] .ext {
+    border-color: var(--orange);
+    box-shadow: 0 0 26px rgb(235 77 33 / 0.45);
+  }
+  [data-on='app'] .bar,
+  [data-on='arch'] .arch > .tag,
+  [data-on='sec'] .sec > .tag,
+  [data-on='code'] .tile[data-k='code'],
+  [data-on='data'] .tile[data-k='data'],
+  [data-on='integ'] .ext {
+    background: #b93a17;
+  }
+  [data-on='code'] .tile[data-k='data'],
+  [data-on='data'] .tile[data-k='code'],
+  [data-on='integ'] .tile,
+  [data-on='sec'] .integ,
+  [data-on='app'] .integ,
+  [data-on='arch'] .integ,
+  [data-on='code'] .integ,
+  [data-on='data'] .integ {
+    opacity: 0.45;
+  }
+  [data-on='integ'] .ext::before {
+    opacity: 1;
+    color: #ff8a66;
+    animation: flow 0.5s linear infinite;
+  }
+  @keyframes flow {
+    to {
+      background-position-x: 12px;
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 14px;
+    border-left: 3px solid var(--rule);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    text-align: left;
+    transition:
+      border-color 0.25s var(--ease),
+      background-color 0.25s var(--ease);
+  }
+  li strong {
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  li.on {
+    border-color: var(--orange);
+    background: rgb(235 77 33 / 0.07);
+  }
+
+  @media (min-width: 901px) {
+    .tile {
+      min-height: 112px;
+    }
+    .ext {
+      min-height: 84px;
+    }
+  }
+  @media (max-width: 900px) {
+    .sysmap {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .panel {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .sec {
+      padding-inline: 10px;
+    }
+    .arch {
+      margin-inline: 8px;
+      padding-inline: 8px;
+      gap: 8px;
+    }
+    .integ {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: auto;
+    }
+    .ext::before {
+      top: auto;
+      right: auto;
+      bottom: 100%;
+      left: 50%;
+      width: 2px;
+      height: 30px;
+      margin: 0 0 0 -1px;
+      background: repeating-linear-gradient(180deg, currentColor 0 6px, transparent 6px 12px);
+    }
+    [data-on='integ'] .ext::before {
+      animation-name: flow-y;
+    }
+    @keyframes flow-y {
+      to {
+        background-position-y: 12px;
+      }
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sysmap]').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLElement>('li[data-k]')];
+    const set = (k?: string) => {
+      if (k) root.dataset.on = k;
+      else delete root.dataset.on;
+      items.forEach((li) => li.classList.toggle('on', li.dataset.k === k));
+    };
+    const key = (e: Event) => (e.target as Element).closest<HTMLElement>('[data-k]')?.dataset.k;
+    root.addEventListener('pointerover', (e) => e.pointerType === 'mouse' && set(key(e)));
+    root.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && set());
+    // touch: tap to select, tap the same part again (or empty space) to clear
+    root.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'mouse') return;
+      const k = key(e);
+      set(k === root.dataset.on ? undefined : k);
+    });
+  });
+</script>

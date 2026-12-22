@@ -27,7 +27,7 @@ const cases = await getCaseStudies(lang);
         <h2 class="h-sm">{hu ? 'Egyedi szoftverfejlesztés' : 'Custom software development'}</h2>
         {c.intro.map((p) => <p>{p}</p>)}
       </div>
-      <ContentBlocks blocks={c.blocks} />
+      <ContentBlocks blocks={c.blocks} lang={lang} />
     </div>
   </section>
   <section class="section section--alt" aria-labelledby="cases-title">
