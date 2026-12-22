@@ -172,27 +172,6 @@ strong {
   font-family: var(--mono);
   letter-spacing: 0.02em;
 }
-.label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 6px;
-  font-family: var(--mono);
-  font-size: 0.875rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--orange-ink);
-}
-.label::before {
-  content: '';
-  width: 22px;
-  height: 1px;
-  background: currentColor;
-}
-.on-navy .label {
-  color: var(--orange);
-}
-
 .sr-only {
   position: absolute !important;
   width: 1px;
@@ -559,9 +538,6 @@ strong {
   letter-spacing: 0;
   text-transform: none;
   color: var(--ink);
-}
-.field .label::before {
-  display: none;
 }
 .field .req {
   color: var(--orange-ink);

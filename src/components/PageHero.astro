@@ -3,12 +3,9 @@
 interface Props {
   title: string;
   lead?: string;
-  label?: string;
   crumbs?: { label: string; href?: string }[];
-  /** kept for compatibility, ignored */
-  size?: 'xl' | 'l';
 }
-const { title, lead, label, crumbs } = Astro.props;
+const { title, lead, crumbs } = Astro.props;
 ---
 
 <section class="phero">
@@ -24,7 +21,6 @@ const { title, lead, label, crumbs } = Astro.props;
         </nav>
       )
     }
-    {label && <p class="label">{label}</p>}
     <h1>{title}</h1>
     {lead && <p class="lead">{lead}</p>}
     <slot />

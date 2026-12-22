@@ -38,7 +38,6 @@ const services = getServices(lang).map((s) => {
     {
       services.map((s, i) => (
         <div class:list={['card', 'pv', { on: i === 0 }]} data-pv={i}>
-          <p class="label">{String(i + 1).padStart(2, '0')} — IT Security</p>
           <p class="pv-title">{s.title}</p>
           <p class="pv-lead">{s.lead}</p>
           {s.who && (

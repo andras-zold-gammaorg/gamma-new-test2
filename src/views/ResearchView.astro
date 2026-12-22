@@ -22,12 +22,12 @@ const hu = lang === 'hu';
   alternates={alt('research')}
   current="research"
 >
-  <PageHero crumbs={[{ label: 'Research' }]} label="Research" title={hu ? 'Kutatás és fejlesztés' : 'Research and development'} />
+  <PageHero crumbs={[{ label: 'Research' }]} title={hu ? 'Kutatás és fejlesztés' : 'Research and development'} />
   <section class="section section--tight">
     <div class="wrap soon">
       <div class="icon"><LineIcon name="research" size={96} /></div>
       <div>
-        <p class="label">{t('common.comingSoon')}</p>
+        <h2>{t('common.comingSoon')}</h2>
         <p class="lead">
           {
             hu

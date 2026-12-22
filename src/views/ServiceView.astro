@@ -20,7 +20,6 @@ const quoteHref = `${routes.quote[lang]}?service=${s.id}`;
 
 const all = getServices(lang);
 const idx = all.findIndex((x) => x.id === s.id);
-const num = String(idx + 1).padStart(2, '0');
 const prev = all[(idx - 1 + all.length) % all.length];
 const next = all[(idx + 1) % all.length];
 
@@ -48,8 +47,6 @@ const serviceLd = {
 
 <Base lang={lang} title={s.seoTitle} description={s.seoDescription} alternates={alternates} current="itsec" jsonLd={[serviceLd]}>
   <PageHero
-    size="l"
-    label={`IT Security ${num} / ${String(all.length).padStart(2, '0')}`}
     title={s.title}
     lead={s.lead}
     crumbs={[
@@ -85,9 +82,7 @@ const serviceLd = {
       {
         chapters.map((c, i) => (
           <section class="chapter" id={c.id} data-chapter={c.title}>
-            <p class="label">
-              {String(i + 1).padStart(2, '0')} — {c.title}
-            </p>
+            <h2>{c.title}</h2>
             {c.intro && (
               <div class="intro">
                 {s.intro.map((p) => (
@@ -97,7 +92,7 @@ const serviceLd = {
             )}
             {c.secs.map((sec) => (
               <div class="block">
-                {sec.title && c.id !== 'kinek' && <h2>{sec.title}</h2>}
+                {sec.title && c.id !== 'kinek' && <h3>{sec.title}</h3>}
                 {sec.text?.map((p) => <p>{p}</p>)}
                 {sec.items && sec.items.length > 0 && (
                   <ul class="list">
@@ -234,8 +229,8 @@ const serviceLd = {
   .block {
     margin-top: 18px;
   }
-  .block h2 {
-    font-size: 1.25rem;
+  .block h3 {
+    font-size: 1.125rem;
     letter-spacing: -0.01em;
   }
   .block p {

@@ -63,7 +63,7 @@ const title =
   current="itsec"
   jsonLd={page === 'itsecFaq' ? [faqJsonLd(groups.flatMap((g) => g.items))] : []}
 >
-  <PageHero crumbs={crumbs} label={pageLabel(page, lang)} title={title} lead={page === 'itsec' ? overview.lead : undefined} />
+  <PageHero crumbs={crumbs} title={title} lead={page === 'itsec' ? overview.lead : undefined} />
   <SubNav lang={lang} section="itsec" current={page} />
 
   {

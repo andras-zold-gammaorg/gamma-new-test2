@@ -77,7 +77,7 @@ const seoDesc = A(
 ---
 
 <Base lang={lang} title={`${page === 'careers' ? A('Karrier', 'Careers') : label} – Gammaorg`} description={seoDesc} alternates={alt(page)} current="careers">
-  <PageHero crumbs={crumbs} label={page === 'careers' ? A('Karrier — Budapest · Szeged', 'Careers — Budapest · Szeged') : label} title={titles[page]} lead={page === 'sendCv' ? cvBlock[lang].subtitle : undefined} />
+  <PageHero crumbs={crumbs} title={titles[page]} lead={page === 'sendCv' ? cvBlock[lang].subtitle : undefined} />
   <SubNav lang={lang} section="careers" current={page} />
 
   {

@@ -21,7 +21,7 @@ const jobs = recruitmentJobs[lang];
 ---
 
 <Base lang={lang} title={c.seo.title} description={c.seo.description} alternates={alt('recruitment')} current="recruitment">
-  <PageHero crumbs={[{ label: 'Recruitment' }]} label="Recruitment" title={c.title} lead={c.subtitle} />
+  <PageHero crumbs={[{ label: 'Recruitment' }]} title={c.title} lead={c.subtitle} />
 
   <section class="section section--tight">
     <div class="wrap split">
@@ -62,7 +62,6 @@ const jobs = recruitmentJobs[lang];
 
   <section class="section section--alt" aria-labelledby="proc-title">
     <div class="wrap">
-      <p class="label">{hu ? 'Jelölteknek' : 'For candidates'}</p>
       <h2 id="proc-title">{c.processTitle}</h2>
       <Timeline steps={c.process} lang={lang} />
     </div>
@@ -71,7 +70,6 @@ const jobs = recruitmentJobs[lang];
   <section class="section" aria-labelledby="areas-title">
     <div class="wrap">
       <div class="about">
-        <p class="label">{hu ? 'Partnereinknek' : 'For partners'}</p>
         <div class="prose">{c.about.map((p) => <p>{p}</p>)}</div>
       </div>
       <div class="blocks two">
