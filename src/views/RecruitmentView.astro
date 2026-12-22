@@ -21,7 +21,7 @@ const jobs = recruitmentJobs[lang];
 ---
 
 <Base lang={lang} title={c.seo.title} description={c.seo.description} alternates={alt('recruitment')} current="recruitment">
-  <PageHero crumbs={[{ label: 'Recruitment' }]} label="Recruitment" title={c.title} lead={c.subtitle} />
+  <PageHero crumbs={[{ label: 'Recruitment' }]} title={c.title} lead={c.subtitle} />
 
   <section class="section section--tight">
     <div class="wrap split">
@@ -62,7 +62,6 @@ const jobs = recruitmentJobs[lang];
 
   <section class="section section--alt" aria-labelledby="proc-title">
     <div class="wrap">
-      <p class="label">{hu ? 'Jelölteknek' : 'For candidates'}</p>
       <h2 id="proc-title">{c.processTitle}</h2>
       <Timeline steps={c.process} lang={lang} />
     </div>
@@ -70,8 +69,7 @@ const jobs = recruitmentJobs[lang];
 
   <section class="section" aria-labelledby="areas-title">
     <div class="wrap">
-      <div class="split about">
-        <p class="label">{hu ? 'Partnereinknek' : 'For partners'}</p>
+      <div class="about">
         <div class="prose">{c.about.map((p) => <p>{p}</p>)}</div>
       </div>
       <div class="blocks two">
@@ -93,7 +91,7 @@ const jobs = recruitmentJobs[lang];
         <h2 id="why-title">{c.whyTitle}</h2>
         <ul class="items items--single">{c.why.map((a) => <li><strong>{a.t}</strong>{a.d.charAt(0).toUpperCase() + a.d.slice(1)}</li>)}</ul>
       </div>
-      <div class="cta-card">
+      <div class="cta-card fade-warm">
         <h2>{c.closing.title}</h2>
         <p>{c.closing.text}</p>
         <p class="strong">{c.closing.strong}</p>
@@ -168,16 +166,15 @@ const jobs = recruitmentJobs[lang];
     font-weight: 500;
   }
   .about {
-    margin-bottom: 32px;
+    margin-bottom: 20px;
   }
   .two {
     grid-template-columns: 1fr 1fr;
   }
   .cta-card {
     align-self: start;
-    padding: 28px;
+    padding: 22px;
     border-radius: var(--r);
-    background: var(--navy);
     color: var(--white);
   }
   .cta-card h2 {
@@ -193,8 +190,8 @@ const jobs = recruitmentJobs[lang];
   .lead-grid {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
-    gap: 24px 48px;
-    margin-top: 20px;
+    gap: 16px 36px;
+    margin-top: 12px;
   }
   .person :global(.portrait) {
     background: var(--white);
@@ -211,17 +208,18 @@ const jobs = recruitmentJobs[lang];
     font-size: 0.875rem;
   }
   .bio {
-    max-width: 72ch;
   }
   .contacts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
-    margin: 16px 0 0;
+    margin: 10px 0 0;
     padding: 0;
     list-style: none;
   }
   .contacts li {
+    text-align: left;
+    hyphens: manual;
     display: flex;
     gap: 12px;
     padding: 16px;

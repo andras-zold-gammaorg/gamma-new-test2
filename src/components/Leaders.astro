@@ -1,0 +1,147 @@
+---
+import Avatar from './Avatar.astro';
+import Icon from './Icon.astro';
+import { owner, leaders, type Person } from '../data/about';
+import { routes, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+/** Leaders in two columns: portrait, position, clickable area, contacts. */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const people: Person[] = [owner, ...leaders];
+const reachable = (p: Person) => Boolean(p.email || p.linkedin);
+// left: people with direct contacts, right: the others
+const columns = [people.filter(reachable), people.filter((p) => !reachable(p))];
+---
+
+<div class="cols">
+  {
+    columns.map((col) => (
+      <ul class="people">
+        {col.map((p) => (
+          <li>
+            <Avatar name={p.name} photo={p.photo} size={96} shape="round" class="portrait" />
+            <div class="who">
+              <h3 class="pname">{p.name}</h3>
+              <p class="role mono">{p.role[lang]}</p>
+              {p.area && (
+                <a class="area tlink" href={routes[p.area.route][lang]}>
+                  {p.area.label[lang]} <Icon name="arrow" size={16} />
+                </a>
+              )}
+            </div>
+            {reachable(p) && (
+              <div class="contact-icons">
+                {p.email && (
+                  <a href={`mailto:${p.email}`} aria-label={`${t('common.email')}: ${p.name}`} title={p.email}>
+                    <Icon name="mail" size={18} />
+                  </a>
+                )}
+                {p.linkedin && (
+                  <a href={p.linkedin} target="_blank" rel="noopener" aria-label={`LinkedIn: ${p.name}`}>
+                    <Icon name="linkedin" size={18} />
+                  </a>
+                )}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    ))
+  }
+</div>
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
+  .people {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .people li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .people :global(.portrait) {
+    background: var(--white);
+    border: 3px solid var(--navy-4);
+    box-shadow: none;
+  }
+  .people :global(.portrait img) {
+    object-fit: cover;
+    object-position: top;
+  }
+  .pname {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .role {
+    margin: 0;
+    color: var(--ink-3);
+    font-size: 0.9375rem;
+  }
+  .area {
+    min-height: 32px;
+    font-size: 0.9375rem;
+  }
+  .area :global(svg) {
+    color: var(--orange);
+  }
+  .contact-icons {
+    display: flex;
+    gap: 6px;
+  }
+  .contact-icons a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--rule-2);
+    border-radius: 50%;
+    color: var(--ink);
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .contact-icons a:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+  .people li:last-child {
+    border-bottom: 0;
+  }
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+    .people li:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+    .people:last-child li:last-child {
+      border-bottom: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .people li {
+      grid-template-columns: auto 1fr;
+      gap: 6px 14px;
+    }
+    .people :global(.portrait) {
+      width: 76px !important;
+      height: 76px !important;
+    }
+    .contact-icons {
+      grid-column: 2;
+    }
+  }
+</style>

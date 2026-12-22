@@ -6,6 +6,7 @@ import badge from '../assets/brand/szeretheto-munkahely-2026-light.png'; // reve
 import { routes, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { contact, offices } from '../data/contact';
+import { certBadges } from '../data/about';
 
 interface Props {
   lang: Lang;
@@ -16,11 +17,13 @@ const intro =
   lang === 'hu'
     ? 'A Gammaorg Zrt. 2019 óta segíti a vállalatok biztonságos működését. Fő profilunk az IT biztonság: etikus hackelés, penetrációs tesztelés, IT biztonsági tanácsadás és egyedi szoftverfejlesztés.'
     : 'Since 2019, Gammaorg Zrt. has been helping companies operate securely. Our core focus is IT security: ethical hacking, penetration testing, IT security consulting and custom software development.';
+// Offensive Security certificates, shown next to the award badge
+const osCerts = certBadges.filter((c) => c.name.startsWith('OS'));
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="wrap grid">
+  <div class="wrap wrap--wide grid">
     <div class="brand">
       <Logo tone="light" href={routes.home[lang]} label={t('site.name')} />
       <p>{intro}</p>
@@ -32,9 +35,12 @@ const year = new Date().getFullYear();
           <Icon name="youtube" size={20} />
         </a>
       </div>
-      <a class="badge" href={routes.careers[lang]} title={lang === 'hu' ? 'Szerethető Munkahelyek 2026' : 'Lovable Workplaces 2026'}>
-        <Image src={badge} alt={lang === 'hu' ? 'Szerethető Munkahelyek 2026 díj' : 'Lovable Workplaces 2026 award'} width={160} />
-      </a>
+      <div class="badges">
+        <a class="badge" href={routes.careers[lang]} title={lang === 'hu' ? 'Szerethető Munkahelyek 2026' : 'Lovable Workplaces 2026'}>
+          <Image src={badge} alt={lang === 'hu' ? 'Szerethető Munkahelyek 2026 díj' : 'Lovable Workplaces 2026 award'} width={160} />
+        </a>
+        {osCerts.map((c) => <Image src={c.img} alt={c.name} width={160} class="cert" />)}
+      </div>
     </div>
 
     <div>
@@ -79,7 +85,7 @@ const year = new Date().getFullYear();
     </div>
   </div>
 
-  <div class="wrap bottom">
+  <div class="wrap wrap--wide bottom">
     <p>© {year} {contact.company} {t('footer.rights')}</p>
     <ul>
       <li><a href={routes.privacy[lang]}>{t('footer.privacy')}</a></li>
@@ -91,18 +97,20 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     margin-top: auto;
-    padding-top: clamp(48px, 6vw, 72px);
-    background: var(--navy);
+    padding-top: clamp(28px, 3.4vw, 44px);
+    background:
+      radial-gradient(closest-side, var(--bub-b)) calc(100% + 280px) calc(100% + 260px) / 820px 620px no-repeat,
+      linear-gradient(180deg, var(--navy), #06101c);
     color: var(--on-navy);
   }
   .grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1.1fr 0.9fr;
-    gap: 40px;
+    gap: 28px 40px;
   }
   .brand p {
     max-width: 380px;
-    margin-top: 20px;
+    margin-top: 12px;
     color: var(--on-navy-2);
     font-size: 0.9375rem;
   }
@@ -110,9 +118,20 @@ const year = new Date().getFullYear();
     display: flex;
     gap: 8px;
   }
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 14px;
+  }
+  .badges :global(.cert) {
+    flex: 0 1 84px;
+    min-width: 0;
+    width: 84px;
+    height: auto;
+  }
   .badge {
-    display: inline-block;
-    margin-top: 20px;
+    flex: none;
     transition: transform 0.3s var(--ease);
   }
   .badge:hover {
@@ -128,7 +147,7 @@ const year = new Date().getFullYear();
     width: 44px;
     height: 44px;
     border: 1px solid var(--on-navy-rule);
-    border-radius: var(--r-s);
+    border-radius: 50%;
     color: var(--white);
     transition: border-color 0.2s, background-color 0.2s;
   }
@@ -137,7 +156,7 @@ const year = new Date().getFullYear();
     background: var(--orange);
   }
   .f-title {
-    margin: 12px 0 18px;
+    margin: 8px 0 8px;
     font-family: var(--mono);
     font-size: 0.875rem;
     font-weight: 400;
@@ -157,8 +176,8 @@ const year = new Date().getFullYear();
     display: inline-flex;
     align-items: flex-start;
     gap: 10px;
-    min-height: 40px;
-    padding: 8px 0;
+    min-height: 34px;
+    padding: 5px 0;
     color: var(--on-navy-2);
     font-size: 0.9375rem;
     line-height: 1.45;
@@ -179,8 +198,8 @@ const year = new Date().getFullYear();
     align-items: center;
     justify-content: space-between;
     gap: 12px 24px;
-    margin-top: 56px;
-    padding-block: 20px;
+    margin-top: 24px;
+    padding-block: 10px;
     border-top: 1px solid var(--on-navy-rule);
     font-family: var(--mono);
     font-size: 0.875rem;
@@ -208,7 +227,7 @@ const year = new Date().getFullYear();
     color: var(--white);
     text-decoration: underline;
   }
-  @media (max-width: 960px) {
+  @media (max-width: 1160px) {
     .grid {
       grid-template-columns: 1fr 1fr;
     }
@@ -216,7 +235,7 @@ const year = new Date().getFullYear();
   @media (max-width: 560px) {
     .grid {
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 18px;
     }
   }
 </style>

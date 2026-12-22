@@ -96,6 +96,20 @@ const ld = [organization, ...jsonLd];
       <slot />
     </main>
     <Footer lang={lang} />
+    <script>
+      // Glow on the main buttons follows the cursor (styles: .btn in global.css)
+      document.addEventListener(
+        'pointermove',
+        (e) => {
+          const btn = (e.target as Element | null)?.closest?.<HTMLElement>('.btn:not(.btn--ghost)');
+          if (!btn) return;
+          const r = btn.getBoundingClientRect();
+          btn.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          btn.style.setProperty('--my', `${e.clientY - r.top}px`);
+        },
+        { passive: true },
+      );
+    </script>
   </body>
 </html>
 

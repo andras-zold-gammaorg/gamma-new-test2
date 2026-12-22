@@ -32,6 +32,7 @@ Set `SITE_URL` before building, since it's used for canonical URLs, the sitemap 
 | URL map HU ↔ EN (language switcher, hreflang) | `src/i18n/routes.ts` |
 | IT security services (15) | `src/data/services.hu.ts`, `src/data/services.en.ts` |
 | FAQ (home + services) | `src/data/faq.ts` |
+| Home page (hero, about, certifications, clients, leadership, pentest intro) | `src/views/HomeView.astro`; section ids in `homeAnchors` (`src/i18n/routes.ts`) |
 | About / certs / partners / leaders / HR team | `src/data/about.ts` |
 | Careers texts, testimonials, selection process | `src/data/careers.ts` |
 | Job ads | `src/data/jobs.ts` (new job = new object in both languages, page is generated) |
@@ -39,7 +40,8 @@ Set `SITE_URL` before building, since it's used for canonical URLs, the sitemap 
 | Contacts, offices, maps | `src/data/contact.ts` |
 | Form email logic | `src/pages/api/*.ts`, `src/lib/mail.ts`, validation shared with the browser in `src/lib/validate.ts` |
 | Design tokens / base styles | `src/styles/global.css` |
-| Photos, portraits, partner logos, badges | Processed images in `src/assets/` (photos, team, partners, brand, certs) |
+| Photos, portraits, partner logos, badges | Web-size images used by the site: `src/assets/` (photos, team, partners, brand, certs) |
+| Original client files (not used by the build) | `source-material/` (photos, team, partner-logos, brand, documents) |
 
 ### Adding a blog post
 Create `src/content/blog/hu/<slug>.md` and optionally `src/content/blog/en/<slug>.md` with frontmatter

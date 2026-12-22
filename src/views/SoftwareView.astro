@@ -17,9 +17,9 @@ const c = software[lang];
 ---
 
 <Base lang={lang} title={c.seo.title} description={c.seo.description} alternates={alt('software')} current="software">
-  <PageHero crumbs={[{ label: 'Software' }]} label={c.label} title={c.title} />
+  <PageHero crumbs={[{ label: 'Software' }]} title={c.title} />
   <section class="section section--tight">
-    <div class="wrap split">
+    <div class="wrap blocks">
       <div class="prose intro">
         <h2 class="h-sm">{hu ? 'Egyedi szoftverfejlesztés' : 'Custom software development'}</h2>
         {c.intro.map((p) => <p>{p}</p>)}
@@ -47,25 +47,15 @@ const c = software[lang];
   .h-sm {
     font-size: 1.125rem;
   }
-  .intro {
-    position: sticky;
-    top: calc(var(--header-h) + 24px);
-    align-self: start;
-  }
   .intro p:first-of-type {
     color: var(--ink);
   }
   .closing {
-    margin-top: 28px;
-    padding-top: 22px;
+    margin-top: 20px;
+    padding-top: 14px;
     border-top: 1px solid var(--ink);
   }
   .closing p {
     color: var(--ink);
-  }
-  @media (max-width: 860px) {
-    .intro {
-      position: static;
-    }
   }
 </style>

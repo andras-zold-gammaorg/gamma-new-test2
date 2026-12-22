@@ -9,7 +9,7 @@ Az oldal ezek nélkül is működik; a helyükön ideiglenes tartalom vagy „Ha
 - [ ] **HR csapat fotói**: Szárics Diána, Gottschling Petra (`hrTeam`, `src/data/about.ts`).
 - [ ] **Kollégák profilképei a véleményekhez**: Tamás, Gergő, Petra, Csaba, Diána, Josh, Bálint, Ádám, András (`src/data/careers.ts`).
 - [ ] **Tanúsítvány logók**: a régi gammaorg.hu-ról átvettük ezeket: OSCP, OSCE, OSWP, CEH, CISM, ISTQB. Hiányzik: **OSEE, OSWE, HTB Dante, ARTE, CISA**.
-  → PNG/SVG a `src/assets/certs/` mappába, és bejegyzés a `certBadges` listába (`src/data/about.ts`).
+  → PNG/SVG a `src/assets/certs/` mappába (legalább 400 px széles), és bejegyzés a `certBadges` listába (`src/data/about.ts`). A főoldalon csak a meglévő 6 logó látszik; az ARTE és a HTB Dante jelenleg sehol nincs megemlítve.
 - [ ] **Céglogó**: a triangle jel és a GAMMAORG felirat a régi gammaorg.hu oldalról származik (`src/assets/brand/`). Ha van hivatalos vektoros logó (Gammaorg_logo_fooldal.pdf), érdemes lecserélni.
 - [ ] **Partnerlogók**: a specifikáció szerint fehér, csak körvonalas (outline) logók kellenének. Most **fehér, kitöltött (sziluett)** verzió látszik, mert a vonalas átalakítás torzítaná pl. a Cisco és KPMG logót, és a moodboard is így mutatja. Kérjük, erősítsétek meg, hogy ez így jó-e.
 
@@ -29,9 +29,7 @@ Az oldal ezek nélkül is működik; a helyükön ideiglenes tartalom vagy „Ha
 - [ ] **Research** oldal tartalma (a specifikáció szerint Bálint és Károly segítségével készül) – most „Hamarosan” oldal.
 - [ ] **GYIK a Research, Software és Recruitment menükhöz** – a specifikáció minden almenü végére GYIK-et kér, de ezekhez nincs tartalom; most csak a Rólunk és az IT Security alatt van GYIK oldal.
 - [ ] **Partnercégek nyitott pozíciói** (Recruitment oldal) – nincs megadva, most üres állapot + CV beküldés gomb jelenik meg (`src/data/recruitment.ts` → `recruitmentJobs`).
-- [ ] **Tanúsítvány-logók**: OSEE, OSWE, ARTE, HTB Dante, CISA – most rövidítéses helyőrző látszik (`src/data/about.ts` → `featuredCerts`, `otherCerts`).
 - [ ] **Vezetők területe** – kérjük, erősítsétek meg: Bartalus Károly → IT Security, Zöld András → Software, Cseke Anna → Ajánlatkérés (a specifikáció nem nevezi meg). A többi a specifikáció szerint: Csatai Bálint → Research, Dr. Németh Zoltán → Penetration Test, Szárics Diána → Recruitment.
-- [ ] **Kiemelt tanúsítványok**: a szöveg OSEE, OSWE, OSCP leírást ad, a mintakép OSEE, OSCP, CISM-et mutat – a szöveget követtük.
 - [ ] **Angol fordítás** az új tartalmakhoz (IT audit felkészítés, Oktatás, Software, Recruitment, Penetration test, Képesítéseink, Partnereink, blog bevezető) – anyanyelvi átnézés javasolt.
 - [ ] **Megszólítás**: az új ügyfélszövegek (IT audit, Oktatás, Recruitment) magázó formában érkeztek („Készüljön fel”, „Fejlessze”), a korábbi szövegek tegezők – változatlanul hagytuk, kérjük döntsetek az egységesítésről.
 - [x] Az első verzió URL-jei (`/szolgaltatasok/...`, `/en/services/...`) átirányítanak az új oldalakra.

@@ -20,7 +20,6 @@ const quoteHref = `${routes.quote[lang]}?service=${s.id}`;
 
 const all = getServices(lang);
 const idx = all.findIndex((x) => x.id === s.id);
-const num = String(idx + 1).padStart(2, '0');
 const prev = all[(idx - 1 + all.length) % all.length];
 const next = all[(idx + 1) % all.length];
 
@@ -48,8 +47,6 @@ const serviceLd = {
 
 <Base lang={lang} title={s.seoTitle} description={s.seoDescription} alternates={alternates} current="itsec" jsonLd={[serviceLd]}>
   <PageHero
-    size="l"
-    label={`IT Security ${num} / ${String(all.length).padStart(2, '0')}`}
     title={s.title}
     lead={s.lead}
     crumbs={[
@@ -75,7 +72,7 @@ const serviceLd = {
           }
         </ol>
       </nav>
-      <div class="cta-box">
+      <div class="cta-box fade-warm">
         <p>{hu ? 'Kérdésed van ezzel a vizsgálattal kapcsolatban?' : 'Questions about this assessment?'}</p>
         <a class="btn btn--accent" href={quoteHref}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
       </div>
@@ -85,9 +82,7 @@ const serviceLd = {
       {
         chapters.map((c, i) => (
           <section class="chapter" id={c.id} data-chapter={c.title}>
-            <p class="label">
-              {String(i + 1).padStart(2, '0')} — {c.title}
-            </p>
+            <h2>{c.title}</h2>
             {c.intro && (
               <div class="intro">
                 {s.intro.map((p) => (
@@ -97,7 +92,7 @@ const serviceLd = {
             )}
             {c.secs.map((sec) => (
               <div class="block">
-                {sec.title && c.id !== 'kinek' && <h2>{sec.title}</h2>}
+                {sec.title && c.id !== 'kinek' && <h3>{sec.title}</h3>}
                 {sec.text?.map((p) => <p>{p}</p>)}
                 {sec.items && sec.items.length > 0 && (
                   <ul class="list">
@@ -147,16 +142,16 @@ const serviceLd = {
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: 40px clamp(24px, 5vw, 80px);
+    gap: 24px clamp(24px, 4vw, 56px);
     align-items: start;
-    padding-top: clamp(40px, 5vw, 72px);
+    padding-top: clamp(14px, 2vw, 24px);
   }
   .aside {
     position: sticky;
     top: calc(var(--header-h) + 32px);
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 18px;
   }
   .toc {
     margin: 0;
@@ -169,10 +164,10 @@ const serviceLd = {
     display: flex;
     gap: 14px;
     align-items: center;
-    min-height: 56px;
+    min-height: 44px;
     border-bottom: 1px solid var(--rule);
     color: var(--ink-3);
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: 500;
     text-decoration: none;
     transition:
@@ -207,49 +202,45 @@ const serviceLd = {
     transform: none;
   }
   .cta-box {
-    padding: 24px;
+    padding: 18px;
     border-radius: var(--r);
-    background: var(--navy);
     color: var(--white);
   }
   .cta-box p {
     color: var(--on-navy-2);
-  }
-  .content {
-    max-width: 72ch;
+    text-align: left;
   }
   .chapter {
-    padding-bottom: clamp(48px, 6vw, 88px);
+    padding-bottom: clamp(20px, 2.6vw, 34px);
     scroll-margin-top: calc(var(--header-h) + 24px);
   }
   .chapter + .chapter {
-    padding-top: clamp(32px, 4vw, 56px);
+    padding-top: clamp(16px, 2vw, 26px);
     border-top: 1px solid var(--ink);
   }
   .intro p:first-child {
-    font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
-    line-height: 1.45;
-    letter-spacing: -0.01em;
+    font-size: 1.125rem;
+    line-height: 1.5;
     color: var(--ink);
   }
   .intro p {
     color: var(--ink-2);
   }
   .block {
-    margin-top: 32px;
+    margin-top: 18px;
   }
-  .block h2 {
-    font-size: 1.375rem;
+  .block h3 {
+    font-size: 1.125rem;
     letter-spacing: -0.01em;
   }
   .block p {
     color: var(--ink-2);
   }
   .cta {
-    margin-top: 24px;
+    margin-top: 14px;
   }
   .cta-text {
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
     color: var(--ink);
   }
   .cta .btn {
@@ -260,14 +251,14 @@ const serviceLd = {
   .pager {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    margin: clamp(24px, 4vw, 56px) 0 clamp(64px, 8vw, 112px);
+    margin: 8px 0 clamp(24px, 3vw, 40px);
     border-top: 1px solid var(--ink);
   }
   .pg {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 24px 24px 8px 0;
+    padding: 14px 24px 4px 0;
     color: var(--ink);
     font-size: 1.25rem;
     font-weight: 700;
@@ -286,7 +277,7 @@ const serviceLd = {
   .pg--next {
     align-items: flex-end;
     text-align: right;
-    padding: 24px 0 8px 24px;
+    padding: 14px 0 4px 24px;
     border-left: 1px solid var(--rule);
   }
   @media (max-width: 900px) {

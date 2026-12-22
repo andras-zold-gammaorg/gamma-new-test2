@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import { partners } from '../data/about';
+/** Two slow rows of white client logos (on navy), opposite directions, paused on hover. Static grid under reduced motion. */
+const half = Math.ceil(partners.length / 2);
+const rows = [partners.slice(0, half), partners.slice(half)];
+---
+
+<div class="marquee">
+  <ul class="sr-only">{partners.map((p) => <li>{p.name}</li>)}</ul>
+  <div class="view">
+    {
+      rows.map((row, r) => (
+        <div class:list={['track', { rev: r === 1 }]} aria-hidden="true">
+          {[0, 1].map(() => (
+            <ul class="set">
+              {row.map((p) => (
+                <li>
+                  <Image src={p.img} alt="" height={48} densities={[1, 2]} />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee {
+    margin: 14px 0 10px;
+  }
+  .view {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: slide 60s linear infinite;
+  }
+  .track.rev {
+    animation-direction: reverse;
+    animation-duration: 70s;
+  }
+  .view:hover .track {
+    animation-play-state: paused;
+  }
+  .set {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .set li {
+    display: grid;
+    place-items: center;
+    width: 190px;
+    height: 76px;
+    padding: 0 26px;
+  }
+  .set img {
+    width: auto;
+    max-width: 130px;
+    max-height: 40px;
+    object-fit: contain;
+    opacity: 0.85;
+  }
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* Reduced motion: a static wrapped grid of one set per row */
+  @media (prefers-reduced-motion: reduce) {
+    .view {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .track {
+      width: auto;
+      animation: none;
+    }
+    .set + .set {
+      display: none;
+    }
+    .set {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+</style>

@@ -18,10 +18,10 @@ const num = () => String(++n).padStart(2, '0');
       ) : (
         <div class="block">
           {b.title && (
-            <>
-              <p class="label">{num()}</p>
-              <h2>{b.title}</h2>
-            </>
+            <h2>
+              <span class="h-num">{num()}</span>
+              {b.title}
+            </h2>
           )}
           {b.kind === 'text' && b.paras.map((p) => <p>{p}</p>)}
           {b.kind === 'list' && (
@@ -45,10 +45,7 @@ const num = () => String(++n).padStart(2, '0');
 </div>
 
 <style>
-  .block :global(.label) {
-    margin-bottom: 6px;
-  }
   .after {
-    margin-top: 14px;
+    margin-top: 10px;
   }
 </style>

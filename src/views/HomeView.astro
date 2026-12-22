@@ -1,21 +1,27 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import HeroMark from '../components/HeroMark.astro';
-import SubNav from '../components/SubNav.astro';
+import Industries from '../components/Industries.astro';
+import LogoMarquee from '../components/LogoMarquee.astro';
+import Leaders from '../components/Leaders.astro';
 import Icon from '../components/Icon.astro';
-import { alt, routes, type Lang, type RouteKey } from '../i18n/routes';
-import { useT } from '../i18n/ui';
+import { alt, homeAnchors, routes, type Lang } from '../i18n/routes';
 import { pageLabel } from '../i18n/pages';
-import { aboutText, aboutAddition, homeHero } from '../data/about';
+import { aboutText, aboutAddition, certBadges, certPage, homeHero, partnersPage } from '../data/about';
+import { pentest } from '../data/pages';
 import { inline } from '../lib/text';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const t = useT(lang);
 const hu = lang === 'hu';
 const hero = homeHero[lang];
+const cp = certPage[lang];
+const pp = partnersPage[lang];
+const pt = pentest[lang];
+const id = (key: keyof typeof homeAnchors) => homeAnchors[key][lang];
 
 const seo = hu
   ? {
@@ -32,25 +38,30 @@ const seo = hu
       keywords: 'IT security, cybersecurity, ethical hacking, penetration testing, IT security audit, information security, vulnerability assessment, Hungary',
     };
 
-const explore: { key: RouteKey; text: Record<Lang, string> }[] = [
-  { key: 'certs', text: { hu: 'OSEE, OSWE, OSCP és további nemzetközi minősítések.', en: 'OSEE, OSWE, OSCP and further international certifications.' } },
-  { key: 'partners', text: { hu: 'Hazai és nemzetközi ügyfeleink, iparágak.', en: 'Our Hungarian and international clients, by industry.' } },
-  { key: 'leaders', text: { hu: 'Akik az egyes területekért felelnek.', en: 'The people responsible for each area.' } },
-  { key: 'pentest', text: { hu: 'Fő szakterületünk – 15 vizsgálattípus.', en: 'Our core expertise – 15 assessment types.' } },
+const lines = [
+  { label: 'Gammaorg 2019', href: `#${id('about')}` },
+  { label: 'IT Security', href: routes.itsec[lang] },
+  { label: 'Research', href: routes.research[lang] },
+  { label: 'Software', href: routes.software[lang] },
+  { label: 'Recruitment', href: routes.recruitment[lang] },
 ];
 ---
 
 <Base lang={lang} title={seo.title} description={seo.description} keywords={seo.keywords} alternates={alt('home')} current="about">
-  <section class="hero">
-    <div class="wrap hero-grid">
+  <section class="hero tint-top">
+    <div class="wrap wrap--wide hero-grid">
       <div class="hero-copy" data-enter>
-        <p class="label">Gammaorg Zrt. · IT Security · Research · Software · Recruitment</p>
         <h1>{hero.title}</h1>
         <p class="lead">{hero.subtitle}</p>
-        <div class="actions">
-          <a class="btn btn--accent btn--lg" href={routes.quote[lang]}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
-          <a class="btn btn--ghost btn--lg" href={routes.pentest[lang]}>{pageLabel('pentest', lang)}</a>
-        </div>
+        <ul class="lines">
+          {
+            lines.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
       <div class="hero-art">
         <HeroMark />
@@ -58,107 +69,186 @@ const explore: { key: RouteKey; text: Record<Lang, string> }[] = [
     </div>
   </section>
 
-  <section class="section section--alt" id="rolunk" aria-labelledby="about-title">
-    <div class="wrap split">
-      <div>
-        <p class="label">01 — {pageLabel('home', lang)}</p>
-        <h2 id="about-title">{hu ? 'Gammaorg Zrt.' : 'Gammaorg Zrt.'}</h2>
-      </div>
-      <div class="prose">
-        {aboutText[lang].map((p) => <p set:html={inline(p)} />)}
-        <p class="addition">{aboutAddition[lang]}</p>
-      </div>
+  <section class="section on-navy slant bubbles-1" id={id('about')} aria-labelledby="about-title">
+    <div class="wrap" data-reveal>
+      <h2 id="about-title">Gammaorg Zrt.</h2>
+      {aboutText[lang].map((p) => <p set:html={inline(p)} />)}
+      <p class="addition">{aboutAddition[lang]}</p>
     </div>
   </section>
 
-  <section class="section section--tight" aria-label={hu ? 'Tovább' : 'Explore'}>
-    <div class="wrap">
-      <ul class="explore">
+  <section class="section" id={id('certs')} aria-labelledby="certs-title">
+    <div class="wrap" data-reveal>
+      <h2 id="certs-title">{cp.title}</h2>
+      <div class="prose">{cp.paras.map((p) => <p>{p}</p>)}</div>
+      <ul class="certs">
         {
-          explore.map((e) => (
+          certBadges.map((c) => (
             <li>
-              <a class="card card-link" href={routes[e.key][lang]}>
-                <span class="mono num">{pageLabel(e.key, lang)}</span>
-                <span class="txt">{e.text[lang]}</span>
-                <Icon name="arrow" size={18} class="arr" />
-              </a>
+              <Image src={c.img} alt={c.name} width={240} />
             </li>
           ))
         }
       </ul>
+      <div class="prose"><p>{cp.closing}</p></div>
     </div>
   </section>
 
-  <SubNav lang={lang} section="about" current="home" variant="next" />
+  <section class="section on-navy slant bubbles-2" id={id('partners')} aria-labelledby="partners-title">
+    <div class="wrap" data-reveal>
+      <h2 id="partners-title">{pp.subtitle}</h2>
+      <p>{pp.lead} {pp.paras.join(' ')} <strong>{pp.strong}</strong></p>
+      <p>{pp.note}</p>
+      <LogoMarquee />
+      <h3 class="ind-title">{pp.industriesTitle}</h3>
+      <Industries lang={lang} />
+    </div>
+  </section>
+
+  <section class="section" id={id('leaders')} aria-labelledby="leaders-title">
+    <div class="wrap" data-reveal>
+      <h2 id="leaders-title">{pageLabel('leaders', lang)}</h2>
+      <Leaders lang={lang} />
+    </div>
+  </section>
+
+  <section class="section on-navy slant fade-warm" id={id('pentest')} aria-labelledby="pentest-title">
+    <div class="wrap" data-reveal>
+      <h2 id="pentest-title">{pt.title}</h2>
+      <p>{pt.intro[0]}</p>
+      <a class="more" href={routes.pentest[lang]}>
+        {hu ? 'A penetrációs tesztelésről részletesen' : 'More about penetration testing'} <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <a class="more" href={routes.aboutFaq[lang]}>{pageLabel('aboutFaq', lang)} <Icon name="arrow" size={18} /></a>
+    </div>
+  </section>
 </Base>
 
 <style>
   .hero {
-    padding-block: clamp(36px, 5vw, 72px);
+    padding-block: clamp(16px, 2.4vw, 36px);
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-    gap: clamp(28px, 5vw, 72px);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 28px);
     align-items: center;
   }
   .hero-copy h1 {
-    max-width: 24ch;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .hero-copy .lead {
-    max-width: 62ch;
-    margin-bottom: 28px;
+    margin-bottom: 18px;
   }
-  .actions {
+  .lines {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-  }
-  .prose p {
-    margin-bottom: 0.8em;
-  }
-  .addition {
-    padding-left: 14px;
-    border-left: 2px solid var(--orange);
-    color: var(--ink) !important;
-  }
-  .explore {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
     margin: 0;
     padding: 0;
     list-style: none;
+    font-family: var(--mono);
+    font-size: 1rem;
   }
-  .explore a {
+  .lines li {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    height: 100%;
-    padding: 18px 20px;
-    color: var(--ink);
+    align-items: center;
   }
-  .num {
+  .lines li:not(:last-child)::after {
+    content: '·';
+    margin-inline: 10px;
+    color: var(--ink-3);
+  }
+  .lines a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--orange-ink);
-    font-size: 0.9375rem;
+    text-decoration: none;
+    background: linear-gradient(var(--orange), var(--orange)) left calc(50% + 0.75em) / 0 1.5px no-repeat;
+    transition: background-size 0.35s var(--ease);
   }
-  .txt {
-    color: var(--ink-2);
-    font-size: 0.9375rem;
-    line-height: 1.45;
+  .lines a:hover {
+    background-size: 100% 1.5px;
   }
-  .explore :global(.arr) {
-    margin-top: auto;
+  /* anchor targets sit right under the sticky header */
+  .section[id] {
+    scroll-margin-top: -24px;
+  }
+  .on-navy p {
+    color: var(--on-navy-2);
+  }
+  .on-navy strong,
+  .on-navy .addition {
+    color: var(--white) !important;
+  }
+  .addition {
+    margin-bottom: 0;
+    padding-left: 14px;
+    border-left: 2px solid var(--orange);
+  }
+  .certs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    /* wider than the text so the logos can be large */
+    width: min(100vw - 2 * var(--gutter), var(--wrap-wide));
+    margin: 14px 0 14px 50%;
+    transform: translateX(-50%);
+    padding: 0;
+    list-style: none;
+  }
+  .certs :global(img) {
+    width: 100%;
+    max-width: 196px;
+    height: auto;
+    margin-inline: auto;
+    transition: transform 0.3s var(--ease);
+  }
+  .certs :global(img:hover) {
+    transform: translateY(-3px) scale(1.03);
+  }
+  .ind-title {
+    margin-bottom: 12px;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .more :global(svg) {
     color: var(--orange);
     transition: transform 0.3s var(--ease);
   }
-  .explore a:hover :global(.arr) {
+  .more:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-underline-offset: 5px;
+  }
+  .more:hover :global(svg) {
     transform: translateX(4px);
   }
-  @media (max-width: 1000px) {
-    .explore {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Sections fade up as they scroll in. CSS only: without support the content is simply visible. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      [data-reveal] {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0px entry 200px;
+      }
+    }
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
     }
   }
   @media (max-width: 860px) {
@@ -166,15 +256,16 @@ const explore: { key: RouteKey; text: Record<Lang, string> }[] = [
       grid-template-columns: 1fr;
     }
     .hero-art {
-      max-width: 320px;
+      width: min(100%, 340px);
+      margin-inline: auto;
+    }
+    .certs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   @media (max-width: 520px) {
-    .explore {
-      grid-template-columns: 1fr;
-    }
-    .actions .btn {
-      flex: 1 1 100%;
+    .certs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

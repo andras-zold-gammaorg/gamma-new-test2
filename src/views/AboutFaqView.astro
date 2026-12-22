@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SubNav from '../components/SubNav.astro';
+import Accordion from '../components/Accordion.astro';
+import { alt, routes, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { pageLabel } from '../i18n/pages';
+import { homeFaq, faqJsonLd } from '../data/faq';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const label = pageLabel('aboutFaq', lang);
+const seo =
+  lang === 'hu'
+    ? { title: 'Gyakori kérdések – Gammaorg Zrt.', description: 'Gyakori kérdések a Gammaorg szolgáltatásairól, az ajánlatkérésről, a vizsgálati dokumentációról és az utóellenőrzésről.' }
+    : { title: 'FAQ – Gammaorg Zrt.', description: 'Frequently asked questions about Gammaorg’s services, quotes, test documentation and retesting.' };
+---
+
+<Base lang={lang} title={seo.title} description={seo.description} alternates={alt('aboutFaq')} current="about" jsonLd={[faqJsonLd(homeFaq[lang])]}>
+  <PageHero crumbs={[{ label: pageLabel('home', lang), href: routes.home[lang] }, { label }]} title={t('faq.title')} />
+  <SubNav lang={lang} section="about" current="aboutFaq" />
+  <section class="section">
+    <div class="wrap">
+      <Accordion items={homeFaq[lang]} />
+    </div>
+  </section>
+</Base>

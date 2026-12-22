@@ -33,7 +33,7 @@ const cols = columns === 2 ? [items.slice(0, half), items.slice(half)] : [items]
 <style>
   .faq {
     display: grid;
-    gap: 12px clamp(16px, 2.5vw, 28px);
+    gap: 8px clamp(12px, 1.6vw, 20px);
   }
   .faq--two {
     grid-template-columns: 1fr 1fr;
@@ -42,7 +42,7 @@ const cols = columns === 2 ? [items.slice(0, half), items.slice(half)] : [items]
   .faq-col {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
   }
   .faq-item {
     border: 1px solid var(--rule);
@@ -63,8 +63,8 @@ const cols = columns === 2 ? [items.slice(0, half), items.slice(half)] : [items]
     align-items: center;
     justify-content: space-between;
     gap: 18px;
-    min-height: 60px;
-    padding: 14px 14px 14px 20px;
+    min-height: 50px;
+    padding: 9px 10px 9px 16px;
     cursor: pointer;
     list-style: none;
     font-weight: 500;
@@ -112,11 +112,11 @@ const cols = columns === 2 ? [items.slice(0, half), items.slice(half)] : [items]
     transform: rotate(0deg);
   }
   .a {
-    padding: 0 20px 20px;
+    padding: 0 16px 14px;
   }
   .a p {
     margin: 0;
-    padding-top: 14px;
+    padding-top: 10px;
     border-top: 1px solid var(--rule);
     color: var(--ink-2);
     font-size: 0.9875rem;
