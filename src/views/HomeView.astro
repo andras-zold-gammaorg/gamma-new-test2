@@ -48,7 +48,7 @@ const lines = [
 ---
 
 <Base lang={lang} title={seo.title} description={seo.description} keywords={seo.keywords} alternates={alt('home')} current="about">
-  <section class="hero">
+  <section class="hero tint-top">
     <div class="wrap wrap--wide hero-grid">
       <div class="hero-copy" data-enter>
         <h1>{hero.title}</h1>
@@ -69,7 +69,7 @@ const lines = [
     </div>
   </section>
 
-  <section class="section on-navy slant" id={id('about')} aria-labelledby="about-title">
+  <section class="section on-navy slant bubbles-1" id={id('about')} aria-labelledby="about-title">
     <div class="wrap" data-reveal>
       <h2 id="about-title">Gammaorg Zrt.</h2>
       {aboutText[lang].map((p) => <p set:html={inline(p)} />)}
@@ -94,7 +94,7 @@ const lines = [
     </div>
   </section>
 
-  <section class="section on-navy slant" id={id('partners')} aria-labelledby="partners-title">
+  <section class="section on-navy slant bubbles-2" id={id('partners')} aria-labelledby="partners-title">
     <div class="wrap" data-reveal>
       <h2 id="partners-title">{pp.subtitle}</h2>
       <p>{pp.lead} {pp.paras.join(' ')} <strong>{pp.strong}</strong></p>
@@ -112,7 +112,7 @@ const lines = [
     </div>
   </section>
 
-  <section class="section on-navy slant" id={id('pentest')} aria-labelledby="pentest-title">
+  <section class="section on-navy slant fade-warm" id={id('pentest')} aria-labelledby="pentest-title">
     <div class="wrap" data-reveal>
       <h2 id="pentest-title">{pt.title}</h2>
       <p>{pt.intro[0]}</p>

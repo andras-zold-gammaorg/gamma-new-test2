@@ -91,7 +91,7 @@ const jobs = recruitmentJobs[lang];
         <h2 id="why-title">{c.whyTitle}</h2>
         <ul class="items items--single">{c.why.map((a) => <li><strong>{a.t}</strong>{a.d.charAt(0).toUpperCase() + a.d.slice(1)}</li>)}</ul>
       </div>
-      <div class="cta-card">
+      <div class="cta-card fade-warm">
         <h2>{c.closing.title}</h2>
         <p>{c.closing.text}</p>
         <p class="strong">{c.closing.strong}</p>
@@ -175,7 +175,6 @@ const jobs = recruitmentJobs[lang];
     align-self: start;
     padding: 22px;
     border-radius: var(--r);
-    background: var(--navy);
     color: var(--white);
   }
   .cta-card h2 {

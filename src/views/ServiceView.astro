@@ -72,7 +72,7 @@ const serviceLd = {
           }
         </ol>
       </nav>
-      <div class="cta-box">
+      <div class="cta-box fade-warm">
         <p>{hu ? 'Kérdésed van ezzel a vizsgálattal kapcsolatban?' : 'Questions about this assessment?'}</p>
         <a class="btn btn--accent" href={quoteHref}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
       </div>
@@ -204,11 +204,11 @@ const serviceLd = {
   .cta-box {
     padding: 18px;
     border-radius: var(--r);
-    background: var(--navy);
     color: var(--white);
   }
   .cta-box p {
     color: var(--on-navy-2);
+    text-align: left;
   }
   .chapter {
     padding-bottom: clamp(20px, 2.6vw, 34px);

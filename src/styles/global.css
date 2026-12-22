@@ -231,6 +231,39 @@ strong {
   color: var(--on-navy);
 }
 
+/* Colour bubbles and fades: plain gradients in the brand orange and blue, no blur filters.
+   --bub-o / --bub-b are reused at different positions so the sections don't look identical. */
+:root {
+  --bub-o: rgb(235 77 33 / 0.36), rgb(235 77 33 / 0.15) 45%, rgb(235 77 33 / 0.04) 75%, transparent;
+  --bub-b: rgb(52 126 214 / 0.4), rgb(52 126 214 / 0.17) 45%, rgb(52 126 214 / 0.05) 75%, transparent;
+}
+.bubbles-1 {
+  background-image:
+    radial-gradient(closest-side, var(--bub-b)), radial-gradient(closest-side, var(--bub-o));
+  background-size: 760px 620px, 640px 520px;
+  background-position: calc(100% + 220px) -160px, -260px calc(100% + 200px);
+  background-repeat: no-repeat;
+}
+.bubbles-2 {
+  background-image:
+    radial-gradient(closest-side, var(--bub-o)), radial-gradient(closest-side, var(--bub-b));
+  background-size: 720px 600px, 860px 680px;
+  background-position: calc(100% + 260px) 40%, -300px calc(100% + 120px);
+  background-repeat: no-repeat;
+}
+/* Diagonal fade from a deep orange into navy */
+.fade-warm {
+  background-color: var(--navy);
+  background-image: linear-gradient(115deg, #6e2a1c 0%, #3a2027 32%, var(--navy) 68%);
+}
+/* Light page tops: faint colour at the sides, fading to pure white before the content starts */
+.tint-top {
+  background-image:
+    linear-gradient(180deg, transparent 35%, var(--paper) 96%),
+    radial-gradient(60% 130% at 0% 0%, rgb(235 77 33 / 0.13), transparent),
+    radial-gradient(60% 130% at 100% 0%, rgb(52 126 214 / 0.18), transparent);
+}
+
 /* Navy section with diagonal edges: white wedges cut the top and bottom of the band */
 .slant {
   --slant: clamp(24px, 4.5vw, 64px);
@@ -688,7 +721,7 @@ textarea.input {
   list-style: none;
   font-family: var(--mono);
   font-size: 0.9375rem;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 .breadcrumb li + li::before {
   content: '/';

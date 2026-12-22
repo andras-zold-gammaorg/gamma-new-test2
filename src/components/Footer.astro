@@ -98,7 +98,9 @@ const year = new Date().getFullYear();
   .site-footer {
     margin-top: auto;
     padding-top: clamp(28px, 3.4vw, 44px);
-    background: var(--navy);
+    background:
+      radial-gradient(closest-side, var(--bub-b)) calc(100% + 280px) calc(100% + 260px) / 820px 620px no-repeat,
+      linear-gradient(180deg, var(--navy), #06101c);
     color: var(--on-navy);
   }
   .grid {
