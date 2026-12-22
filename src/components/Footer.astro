@@ -2,7 +2,6 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { Image } from 'astro:assets';
-import badge from '../assets/brand/szeretheto-munkahely-2026-light.png'; // reversed (white) version for the navy footer
 import { routes, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { contact, offices } from '../data/contact';
@@ -17,8 +16,6 @@ const intro =
   lang === 'hu'
     ? 'A Gammaorg Zrt. 2019 óta segíti a vállalatok biztonságos működését. Fő profilunk az IT biztonság: etikus hackelés, penetrációs tesztelés, IT biztonsági tanácsadás és egyedi szoftverfejlesztés.'
     : 'Since 2019, Gammaorg Zrt. has been helping companies operate securely. Our core focus is IT security: ethical hacking, penetration testing, IT security consulting and custom software development.';
-// the award badge is left out on the main page (client request)
-const isHome = Astro.url.pathname.replace(/\/?$/, '/') === routes.home[lang];
 const year = new Date().getFullYear();
 ---
 
@@ -36,9 +33,6 @@ const year = new Date().getFullYear();
         </a>
       </div>
       <div class="badges">
-        {!isHome && <a class="badge" href={routes.careers[lang]} title={lang === 'hu' ? 'Szerethető Munkahelyek 2026' : 'Lovable Workplaces 2026'}>
-          <Image src={badge} alt={lang === 'hu' ? 'Szerethető Munkahelyek 2026 díj' : 'Lovable Workplaces 2026 award'} width={160} />
-        </a>}
         {mainCerts.map((c) => <Image src={c.img} alt={c.name} width={160} class="cert" />)}
       </div>
     </div>
@@ -127,17 +121,6 @@ const year = new Date().getFullYear();
     flex: 0 1 60px;
     min-width: 0;
     width: 60px;
-    height: auto;
-  }
-  .badge {
-    flex: none;
-    transition: transform 0.3s var(--ease);
-  }
-  .badge:hover {
-    transform: translateY(-2px);
-  }
-  .badge :global(img) {
-    width: 96px;
     height: auto;
   }
   .social a {
