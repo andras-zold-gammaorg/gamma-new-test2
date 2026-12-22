@@ -17,6 +17,22 @@ const hu = lang === 'hu';
 const other: Lang = hu ? 'en' : 'hu';
 const alternates = { [lang]: postUrl(lang, post.data.slug), [other]: await translationUrl(post, other) } as Record<Lang, string>;
 const { Content } = await render(post);
+const isCase = post.data.category === 'case-study';
+const cta = isCase
+  ? {
+      title: hu ? 'Hasonló rendszerre lenne szüksége?' : 'Could you use a similar system?',
+      text: hu
+        ? 'Mutassa meg egy hétköznapi példán, hogyan dolgoznak most, és megbeszéljük, miben segíthet egy egyedi szoftver.'
+        : 'Show us how you work today through an everyday example, and we’ll discuss how custom software could help.',
+      href: `${routes.quote[lang]}?service=software`,
+    }
+  : {
+      title: hu ? 'Biztos, hogy a te fejlesztői környezeted védett?' : 'Are you sure your development environment is protected?',
+      text: hu
+        ? 'Forráskódelemzéssel, alkalmazás- és infrastruktúra-biztonsági vizsgálattal segítünk feltárni a kockázatokat.'
+        : 'With source code reviews and application and infrastructure security assessments, we help you uncover the risks.',
+      href: routes.quote[lang],
+    };
 const site = Astro.site ?? new URL('https://gammaorg.hu');
 
 const ld = {
@@ -49,25 +65,20 @@ const ld = {
     </header>
     <div class="wrap wrap--narrow">
       <div class="cover-wrap">
-        <BlogCover seed={post.data.slug} cover={post.data.cover} alt={post.data.coverAlt} eager />
+        <BlogCover seed={post.data.slug} art={post.data.art} cover={post.data.cover} alt={post.data.coverAlt} eager />
       </div>
-      <p class="lead">{post.data.description}</p>
+      <p class="lead">{post.data.lead ?? post.data.description}</p>
       <div class="content">
         <Content />
       </div>
       <aside class="card post-cta">
-        <h2>{hu ? 'Biztos, hogy a te fejlesztői környezeted védett?' : 'Are you sure your development environment is protected?'}</h2>
-        <p>
-          {
-            hu
-              ? 'Forráskódelemzéssel, alkalmazás- és infrastruktúra-biztonsági vizsgálattal segítünk feltárni a kockázatokat.'
-              : 'With source code reviews and application and infrastructure security assessments, we help you uncover the risks.'
-          }
-        </p>
-        <a class="btn" href={routes.quote[lang]}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
+        <h2>{cta.title}</h2>
+        <p>{cta.text}</p>
+        <a class="btn" href={cta.href}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
       </aside>
       <p class="back">
         <a href={routes.blog[lang]}><Icon name="arrow-left" size={18} /> {hu ? 'Vissza a bloghoz' : 'Back to the blog'}</a>
+        {isCase && <a href={routes.software[lang]}><Icon name="arrow-left" size={18} /> {hu ? 'Vissza a Software oldalra' : 'Back to the Software page'}</a>}
       </p>
     </div>
   </article>
@@ -138,6 +149,10 @@ const ld = {
     color: var(--text-muted);
   }
   .back {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 28px;
     margin-top: 16px;
     text-align: center;
   }

@@ -1,0 +1,84 @@
+---
+import BlogCover from './BlogCover.astro';
+import Icon from './Icon.astro';
+import { postUrl, type Lang } from '../i18n/routes';
+import { useT } from '../i18n/ui';
+import { formatDate, type Post } from '../lib/blog';
+/** Blog post card, used on the blog list and for the case studies on the Software page. */
+interface Props {
+  post: Post;
+  lang: Lang;
+  heading?: 'h2' | 'h3';
+  eager?: boolean;
+}
+const { post, lang, heading: Heading = 'h2', eager = false } = Astro.props;
+const t = useT(lang);
+const d = post.data;
+---
+
+<a class="card card-link post" href={postUrl(lang, d.slug)}>
+  <BlogCover seed={d.slug} art={d.art} cover={d.cover} alt={d.coverAlt} eager={eager} />
+  <div class="body">
+    <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
+    <Heading class="title">{d.title}</Heading>
+    <p>{d.description}</p>
+    <span class="more">
+      {t('common.readPost')} <Icon name="arrow" size={18} />
+    </span>
+  </div>
+</a>
+
+<style>
+  .post {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    color: var(--ink);
+  }
+  .post:hover :global(.cover svg),
+  .post:hover :global(.cover img) {
+    transform: scale(1.03);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px 24px 24px;
+  }
+  time {
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+  .title {
+    margin: 8px 0 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: left;
+  }
+  .post p {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    text-align: left;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-end;
+    gap: 8px;
+    margin-top: auto;
+    color: var(--orange);
+    font-weight: 500;
+  }
+  .more :global(svg) {
+    transition: transform 0.2s var(--ease);
+  }
+  .post:hover .more :global(svg) {
+    transform: translateX(3px);
+  }
+</style>

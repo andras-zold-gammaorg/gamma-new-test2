@@ -43,6 +43,9 @@ Set `SITE_URL` before building, since it's used for canonical URLs, the sitemap 
 | Photos, portraits, partner logos, badges | Web-size images used by the site: `src/assets/` (photos, team, partners, brand, certs) |
 | Original client files (not used by the build) | `source-material/` (photos, team, partner-logos, brand, documents) |
 
+### Case studies
+Case studies are blog posts with `category: case-study`; they also appear on the Software page. Optional: `lead` (opening paragraph) and `art` (drawn cover, see `src/components/CaseArt.astro`).
+
 ### Adding a blog post
 Create `src/content/blog/hu/<slug>.md` and optionally `src/content/blog/en/<slug>.md` with frontmatter
 `title, description, date, lang, slug, translationKey` (+ optional `cover`, `coverAlt`, `tags`). Listing, pagination (9/page), SEO tags and sitemap update automatically.

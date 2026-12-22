@@ -6,8 +6,10 @@ export const PAGE_SIZE = 9;
 
 export async function getPosts(lang: Lang) {
   const all = await getCollection('blog', (p) => p.data.lang === lang && (import.meta.env.DEV || !p.data.draft));
-  return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.translationKey.localeCompare(b.data.translationKey));
 }
+
+export const getCaseStudies = async (lang: Lang) => (await getPosts(lang)).filter((p) => p.data.category === 'case-study');
 
 /** URL of the same article in the other language (falls back to the blog index). */
 export async function translationUrl(post: Post, target: Lang) {

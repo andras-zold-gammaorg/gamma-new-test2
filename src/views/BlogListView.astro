@@ -2,11 +2,11 @@
 import type { Page } from 'astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import BlogCover from '../components/BlogCover.astro';
+import PostCard from '../components/PostCard.astro';
 import Icon from '../components/Icon.astro';
-import { postUrl, routes, type Lang } from '../i18n/routes';
+import { routes, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
-import { formatDate, type Post } from '../lib/blog';
+import type { Post } from '../lib/blog';
 
 interface Props {
   lang: Lang;
@@ -40,17 +40,7 @@ const alternates = { hu: `${routes.blog.hu}${suffix}`, en: `${routes.blog.en}${s
         {
           page.data.map((p, i) => (
             <li>
-              <a class="card card-link post" href={postUrl(lang, p.data.slug)}>
-                <BlogCover seed={p.data.slug} cover={p.data.cover} alt={p.data.coverAlt} eager={i < 3} />
-                <div class="body">
-                  <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time>
-                  <h2>{p.data.title}</h2>
-                  <p>{p.data.description}</p>
-                  <span class="more">
-                    {t('common.readPost')} <Icon name="arrow" size={18} />
-                  </span>
-                </div>
-              </a>
+              <PostCard post={p} lang={lang} eager={i < 3} />
             </li>
           ))
         }
@@ -79,57 +69,6 @@ const alternates = { hu: `${routes.blog.hu}${suffix}`, en: `${routes.blog.en}${s
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-  .post {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 0;
-    overflow: hidden;
-    color: var(--ink);
-  }
-  .post:hover :global(.cover svg),
-  .post:hover :global(.cover img) {
-    transform: scale(1.03);
-  }
-  .body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 22px 24px 24px;
-  }
-  time {
-    color: var(--text-muted);
-    font-size: var(--fs-small);
-  }
-  .post h2 {
-    margin: 8px 0 10px;
-    font-size: 1.25rem;
-    font-weight: 700;
-    text-align: left;
-  }
-  .post p {
-    color: var(--text-muted);
-    font-size: 0.9375rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .more {
-    display: inline-flex;
-    align-items: center;
-    align-self: flex-end;
-    gap: 8px;
-    margin-top: auto;
-    color: var(--orange);
-    font-weight: 500;
-  }
-  .more :global(svg) {
-    transition: transform 0.2s var(--ease);
-  }
-  .post:hover .more :global(svg) {
-    transform: translateX(3px);
   }
   .pagination {
     display: flex;

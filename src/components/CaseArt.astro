@@ -1,0 +1,92 @@
+---
+/** Cover drawings for the case studies: navy with the brand colour bubbles, no text (works in both languages). */
+interface Props {
+  art: 'approval' | 'report' | 'recruit';
+}
+const { art } = Astro.props;
+// one week: work / private / idle, Monday is the day with the unusual figures
+const week = [
+  [92, 118, 26],
+  [168, 34, 30],
+  [182, 28, 22],
+  [160, 40, 34],
+  [174, 30, 24],
+];
+---
+
+<svg viewBox="0 0 800 450" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id={`o-${art}`}><stop offset="0" stop-color="#eb4d21" stop-opacity=".5" /><stop offset="1" stop-color="#eb4d21" stop-opacity="0" /></radialGradient>
+    <radialGradient id={`b-${art}`}><stop offset="0" stop-color="#347ed6" stop-opacity=".55" /><stop offset="1" stop-color="#347ed6" stop-opacity="0" /></radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#091727" />
+  <circle cx={art === 'report' ? 90 : 720} cy="60" r="300" fill={`url(#b-${art})`} />
+  <circle cx={art === 'report' ? 720 : 80} cy="420" r="260" fill={`url(#o-${art})`} />
+
+  {
+    art === 'approval' && (
+      <g>
+        <rect x="120" y="95" width="300" height="260" rx="14" fill="#fff" />
+        <path d="M120 109a14 14 0 0 1 14-14h272a14 14 0 0 1 14 14v31H120z" fill="#1a3757" />
+        {[0, 1, 2, 3].map((r) =>
+          [0, 1, 2].map((c) => {
+            const hit = r === 2 && c === 2;
+            return <rect x={140 + c * 90} y={160 + r * 47} width="76" height="30" rx="6" fill={hit ? '#eb4d21' : '#e3e8ef'} />;
+          }),
+        )}
+        <path d="M420 270h110" stroke="#fff" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" />
+        <circle cx="610" cy="225" r="78" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2" />
+        <circle cx="610" cy="225" r="58" fill="#eb4d21" />
+        <path d="M584 226l18 18 34-38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    )
+  }
+  {
+    art === 'report' && (
+      <g>
+        <path d="M150 355h500" stroke="#fff" stroke-opacity=".35" stroke-width="2" />
+        {week.map(([work, priv, idle], i) => {
+          const x = 175 + i * 96;
+          return (
+            <g opacity={i === 0 ? 1 : 0.6}>
+              <rect x={x} y={355 - work} width="64" height={work - 4} rx="6" fill="#6fa8e6" />
+              <rect x={x} y={355 - work - priv} width="64" height={priv - 4} rx="6" fill="#eb4d21" />
+              <rect x={x} y={355 - work - priv - idle} width="64" height={idle - 4} rx="6" fill="#fff" fill-opacity=".45" />
+            </g>
+          );
+        })}
+        <circle cx="236" cy="204" r="58" fill="none" stroke="#fff" stroke-width="7" />
+        <path d="M278 246l42 42" stroke="#fff" stroke-width="12" stroke-linecap="round" />
+      </g>
+    )
+  }
+  {
+    art === 'recruit' && (
+      <g>
+        <path d="M285 225C370 225 370 140 450 140M285 225c85 0 85 85 165 85" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" />
+        <circle cx="215" cy="225" r="76" fill="#fff" />
+        <circle cx="215" cy="203" r="26" fill="#1a3757" />
+        <path d="M165 268a50 42 0 0 1 100 0z" fill="#1a3757" />
+        {[
+          { y: 85, done: true },
+          { y: 255, done: false },
+        ].map(({ y, done }) => (
+          <g>
+            <rect x="450" y={y} width="240" height="110" rx="14" fill="#fff" />
+            <rect x="472" y={y + 24} width="120" height="14" rx="7" fill="#1a3757" />
+            <rect x="472" y={y + 50} width="84" height="10" rx="5" fill="#d3dae4" />
+            <rect x="472" y={y + 74} width="66" height="16" rx="8" fill={done ? '#eb4d21' : '#6fa8e6'} />
+            {done ? (
+              <g>
+                <circle cx="648" cy={y + 55} r="20" fill="#eb4d21" />
+                <path d={`M639 ${y + 55}l7 7 12-14`} fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            ) : (
+              <circle cx="648" cy={y + 55} r="18" fill="none" stroke="#6fa8e6" stroke-width="4" stroke-dasharray="8 7" />
+            )}
+          </g>
+        ))}
+      </g>
+    )
+  }
+</svg>
