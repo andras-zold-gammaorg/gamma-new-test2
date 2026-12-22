@@ -143,6 +143,35 @@ const { steps, lang } = Astro.props;
   .panel p:last-child {
     margin-bottom: 0;
   }
+  /* on the dark sections */
+  :global(.on-navy) .steps::before {
+    background: rgb(255 255 255 / 0.25);
+  }
+  :global(.on-navy) .step {
+    color: rgb(255 255 255 / 0.78);
+  }
+  :global(.on-navy) .step:hover,
+  :global(.on-navy) .step[aria-selected='true'] {
+    color: var(--white);
+  }
+  :global(.on-navy) .step[aria-selected='false'] .num {
+    border-color: rgb(255 255 255 / 0.5);
+    background: var(--navy);
+    color: var(--white);
+  }
+  :global(.on-navy) .step[aria-selected='true'] .num {
+    box-shadow: 0 0 0 5px rgb(235 77 33 / 0.3);
+  }
+  :global(.on-navy) .panel {
+    border-color: rgb(255 255 255 / 0.25);
+    background: rgb(9 23 39 / 0.6);
+  }
+  :global(.on-navy) .panel p {
+    color: rgb(255 255 255 / 0.85);
+  }
+  :global(.on-navy) .panel .kicker {
+    color: #ff7a52 !important;
+  }
   @keyframes fade {
     from {
       opacity: 0;

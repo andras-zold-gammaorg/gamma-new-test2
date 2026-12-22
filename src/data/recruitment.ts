@@ -33,7 +33,7 @@ export const recruitment: L<{
       'Ügyfeleink számára nyújtunk teljes körű recruitment szolgáltatást IT és egyéb szellemi pozíciók betöltésében. Célunk, hogy partnereink igényeire szabott toborzási megoldásokkal megtaláljuk azokat a szakembereket, akik szakmailag és emberileg is illeszkednek a csapatukba.',
       'A teljes kiválasztási folyamatot end-to-end kísérjük végig, a pozíció felvételétől a jelöltek felkutatásán, előszűrésén és kiválasztásán át egészen a sikeres belépésig és a próbaidő végéig. Szoros együttműködésben dolgozunk ügyfeleinkkel a hosszú távú sikeres munkakapcsolatok kialakítása érdekében.',
     ],
-    jobsTitle: 'Nyitott pozíciók partnereink csapatában',
+    jobsTitle: 'Pozíciók partnereinknél',
     jobsEmpty:
       'Jelenleg nincs meghirdetett partnerpozíciónk. Küldd el önéletrajzodat, és a GDPR hozzájárulásod esetén elsőként keresünk, amikor tapasztalataidhoz illeszkedő lehetőség nyílik.',
     processTitle: 'Kiválasztási folyamat',
@@ -132,7 +132,7 @@ export const recruitment: L<{
       'We provide full-service recruitment for IT and other knowledge-worker positions. Our goal is to find, with recruitment solutions tailored to our partners’ needs, the professionals who fit their team both professionally and personally.',
       'We handle the entire selection process end to end – from taking the brief through sourcing, screening and selecting candidates, all the way to a successful start and the end of the probation period. We work closely with our clients to build successful long-term working relationships.',
     ],
-    jobsTitle: 'Open positions at our partners',
+    jobsTitle: 'Positions at our partners',
     jobsEmpty:
       'There are no partner positions advertised right now. Send us your CV and, with your GDPR consent, we will contact you first when an opportunity matching your experience opens up.',
     processTitle: 'Selection process',

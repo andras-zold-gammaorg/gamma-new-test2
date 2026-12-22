@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import { alt, routes, jobUrl, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { recruitment, recruitmentJobs } from '../data/recruitment';
+import { getJobs } from '../data/jobs';
 import { dianaPhoto } from '../data/about';
 import { contact, offices } from '../data/contact';
 
@@ -17,50 +18,80 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const hu = lang === 'hu';
 const c = recruitment[lang];
-const jobs = recruitmentJobs[lang];
+// two clearly separate groups: jobs at Gammaorg itself, and jobs at partner companies
+const groups = [
+  {
+    id: 'own',
+    tone: 'cool',
+    icon: 'shield',
+    title: hu ? 'Pozíciók a Gammaorgnál' : 'Positions at Gammaorg',
+    note: hu ? 'Nálunk, a saját csapatunkban dolgozol.' : 'You work with us, in our own team.',
+    jobs: getJobs(lang),
+  },
+  {
+    id: 'partner',
+    tone: 'fade-warm',
+    icon: 'users',
+    title: c.jobsTitle,
+    note: hu ? 'Partnercégünknél dolgozol, mi a kiválasztásban kísérünk végig.' : 'You work at our partner company; we guide you through the selection.',
+    jobs: recruitmentJobs[lang],
+  },
+] as const;
 ---
 
 <Base lang={lang} title={c.seo.title} description={c.seo.description} alternates={alt('recruitment')} current="recruitment">
   <PageHero crumbs={[{ label: 'Recruitment' }]} title={c.title} lead={c.subtitle} />
 
-  <section class="section section--tight">
-    <div class="wrap split">
-      <div class="prose">{c.intro.map((p) => <p>{p}</p>)}</div>
-      <div class="jobs">
-        <h2 class="h-sm">{c.jobsTitle}</h2>
+  <section class="section section--tight" aria-labelledby="jobs-title">
+    <div class="wrap">
+      <h2 id="jobs-title">{hu ? 'Nyitott pozíciók' : 'Open positions'}</h2>
+      <div class="groups">
         {
-          jobs.length ? (
-            <ul class="job-list">
-              {jobs.map((j) => (
-                <li>
-                  <a class="card card-link job" href={jobUrl(lang, j.slug)}>
-                    <h3>{j.title}</h3>
-                    <ul class="list">
-                      {j.summary.map((s) => (
-                        <li>{s}</li>
-                      ))}
-                    </ul>
-                    <span class="more">
-                      {t('common.readMore')} <Icon name="arrow" size={18} />
-                    </span>
+          groups.map((g) => (
+            <section class:list={['group', g.tone]} aria-labelledby={`jobs-${g.id}`}>
+              <header>
+                <span class="gic"><Icon name={g.icon} size={22} /></span>
+                <div>
+                  <h3 id={`jobs-${g.id}`}>{g.title}</h3>
+                  <p>{g.note}</p>
+                </div>
+              </header>
+              {g.jobs.length ? (
+                <ul class="job-list">
+                  {g.jobs.map((j) => (
+                    <li>
+                      <a class="job" href={jobUrl(lang, j.slug)}>
+                        <h4>{j.title}</h4>
+                        <p class="loc"><Icon name="pin" size={16} /> {j.location}</p>
+                        <ul class="list">
+                          {j.summary.map((x) => (
+                            <li>{x}</li>
+                          ))}
+                        </ul>
+                        <span class="more">
+                          {t('common.readMore')} <Icon name="arrow" size={18} />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div class="none">
+                  <p>{c.jobsEmpty}</p>
+                  <a class="btn btn--accent" href={routes.sendCv[lang]}>
+                    {t('nav.careers.cv')} <Icon name="arrow" class="arrow" />
                   </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div class="card empty">
-              <p>{c.jobsEmpty}</p>
-              <a class="btn btn--accent" href={routes.sendCv[lang]}>
-                {t('nav.careers.cv')} <Icon name="arrow" class="arrow" />
-              </a>
-            </div>
-          )
+                </div>
+              )}
+            </section>
+          ))
         }
       </div>
+      <div class="prose intro">{c.intro.map((p) => <p>{p}</p>)}</div>
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="proc-title">
+  <section class="section on-navy slant bubbles-2" aria-labelledby="proc-title">
     <div class="wrap">
       <h2 id="proc-title">{c.processTitle}</h2>
       <Timeline steps={c.process} lang={lang} />
@@ -142,11 +173,51 @@ const jobs = recruitmentJobs[lang];
 </Base>
 
 <style>
-  .h-sm {
-    font-size: 1.125rem;
+  .groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 12px;
   }
-  .empty p {
-    color: var(--ink-2);
+  .group {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(18px, 2.2vw, 28px);
+    border-radius: 14px;
+    background-color: var(--navy);
+    color: var(--white);
+  }
+  /* own team: blue; partners: orange (.fade-warm) */
+  .cool {
+    background-image: linear-gradient(115deg, #1c4a7d 0%, #12304f 36%, var(--navy) 74%);
+  }
+  .group h3,
+  .group h4 {
+    margin: 0;
+    color: var(--white);
+  }
+  .group header {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .group header p {
+    margin: 2px 0 0;
+    color: rgb(255 255 255 / 0.8);
+    font-size: 0.9375rem;
+    text-align: left;
+  }
+  .gic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.14);
   }
   .job-list {
     display: grid;
@@ -158,12 +229,50 @@ const jobs = recruitmentJobs[lang];
   .job {
     display: flex;
     flex-direction: column;
-    color: var(--ink);
+    padding: 18px;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.07);
+    color: var(--white);
+    text-decoration: none;
+    transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+  .job:hover {
+    border-color: var(--orange);
+    background: rgb(255 255 255 / 0.12);
+  }
+  .job h4 {
+    font-size: 1.25rem;
+  }
+  .loc {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0 10px;
+    color: rgb(255 255 255 / 0.8);
+    font-size: 0.9375rem;
+  }
+  .job .list li {
+    color: rgb(255 255 255 / 0.85);
+    font-size: 0.9375rem;
+    text-align: left;
   }
   .more {
     display: inline-flex;
+    align-items: center;
     gap: 8px;
+    margin-top: 8px;
     font-weight: 500;
+  }
+  .none p {
+    color: rgb(255 255 255 / 0.85);
+    text-align: left;
+  }
+  .none .btn {
+    margin-top: 6px;
+  }
+  .intro {
+    margin-top: 26px;
   }
   .about {
     margin-bottom: 20px;
@@ -249,6 +358,7 @@ const jobs = recruitmentJobs[lang];
     color: var(--orange-ink);
   }
   @media (max-width: 860px) {
+    .groups,
     .two,
     .lead-grid,
     .contacts {
