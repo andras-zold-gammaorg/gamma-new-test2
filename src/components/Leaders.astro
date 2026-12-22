@@ -10,7 +10,6 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useT(lang);
-const hu = lang === 'hu';
 const people: Person[] = [owner, ...leaders];
 const reachable = (p: Person) => Boolean(p.email || p.linkedin);
 // left: people with direct contacts, right: the others
@@ -29,7 +28,7 @@ const columns = [people.filter(reachable), people.filter((p) => !reachable(p))];
               <p class="role mono">{p.role[lang]}</p>
               {p.area && (
                 <a class="area tlink" href={routes[p.area.route][lang]}>
-                  <span class="mono">{hu ? 'Terület:' : 'Area:'}</span> {p.area.label[lang]} <Icon name="arrow" size={16} />
+                  {p.area.label[lang]} <Icon name="arrow" size={16} />
                 </a>
               )}
             </div>
@@ -95,10 +94,6 @@ const columns = [people.filter(reachable), people.filter((p) => !reachable(p))];
   .area {
     min-height: 32px;
     font-size: 0.9375rem;
-  }
-  .area .mono {
-    color: var(--ink-3);
-    font-weight: 400;
   }
   .area :global(svg) {
     color: var(--orange);
