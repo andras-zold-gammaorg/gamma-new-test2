@@ -39,6 +39,11 @@ export const routes = {
   legal: { hu: '/impresszum/', en: '/en/legal-notice/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
+/** Sections of the continuous home page (element ids). */
+export const homeAnchors = {
+  about: { hu: 'rolunk', en: 'about' },
+} as const satisfies Record<string, Record<Lang, string>>;
+
 export type RouteKey = keyof typeof routes;
 export type NavId = 'about' | 'itsec' | 'research' | 'software' | 'recruitment' | 'careers' | 'blog' | 'contact' | 'quote';
 export type Alternates = Record<Lang, string>;

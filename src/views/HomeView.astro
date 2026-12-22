@@ -3,8 +3,7 @@ import Base from '../layouts/Base.astro';
 import HeroMark from '../components/HeroMark.astro';
 import SubNav from '../components/SubNav.astro';
 import Icon from '../components/Icon.astro';
-import { alt, routes, type Lang, type RouteKey } from '../i18n/routes';
-import { useT } from '../i18n/ui';
+import { alt, homeAnchors, routes, type Lang, type RouteKey } from '../i18n/routes';
 import { pageLabel } from '../i18n/pages';
 import { aboutText, aboutAddition, homeHero } from '../data/about';
 import { inline } from '../lib/text';
@@ -13,7 +12,6 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const t = useT(lang);
 const hu = lang === 'hu';
 const hero = homeHero[lang];
 
@@ -32,6 +30,14 @@ const seo = hu
       keywords: 'IT security, cybersecurity, ethical hacking, penetration testing, IT security audit, information security, vulnerability assessment, Hungary',
     };
 
+const lines = [
+  { label: 'Gammaorg 2019', href: `#${homeAnchors.about[lang]}` },
+  { label: 'IT Security', href: routes.itsec[lang] },
+  { label: 'Research', href: routes.research[lang] },
+  { label: 'Software', href: routes.software[lang] },
+  { label: 'Recruitment', href: routes.recruitment[lang] },
+];
+
 const explore: { key: RouteKey; text: Record<Lang, string> }[] = [
   { key: 'certs', text: { hu: 'OSEE, OSWE, OSCP és további nemzetközi minősítések.', en: 'OSEE, OSWE, OSCP and further international certifications.' } },
   { key: 'partners', text: { hu: 'Hazai és nemzetközi ügyfeleink, iparágak.', en: 'Our Hungarian and international clients, by industry.' } },
@@ -42,15 +48,19 @@ const explore: { key: RouteKey; text: Record<Lang, string> }[] = [
 
 <Base lang={lang} title={seo.title} description={seo.description} keywords={seo.keywords} alternates={alt('home')} current="about">
   <section class="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap wrap--wide hero-grid">
       <div class="hero-copy" data-enter>
-        <p class="label">Gammaorg Zrt. · IT Security · Research · Software · Recruitment</p>
         <h1>{hero.title}</h1>
         <p class="lead">{hero.subtitle}</p>
-        <div class="actions">
-          <a class="btn btn--accent btn--lg" href={routes.quote[lang]}>{t('nav.quote')} <Icon name="arrow" class="arrow" /></a>
-          <a class="btn btn--ghost btn--lg" href={routes.pentest[lang]}>{pageLabel('pentest', lang)}</a>
-        </div>
+        <ul class="lines">
+          {
+            lines.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
       <div class="hero-art">
         <HeroMark />
@@ -58,7 +68,7 @@ const explore: { key: RouteKey; text: Record<Lang, string> }[] = [
     </div>
   </section>
 
-  <section class="section section--alt" id="rolunk" aria-labelledby="about-title">
+  <section class="section section--alt" id={homeAnchors.about[lang]} aria-labelledby="about-title">
     <div class="wrap split">
       <div>
         <p class="label">01 — {pageLabel('home', lang)}</p>
@@ -94,26 +104,49 @@ const explore: { key: RouteKey; text: Record<Lang, string> }[] = [
 
 <style>
   .hero {
-    padding-block: clamp(36px, 5vw, 72px);
+    padding-block: clamp(16px, 2.4vw, 36px);
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-    gap: clamp(28px, 5vw, 72px);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 28px);
     align-items: center;
   }
   .hero-copy h1 {
-    max-width: 24ch;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .hero-copy .lead {
-    max-width: 62ch;
-    margin-bottom: 28px;
+    margin-bottom: 18px;
   }
-  .actions {
+  .lines {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 1rem;
+  }
+  .lines li {
+    display: flex;
+    align-items: center;
+  }
+  .lines li + li::before {
+    content: '·';
+    margin-inline: 10px;
+    color: var(--ink-3);
+  }
+  .lines a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--orange-ink);
+    text-decoration: none;
+    background: linear-gradient(var(--orange), var(--orange)) left calc(50% + 0.75em) / 0 1.5px no-repeat;
+    transition: background-size 0.35s var(--ease);
+  }
+  .lines a:hover {
+    background-size: 100% 1.5px;
   }
   .prose p {
     margin-bottom: 0.8em;
@@ -172,9 +205,6 @@ const explore: { key: RouteKey; text: Record<Lang, string> }[] = [
   @media (max-width: 520px) {
     .explore {
       grid-template-columns: 1fr;
-    }
-    .actions .btn {
-      flex: 1 1 100%;
     }
   }
 </style>
