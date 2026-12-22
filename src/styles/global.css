@@ -57,7 +57,7 @@
   --shadow-card: var(--shadow);
   --radius: var(--r);
   --radius-l: 10px;
-  --pill: var(--r-s);
+  --pill: 999px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -415,7 +415,7 @@ strong {
   min-height: 48px;
   padding: 0.75em 1.4em;
   border: 1px solid var(--b-bd);
-  border-radius: var(--r-s);
+  border-radius: var(--pill);
   background: var(--b-bg);
   color: var(--b-fg);
   font-weight: 500;
@@ -450,7 +450,6 @@ strong {
 .btn--accent {
   --b-bg: var(--orange);
   --b-bd: var(--orange);
-  --b-fill: var(--ink);
 }
 .btn--ghost {
   --b-bg: transparent;
@@ -466,6 +465,47 @@ strong {
 .btn--lg {
   min-height: 56px;
   padding: 0.9em 1.8em;
+}
+/* Main buttons: on hover they turn navy and an orange + blue glow with a light rim follows the
+   cursor (--mx / --my are set by the script in the layout; without it the glow stays centred). */
+.btn:not(.btn--ghost) {
+  --mx: 50%;
+  --my: 50%;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    transform 0.15s;
+}
+.btn:not(.btn--ghost)::before,
+.btn:not(.btn--ghost)::after {
+  opacity: 0;
+  transform: none;
+  transition: opacity 0.3s var(--ease);
+}
+.btn:not(.btn--ghost)::before {
+  background:
+    radial-gradient(130px 90px at var(--mx) var(--my), rgb(235 77 33 / 0.85), transparent 70%),
+    radial-gradient(190px 130px at calc(var(--mx) + 52px) calc(var(--my) + 26px), rgb(52 126 214 / 0.85), transparent 70%);
+}
+.btn:not(.btn--ghost)::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: radial-gradient(210px 90px at var(--mx) var(--my), rgb(255 255 255 / 0.95), rgb(255 150 120 / 0.6) 45%, rgb(110 170 240 / 0.55) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.btn:not(.btn--ghost):is(:hover, :focus-visible) {
+  --b-bg: var(--navy);
+  --b-bd: var(--navy);
+}
+.btn:not(.btn--ghost):is(:hover, :focus-visible)::before,
+.btn:not(.btn--ghost):is(:hover, :focus-visible)::after {
+  opacity: 1;
 }
 .btn .arrow {
   transition: transform 0.3s var(--ease);
