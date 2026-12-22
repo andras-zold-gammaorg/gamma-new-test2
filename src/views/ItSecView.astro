@@ -13,7 +13,7 @@ import { alt, routes, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { pageLabel } from '../i18n/pages';
 import { pentest, itaudit, training, type ContentPage } from '../data/pages';
-import { offsecCerts } from '../data/about';
+import { offsecCerts, otherCerts } from '../data/about';
 import { servicesFaq, faqJsonLd } from '../data/faq';
 
 type Page = 'itsec' | 'pentest' | 'itaudit' | 'training' | 'itsecFaq';
@@ -137,6 +137,13 @@ const title =
                 {offsecCerts.map((c) => (
                   <li>
                     <Image src={c.img} alt={c.name} width={240} />
+                  </li>
+                ))}
+              </ul>
+              <ul class="tiles">
+                {otherCerts.map((c) => (
+                  <li>
+                    <Image src={c.img} alt={c.name} title={c.name} width={240} />
                   </li>
                 ))}
               </ul>
@@ -276,6 +283,33 @@ const title =
   .certs :global(img) {
     width: clamp(76px, 9vw, 104px);
     height: auto;
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+  }
+  .tiles li {
+    display: grid;
+    aspect-ratio: 1;
+    padding: 9px;
+    border-radius: var(--r);
+    background: var(--white);
+  }
+  .tiles :global(img) {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  @media (max-width: 900px) {
+    .tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 420px;
+    }
   }
   .depth .btn {
     margin-top: 8px;

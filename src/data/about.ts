@@ -3,6 +3,15 @@ import type { Lang, RouteKey } from '../i18n/routes';
 
 import osce3 from '../assets/certs/OSCE3.png';
 import osee from '../assets/certs/OSEE.png';
+import ceh from '../assets/certs/CEH.png';
+import cisa from '../assets/certs/CISA.png';
+import cism from '../assets/certs/CISM.png';
+import cnp from '../assets/certs/CNP.png';
+import cpsa from '../assets/certs/CPSA.png';
+import crest from '../assets/certs/CREST.png';
+import gpen from '../assets/certs/GPEN.png';
+import iso27001 from '../assets/certs/ISO-27001.png';
+import iso9001 from '../assets/certs/ISO-9001.png';
 import oscp from '../assets/certs/OSCP.png';
 import oswp from '../assets/certs/OSWP.png';
 import oswe from '../assets/certs/OSWE.png';
@@ -80,7 +89,6 @@ export const certPage: Record<Lang, { title: string; paras: string[]; closing: s
 /**
  * OffSec badges from the client (Dec 2026; originals in source-material/certs/, lettering filled with white for dark
  * backgrounds). Main page and footer show mainCerts; the penetration test page shows all five.
- * Still missing (TODO.md): HTB Dante, ARTE, CISA.
  */
 export const offsecCerts: { name: string; img: ImageMetadata }[] = [
   { name: 'OSEE', img: osee },
@@ -90,6 +98,18 @@ export const offsecCerts: { name: string; img: ImageMetadata }[] = [
   { name: 'OSWE', img: oswe },
 ];
 export const mainCerts = offsecCerts.slice(0, 4);
+/** Other certificates (client's files, white background): shown on white tiles on the penetration test page. */
+export const otherCerts: { name: string; img: ImageMetadata }[] = [
+  { name: 'CEH – Certified Ethical Hacker', img: ceh },
+  { name: 'GPEN – GIAC Penetration Tester', img: gpen },
+  { name: 'CPSA – CREST Practitioner Security Analyst', img: cpsa },
+  { name: 'CISM – Certified Information Security Manager', img: cism },
+  { name: 'CISA – Certified Information Systems Auditor', img: cisa },
+  { name: 'CNP – Certified Nuclear Professional', img: cnp },
+  { name: 'CREST', img: crest },
+  { name: 'ISO 9001', img: iso9001 },
+  { name: 'ISO/IEC 27001', img: iso27001 },
+];
 
 /** Partnereink section (spec p. 46). */
 export const partnersPage: Record<Lang, { title: string; subtitle: string; lead: string; paras: string[]; strong: string; note: string; industriesTitle: string }> = {
