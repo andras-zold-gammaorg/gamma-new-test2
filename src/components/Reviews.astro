@@ -86,17 +86,18 @@ const hu = lang === 'hu';
   }
   .q-mark {
     position: absolute;
-    top: -6px;
-    left: 72px;
+    /* on the avatar's top right corner */
+    top: -42px;
+    left: 40px;
     color: var(--orange);
     font-family: Georgia, serif;
-    font-size: 4.25rem;
+    font-size: 3.75rem;
     font-weight: 700;
     line-height: 1;
   }
   .q-head {
     min-height: 54px;
-    padding-left: 90px;
+    padding-left: 60px;
   }
   .q-name,
   .q-role {
@@ -170,21 +171,30 @@ const hu = lang === 'hu';
     overflow: hidden;
   }
   .is-on .bubble {
-    transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+    transition: box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
+  }
+  .is-on blockquote {
+    overflow: hidden; /* the script animates its height */
   }
   .is-on [data-long] {
     cursor: pointer;
   }
-  .is-on li:has([data-open]) {
+  /* data-full: whole text shown, also while closing; data-open: the review is open */
+  .is-on li:has([data-full]) {
     z-index: 2;
   }
-  .is-on [data-open] {
+  .is-on li:has([data-open]) {
+    z-index: 3;
+  }
+  .is-on [data-full] {
     height: auto;
     min-height: 100%;
+  }
+  .is-on [data-open] {
     border-color: var(--orange);
     box-shadow: 0 18px 40px -12px rgb(9 23 39 / 0.55);
   }
-  .is-on [data-open] [data-text] {
+  .is-on [data-full] [data-text] {
     display: block;
     overflow: visible;
   }
@@ -217,11 +227,39 @@ const hu = lang === 'hu';
     let onScreen = false;
 
     const close = () => bubbles.forEach((b) => toggle(b, false));
+    const running = new Map<HTMLElement, Animation>();
+    /** Opens or closes a review by gliding to the new text height; turning back midway continues from there. */
     const toggle = (b: HTMLElement, open: boolean) => {
-      if (open && !b.hasAttribute('data-long')) return;
+      if (!b.hasAttribute('data-long') || b.hasAttribute('data-open') === open) return;
+      const quote = b.querySelector<HTMLElement>('blockquote')!;
+      const from = quote.offsetHeight;
+      running.get(b)?.cancel();
       b.toggleAttribute('data-open', open);
-      if (b.hasAttribute('data-long')) b.setAttribute('aria-expanded', String(open));
+      b.setAttribute('aria-expanded', String(open));
+      b.toggleAttribute('data-full', open);
+      const to = quote.offsetHeight;
+      if (reduce.matches) return;
+      b.toggleAttribute('data-full', true); // the text is cut again only once it has closed
+      const anim = quote.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+        duration: open ? 450 : 320,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'forwards',
+      });
+      running.set(b, anim);
+      anim.onfinish = () => {
+        b.toggleAttribute('data-full', open);
+        anim.cancel();
+        running.delete(b);
+      };
     };
+    /** Closes everything at once, without animation (before measuring). */
+    const reset = () =>
+      bubbles.forEach((b) => {
+        running.get(b)?.cancel();
+        running.delete(b);
+        b.removeAttribute('data-open');
+        b.removeAttribute('data-full');
+      });
     const go = (n: number) => {
       const last = Math.max(0, slides.length - per);
       i = n > last ? 0 : n < 0 ? last : n;
@@ -231,7 +269,7 @@ const hu = lang === 'hu';
     };
     /** Same height for every closed bubble; only reviews that are really cut can be opened. */
     const measure = () => {
-      close();
+      reset();
       per = Number(getComputedStyle(root).getPropertyValue('--per')) || 1;
       root.style.removeProperty('--h');
       bubbles.forEach((b) => (b.style.height = 'auto'));
@@ -277,8 +315,16 @@ const hu = lang === 'hu';
 
     let swiped = false;
     bubbles.forEach((b) => {
-      b.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && toggle(b, true));
-      b.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && toggle(b, false));
+      // short wait, so that reviews don't open when the mouse only passes over them
+      let wait = 0;
+      b.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') wait = window.setTimeout(() => toggle(b, true), 100);
+      });
+      b.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        window.clearTimeout(wait);
+        toggle(b, false);
+      });
       b.addEventListener('focus', () => b.matches(':focus-visible') && toggle(b, true));
       b.addEventListener('blur', () => toggle(b, false));
       b.addEventListener('click', (e) => {
