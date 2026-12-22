@@ -9,6 +9,8 @@ export const contact = {
   hrEmail: 'hr@gammaorg.hu',
   linkedin: 'https://hu.linkedin.com/company/gammaorg-zrt',
   youtube: 'https://youtu.be/r0dtcptiJnE?si=MW0w6AGnNM9dAb4m',
+  /** same video, embedded on the careers page */
+  youtubeId: 'r0dtcptiJnE',
 };
 
 export type Office = {

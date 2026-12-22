@@ -12,6 +12,7 @@ import { alt, careersAnchors, routes, jobUrl, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { pageLabel } from '../i18n/pages';
 import { careersHero, whyUs, offer, process, cvBlock } from '../data/careers';
+import { contact } from '../data/contact';
 import { getJobs } from '../data/jobs';
 
 import pTeam from '../assets/photos/careers/csapat2025.jpg';
@@ -156,6 +157,22 @@ const seoDesc = A(
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="video-title">
+    <div class="wrap">
+      <h2 id="video-title">{t('careers.video')}</h2>
+      {/* no-cookie player, loaded only when the visitor scrolls near it */}
+      <iframe
+        class="video"
+        src={`https://www.youtube-nocookie.com/embed/${contact.youtubeId}?rel=0&hl=${lang}`}
+        title={`${t('careers.video')} – Gammaorg`}
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen
+      ></iframe>
     </div>
   </section>
 
@@ -321,6 +338,15 @@ const seoDesc = A(
   }
   .gallery li {
     aspect-ratio: 1;
+  }
+  .video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--navy);
   }
   .cv-sub {
     margin-bottom: 18px;

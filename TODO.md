@@ -19,7 +19,7 @@ Az oldal ezek nélkül is működik; a helyükön ideiglenes tartalom vagy „Ha
 - [ ] **Sales Manager** neve, e-mail címe és LinkedIn profilja. (A moodboardon egy név szerepel, de nem egyértelműen olvasható.) Addig az e-mail ikon az info@ címre mutat.
 - [ ] **Bálint és Ádám** pozíciója a véleményeknél.
 - [ ] **Impresszum**: székhely, cégjegyzékszám, adószám, tárhelyszolgáltató (`src/views/LegalView.astro`).
-- [ ] **Adatvédelmi tájékoztató**: a régi oldal PDF-jét linkeljük (`public/docs/adatvedelmi-tajekoztato.pdf`). Ellenőrizni kell, hogy aktuális-e, és lefedi-e a CV-k tárolását.
+- [ ] **Adatvédelmi tájékoztató**: a régi oldal PDF-jét linkeljük (`public/docs/adatvedelmi-tajekoztato.pdf`). Ellenőrizni kell, hogy aktuális-e, és lefedi-e a CV-k tárolását és a Karrier oldalon beágyazott YouTube-videót.
 - [ ] **Lábléc rövid bemutatkozás**: a Rólunk szövegből állítottuk össze, jóváhagyás kell.
 - [ ] **Esettanulmányok** (3 db, Software oldal és blog): a magyar szöveg a kapott Word fájlokból származik, az angol fordítás, a rövid kártyaszövegek és a dátum (2026-12-22) tőlünk. Kérjük, nézzétek át.
 - [ ] **Blogcikk**: a cikk címe és dátuma (2026-11-20) tőlünk származik, a magyar szöveg pedig fordítás. Kérjük, nézzétek át.
