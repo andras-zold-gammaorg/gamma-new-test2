@@ -52,8 +52,8 @@ export const aboutAddition: Record<Lang, string> = {
   en: 'Gammaorg Zrt. is a Hungarian penetration testing provider with Hungarian and international clients (e.g. web, API, network, infrastructure and mobile pentests), performing manual and automated testing. We deliver an expert report and also retest after remediation.',
 };
 
-/** Képesítéseink page text (spec p. 44–45). */
-export const certPage: Record<Lang, { title: string; paras: string[]; featuredTitle: string; othersTitle: string; closing: string }> = {
+/** Képesítéseink section text (spec p. 44–45). */
+export const certPage: Record<Lang, { title: string; paras: string[]; closing: string }> = {
   hu: {
     title: 'Szakértelem és nemzetközi képesítések',
     paras: [
@@ -62,8 +62,6 @@ export const certPage: Record<Lang, { title: string; paras: string[]; featuredTi
       'Kiemelt minősítéseink közé tartoznak az Offensive Security szakmai tanúsítványai (OSEE, OSCP, OSCE, OSWP, OSWE), valamint olyan nemzetközi képesítések, mint a CISM, a CISA és a CEH.',
       'Hiszünk a folyamatos fejlődésben és a szakmai kiválóságban. Kollégáink képzését és nemzetközi képesítéseinek megszerzését időben és anyagilag is támogatjuk, mert a kiemelkedő szakértelem a folyamatos tanulás eredménye.',
     ],
-    featuredTitle: 'Kiemelt szakmai minősítéseink',
-    othersTitle: 'További minősítések',
     closing:
       'A folyamatos szakmai képzés és a nemzetközi minősítések megszerzése biztosítja, hogy ügyfeleinket naprakész tudással, korszerű módszertanokkal és magas szintű technikai kompetenciával támogassuk.',
   },
@@ -75,73 +73,10 @@ export const certPage: Record<Lang, { title: string; paras: string[]; featuredTi
       'Our key certifications include the Offensive Security certifications (OSEE, OSCP, OSCE, OSWP, OSWE) and international qualifications such as CISM, CISA and CEH.',
       'We believe in continuous development and professional excellence. We support our colleagues’ training and international certifications with both time and money, because outstanding expertise is the result of continuous learning.',
     ],
-    featuredTitle: 'Key certifications',
-    othersTitle: 'Further certifications',
     closing:
       'Continuous training and international certifications ensure that we support our clients with up-to-date knowledge, modern methodologies and a high level of technical competence.',
   },
 };
-
-export type Cert = { code: string; name: string; img?: ImageMetadata; desc?: Record<Lang, string> };
-/** Featured three (spec p. 45) – OSEE and OSWE logos still missing (TODO). */
-export const featuredCerts: Cert[] = [
-  {
-    code: 'OSEE',
-    name: 'OffSec Exploitation Expert',
-    desc: {
-      hu: 'A magas szintű sérülékenységkutatási, exploitfejlesztési és rendszerbiztonsági elemzési szakértelem igazolása.',
-      en: 'Proof of high-level expertise in vulnerability research, exploit development and system security analysis.',
-    },
-  },
-  {
-    code: 'OSWE',
-    name: 'OffSec Web Expert',
-    desc: {
-      hu: 'A webalkalmazások mélyreható biztonsági elemzéséhez, forráskódvizsgálatához és sérülékenységeinek feltárásához szükséges szakértelem igazolása.',
-      en: 'Proof of the expertise needed for in-depth security analysis, source code review and vulnerability discovery of web applications.',
-    },
-  },
-  {
-    code: 'OSCP',
-    name: 'OffSec Certified Professional',
-    img: oscp,
-    desc: {
-      hu: 'A gyakorlati penetrációs tesztelési, sérülékenység-feltárási és támadóoldali biztonsági vizsgálati kompetenciák nemzetközileg ismert igazolása.',
-      en: 'Internationally recognised proof of hands-on penetration testing, vulnerability discovery and offensive security assessment skills.',
-    },
-  },
-];
-export const otherCerts: Cert[] = [
-  { code: 'OSCE', name: 'Offensive Security Certified Expert', img: osce },
-  { code: 'OSWP', name: 'Offensive Security Wireless Professional', img: oswp },
-  { code: 'ARTE', name: 'AWS Red Team Expert' },
-  { code: 'HTB Dante', name: 'Hack The Box Dante Certification' },
-  { code: 'CTFL', name: 'ISTQB Certified Tester – Foundation Level', img: istqb },
-  { code: 'CTAL-SEC', name: 'ISTQB Certified Tester – Advanced Level, Security Tester', img: istqb },
-  { code: 'CISM', name: 'Certified Information Security Manager', img: cism },
-  { code: 'CISA', name: 'Certified Information Systems Auditor' },
-  { code: 'CEH', name: 'Certified Ethical Hacker', img: ceh },
-];
-
-export const certIntro: Record<Lang, string> = {
-  hu: 'Vállalatunk számára a kollégák szakmai fejlesztése kulcsfontosságú, így folyamatosan bővülő képesítésekkel rendelkezik a csapatunk:',
-  en: 'Our colleagues’ professional development is key to us, so our team holds a continuously growing set of qualifications:',
-};
-
-export const certList = [
-  'OSEE (Offensive Security Exploitation Expert)',
-  'OSCP (Offensive Security Certified Professional)',
-  'OSCE (Offensive Security Certified Expert)',
-  'OSWP (Offensive Security Wireless Professional)',
-  'OSWE (Offensive Security Web Expert)',
-  'HTB Dante Certification',
-  'ARTE (AWS Red Team Expert)',
-  'ISTQB Certified Tester – Foundation Level (CTFL)',
-  'ISTQB Certified Tester – Advanced Level, Security Tester (CTAL-SEC)',
-  'CISM (Certified Information Security Manager)',
-  'CISA (Certified Information Systems Auditor)',
-  'CEH (Certified Ethical Hacker)',
-];
 
 /**
  * Badge logos taken from the current gammaorg.hu site. Still missing (TODO.md):
@@ -156,7 +91,7 @@ export const certBadges: { name: string; img: ImageMetadata }[] = [
   { name: 'ISTQB', img: istqb },
 ];
 
-/** Partnereink page (spec p. 46). */
+/** Partnereink section (spec p. 46). */
 export const partnersPage: Record<Lang, { title: string; subtitle: string; lead: string; paras: string[]; strong: string; note: string; industriesTitle: string }> = {
   hu: {
     title: 'Partnereink',
@@ -191,12 +126,6 @@ export const industries: { icon: 'bank' | 'factory' | 'monitor' | 'plane' | 'bui
   { icon: 'building', t: { hu: 'Vállalati szolgáltatások', en: 'Business services' }, d: { hu: 'Tanácsadó, holding- és szolgáltató szervezetek.', en: 'Consulting, holding and service organisations.' } },
   { icon: 'cart', t: { hu: 'Kereskedelem és fogyasztási cikkek', en: 'Retail and consumer goods' }, d: { hu: 'Kereskedelmi és fogyasztási cikkeket gyártó vállalatok.', en: 'Retail and consumer goods manufacturers.' } },
 ];
-
-/** Kept for compatibility (first build). */
-export const partnersText: Record<Lang, string[]> = {
-  hu: ['Olyan neves partnerekkel dolgoztunk és dolgozunk együtt, mint a Magyar Posta, NN Biztosító, KPMG Hungária, Kapos Holding Zrt, Magyar Irattár Zrt, MeDirect Bank PLC, Wizz Air.'],
-  en: ['We have worked and continue to work with renowned partners such as Magyar Posta, NN Insurance, KPMG Hungary, Kapos Holding Zrt, Magyar Irattár Zrt, MeDirect Bank PLC and Wizz Air.'],
-};
 
 const partnerNames: Record<string, string> = {
   accesdata: 'AccessData',

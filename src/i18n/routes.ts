@@ -2,15 +2,15 @@ export type Lang = 'hu' | 'en';
 export const langs: Lang[] = ['hu', 'en'];
 
 /**
- * Every page and subpage has its own slug (client feedback, Dec 2026).
+ * Pages and subpages have their own slugs, except the Rólunk sections, which live on the home page.
  * Localized paths, always with trailing slash.
  */
 export const routes = {
-  // Rólunk (home = Rólunk)
+  // Rólunk = the continuous home page; its sections are anchors (ids in homeAnchors below), only the FAQ is a page
   home: { hu: '/', en: '/en/' },
-  certs: { hu: '/rolunk/kepesiteseink/', en: '/en/about/certifications/' },
-  partners: { hu: '/rolunk/partnereink/', en: '/en/about/clients/' },
-  leaders: { hu: '/rolunk/vezetoink/', en: '/en/about/leadership/' },
+  certs: { hu: '/#kepesiteseink', en: '/en/#certifications' },
+  partners: { hu: '/#partnereink', en: '/en/#clients' },
+  leaders: { hu: '/#vezetoink', en: '/en/#leadership' },
   aboutFaq: { hu: '/rolunk/gyik/', en: '/en/about/faq/' },
   // IT Security
   itsec: { hu: '/it-security/', en: '/en/it-security/' },
@@ -42,6 +42,10 @@ export const routes = {
 /** Sections of the continuous home page (element ids). */
 export const homeAnchors = {
   about: { hu: 'rolunk', en: 'about' },
+  certs: { hu: 'kepesiteseink', en: 'certifications' },
+  partners: { hu: 'partnereink', en: 'clients' },
+  leaders: { hu: 'vezetoink', en: 'leadership' },
+  pentest: { hu: 'penetracios-teszt', en: 'penetration-testing' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteKey = keyof typeof routes;

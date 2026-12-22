@@ -1,10 +1,29 @@
 // @ts-check
+import { readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
 const site = process.env.SITE_URL || 'https://gammaorg.hu';
 const siteHost = new URL(site).hostname;
+
+/**
+ * The Vercel adapter writes redirect sources without an optional trailing slash (`^/old$`), but our old URLs
+ * were published with one (`/old/`) and would end in a 404. Make the slash optional in the build output.
+ * @returns {import('astro').AstroIntegration}
+ */
+const redirectsWithSlash = () => ({
+  name: 'redirects-with-slash',
+  hooks: {
+    'astro:build:done': async () => {
+      const file = new URL('./.vercel/output/config.json', import.meta.url);
+      const config = JSON.parse(await readFile(file, 'utf8'));
+      for (const route of config.routes)
+        if (route.status === 301 && route.src.endsWith('$') && !route.src.endsWith('/?$')) route.src = route.src.replace(/\$$/, '/?$');
+      await writeFile(file, JSON.stringify(config, null, '\t'));
+    },
+  },
+});
 
 export default defineConfig({
   site,
@@ -26,6 +45,13 @@ export default defineConfig({
     '/en/services/research': '/en/research/',
     '/en/services/software': '/en/software/',
     '/en/services/recruitment': '/en/recruitment/',
+    // Rólunk subpages → sections of the continuous home page
+    '/rolunk/kepesiteseink': '/#kepesiteseink',
+    '/rolunk/partnereink': '/#partnereink',
+    '/rolunk/vezetoink': '/#vezetoink',
+    '/en/about/certifications': '/en/#certifications',
+    '/en/about/clients': '/en/#clients',
+    '/en/about/leadership': '/en/#leadership',
   },
   i18n: {
     defaultLocale: 'hu',
@@ -33,6 +59,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
+    redirectsWithSlash(),
     sitemap({
       i18n: { defaultLocale: 'hu', locales: { hu: 'hu-HU', en: 'en-US' } },
       filter: (page) => !page.includes('/api/'),
