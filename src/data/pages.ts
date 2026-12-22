@@ -72,7 +72,7 @@ export const pentest: L<ContentPage & { steps: { title: string; text: string }[]
       title: 'Mély technikai tudás. Támadói szemlélet. Valós eredmények.',
       paras: [
         'A penetrációs tesztelés minőségét elsősorban az azt végző szakemberek tudása és tapasztalata határozza meg.',
-        'A GAMMAORG csapata nemzetközileg elismert Offensive Security minősítésekkel, többek között OSEE, OSCP, OSCE és OSWE képesítésekkel rendelkezik.',
+        'A GAMMAORG csapata nemzetközileg elismert Offensive Security minősítésekkel, többek között OSEE, OSCP, OSCE³ és OSWE képesítésekkel rendelkezik.',
         'Számunkra a penetrációs tesztelés nem egy automatizált ellenőrzés lefuttatását jelenti, hanem a rendszerek mélyreható, szakértői vizsgálatát, a valós kockázatok feltárását és azok megértését.',
       ],
     },
@@ -129,7 +129,7 @@ export const pentest: L<ContentPage & { steps: { title: string; text: string }[]
       title: 'Deep technical knowledge. An attacker’s mindset. Real results.',
       paras: [
         'The quality of a penetration test is determined first and foremost by the knowledge and experience of the people performing it.',
-        'The GAMMAORG team holds internationally recognised Offensive Security certifications, including OSEE, OSCP, OSCE and OSWE.',
+        'The GAMMAORG team holds internationally recognised Offensive Security certifications, including OSEE, OSCP, OSCE³ and OSWE.',
         'For us, penetration testing doesn’t mean running an automated scan – it means an in-depth expert examination of your systems, uncovering and understanding the real risks.',
       ],
     },

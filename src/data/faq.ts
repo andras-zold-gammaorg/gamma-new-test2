@@ -342,7 +342,7 @@ const servicesHu: FaqGroup[] = [
     items: [
       {
         q: 'Milyen kiberbiztonsági tanúsítványokkal rendelkeznek a Gammaorg szakemberei?',
-        a: 'A Gammaorg szakemberei több nemzetközileg elismert kiberbiztonsági és információbiztonsági képesítéssel rendelkeznek, többek között CEH, CISM, OSCP, OSCE, OSWP, ALST és FLST minősítésekkel.',
+        a: 'A Gammaorg szakemberei több nemzetközileg elismert kiberbiztonsági és információbiztonsági képesítéssel rendelkeznek, többek között CEH, CISM, OSCP, OSCE³, OSWP, ALST és FLST minősítésekkel.',
       },
       {
         q: 'Rendelkezünk etikus hacker tanúsítvánnyal?',
@@ -353,8 +353,8 @@ const servicesHu: FaqGroup[] = [
         a: 'Igen. A Gammaorg csapatában Offensive Security Certified Professional (OSCP) képesítéssel rendelkező szakember is dolgozik. Az OSCP gyakorlati szemléletű, penetrációs teszteléshez kapcsolódó kiberbiztonsági minősítés.',
       },
       {
-        q: 'Van OSCE tanúsítvánnyal rendelkező szakemberünk?',
-        a: 'Igen. Csapatunkban Offensive Security Certified Expert (OSCE) képesítéssel rendelkező szakember is megtalálható, amely magas szintű technikai és támadói szemléletű kiberbiztonsági ismeretekhez kapcsolódik.',
+        q: 'Van OSCE³ tanúsítvánnyal rendelkező szakemberünk?',
+        a: 'Igen. Csapatunkban Offensive Security Certified Expert (OSCE³) képesítéssel rendelkező szakember is megtalálható, amely magas szintű technikai és támadói szemléletű kiberbiztonsági ismeretekhez kapcsolódik.',
       },
       {
         q: 'Rendelkezünk információbiztonsági menedzsment képesítéssel?',
@@ -573,7 +573,7 @@ const servicesEn: FaqGroup[] = [
     items: [
       {
         q: 'What cybersecurity certifications do Gammaorg’s experts hold?',
-        a: 'Gammaorg’s experts hold several internationally recognised cybersecurity and information security qualifications, including CEH, CISM, OSCP, OSCE, OSWP, ALST and FLST.',
+        a: 'Gammaorg’s experts hold several internationally recognised cybersecurity and information security qualifications, including CEH, CISM, OSCP, OSCE³, OSWP, ALST and FLST.',
       },
       {
         q: 'Do you have ethical hacker certification?',
@@ -584,8 +584,8 @@ const servicesEn: FaqGroup[] = [
         a: 'Yes. Gammaorg’s team includes an expert with the Offensive Security Certified Professional (OSCP) qualification. OSCP is a practice-oriented cybersecurity certification related to penetration testing.',
       },
       {
-        q: 'Do you have an OSCE certified expert?',
-        a: 'Yes. Our team includes an expert with the Offensive Security Certified Expert (OSCE) qualification, which relates to high-level technical, attacker-minded cybersecurity knowledge.',
+        q: 'Do you have an OSCE³ certified expert?',
+        a: 'Yes. Our team includes an expert with the Offensive Security Certified Expert (OSCE³) qualification, which relates to high-level technical, attacker-minded cybersecurity knowledge.',
       },
       {
         q: 'Do you have an information security management qualification?',

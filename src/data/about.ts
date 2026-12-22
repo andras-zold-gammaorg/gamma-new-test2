@@ -58,7 +58,7 @@ export const certPage: Record<Lang, { title: string; paras: string[]; closing: s
     paras: [
       'A GAMMAORG számára a magas szintű szakmai tudás és a folyamatos fejlődés alapvető érték. Kollégáink széles körű informatikai és kiberbiztonsági végzettségekkel rendelkeznek, többek között ICT biztonsági szakértői, mérnökinformatikus és programtervező informatikus képesítésekkel, BSc, MSc és PhD fokozaton.',
       'Szakértőink tudását emellett számos nemzetközileg elismert szakmai minősítés igazolja, amelyek az etikus hackelés, a sérülékenységkutatás, a penetrációs tesztelés, a biztonsági auditálás és az információbiztonsági menedzsment területén tanúsítják kompetenciájukat.',
-      'Kiemelt minősítéseink közé tartoznak az Offensive Security szakmai tanúsítványai (OSEE, OSCP, OSCE, OSWP, OSWE), valamint olyan nemzetközi képesítések, mint a CISM, a CISA és a CEH.',
+      'Kiemelt minősítéseink közé tartoznak az Offensive Security szakmai tanúsítványai (OSEE, OSCP, OSCE³, OSWP, OSWE), valamint olyan nemzetközi képesítések, mint a CISM, a CISA és a CEH.',
       'Hiszünk a folyamatos fejlődésben és a szakmai kiválóságban. Kollégáink képzését és nemzetközi képesítéseinek megszerzését időben és anyagilag is támogatjuk, mert a kiemelkedő szakértelem a folyamatos tanulás eredménye.',
     ],
     closing:
@@ -69,7 +69,7 @@ export const certPage: Record<Lang, { title: string; paras: string[]; closing: s
     paras: [
       'For GAMMAORG, high-level professional knowledge and continuous development are core values. Our colleagues hold a wide range of IT and cybersecurity degrees, including ICT security expert, computer engineering and software engineering qualifications at BSc, MSc and PhD level.',
       'Our experts’ knowledge is also proven by many internationally recognised certifications covering ethical hacking, vulnerability research, penetration testing, security auditing and information security management.',
-      'Our key certifications include the Offensive Security certifications (OSEE, OSCP, OSCE, OSWP, OSWE) and international qualifications such as CISM, CISA and CEH.',
+      'Our key certifications include the Offensive Security certifications (OSEE, OSCP, OSCE³, OSWP, OSWE) and international qualifications such as CISM, CISA and CEH.',
       'We believe in continuous development and professional excellence. We support our colleagues’ training and international certifications with both time and money, because outstanding expertise is the result of continuous learning.',
     ],
     closing:
