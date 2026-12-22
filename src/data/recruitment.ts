@@ -4,7 +4,7 @@ import type { Job } from './jobs';
 
 type L<T> = Record<Lang, T>;
 
-/** Open positions at partner companies (spec: same layout as the careers job cards). None announced yet → empty state. */
+/** Open positions at client companies, shown as a compact list. None announced yet → empty state. */
 export const recruitmentJobs: L<Job[]> = { hu: [], en: [] };
 
 export const recruitment: L<{
@@ -27,15 +27,15 @@ export const recruitment: L<{
   seo: { title: string; description: string };
 }> = {
   hu: {
-    title: 'IT Recruitment – Informatikai szakemberek toborzása',
+    title: 'IT Recruitment – Informatikai szakemberek toborzása ügyfeleink csapatába',
     subtitle: 'Szakértelem, gyorsaság, eredmény az IT-toborzásban is!',
     intro: [
       'Ügyfeleink számára nyújtunk teljes körű recruitment szolgáltatást IT és egyéb szellemi pozíciók betöltésében. Célunk, hogy partnereink igényeire szabott toborzási megoldásokkal megtaláljuk azokat a szakembereket, akik szakmailag és emberileg is illeszkednek a csapatukba.',
       'A teljes kiválasztási folyamatot end-to-end kísérjük végig, a pozíció felvételétől a jelöltek felkutatásán, előszűrésén és kiválasztásán át egészen a sikeres belépésig és a próbaidő végéig. Szoros együttműködésben dolgozunk ügyfeleinkkel a hosszú távú sikeres munkakapcsolatok kialakítása érdekében.',
     ],
-    jobsTitle: 'Pozíciók partnereinknél',
+    jobsTitle: 'Nyitott pozíciók ügyfeleinknél',
     jobsEmpty:
-      'Jelenleg nincs meghirdetett partnerpozíciónk. Küldd el önéletrajzodat, és a GDPR hozzájárulásod esetén elsőként keresünk, amikor tapasztalataidhoz illeszkedő lehetőség nyílik.',
+      'Jelenleg nincs meghirdetett pozíció ügyfeleinknél. Küldd el önéletrajzodat, és a GDPR hozzájárulásod esetén elsőként keresünk, amikor tapasztalataidhoz illeszkedő lehetőség nyílik.',
     processTitle: 'Kiválasztási folyamat',
     process: [
       {
@@ -52,16 +52,10 @@ export const recruitment: L<{
         ],
       },
       {
-        title: 'Szakmai interjú',
+        title: 'Szakmai interjú vagy interjúk az ügyféllel (1-2 kör)',
         text: [
           'A kiválasztási folyamat során egy vagy két körös szakmai interjú vár rád partnerünkkel, online vagy személyesen, az előzetesen egyeztetettek szerint.',
           'A folyamat teljes ideje alatt számíthatsz ránk. Bármikor kereshetsz minket kérdéseiddel, illetve az interjúidőpontok egyeztetésével kapcsolatban. A pályázatod aktuális állapotáról folyamatos tájékoztatást nyújtunk számodra.',
-        ],
-      },
-      {
-        title: 'Találkozás a leendő kollégákkal és vezetőddel',
-        text: [
-          'A folyamat utolsó lépéseként megismerheted leendő csapattársaidat és vezetődet. Ezután partnerünkkel közvetlenül egyeztethetsz a felvétellel kapcsolatos részletekről és a további lépésekről.',
         ],
       },
     ],
@@ -107,7 +101,7 @@ export const recruitment: L<{
       strong: 'Kérjen ingyenes konzultációt, és találjuk meg az Ön vállalatának legmegfelelőbb együttműködési konstrukciót!',
     },
     lead: {
-      title: 'Ismerje meg Recruitment üzletágunk vezetőjét!',
+      title: 'Ismerje meg a terület kulcsemberét!',
       name: 'Szárics Diána',
       role: 'HR Manager / Lead IT Recruitment Consultant',
       linkedin: 'https://www.linkedin.com/in/di%C3%A1na-sz%C3%A1rics/',
@@ -126,15 +120,15 @@ export const recruitment: L<{
     },
   },
   en: {
-    title: 'IT Recruitment – hiring IT professionals',
+    title: 'IT Recruitment – Recruiting IT professionals for our clients’ teams',
     subtitle: 'Expertise, speed and results in IT recruitment too!',
     intro: [
       'We provide full-service recruitment for IT and other knowledge-worker positions. Our goal is to find, with recruitment solutions tailored to our partners’ needs, the professionals who fit their team both professionally and personally.',
       'We handle the entire selection process end to end – from taking the brief through sourcing, screening and selecting candidates, all the way to a successful start and the end of the probation period. We work closely with our clients to build successful long-term working relationships.',
     ],
-    jobsTitle: 'Positions at our partners',
+    jobsTitle: 'Open positions at our clients',
     jobsEmpty:
-      'There are no partner positions advertised right now. Send us your CV and, with your GDPR consent, we will contact you first when an opportunity matching your experience opens up.',
+      'There are no positions at our clients advertised right now. Send us your CV and, with your GDPR consent, we will contact you first when an opportunity matching your experience opens up.',
     processTitle: 'Selection process',
     process: [
       {
@@ -151,16 +145,10 @@ export const recruitment: L<{
         ],
       },
       {
-        title: 'Professional interview',
+        title: 'Professional interview or interviews with the client (1-2 rounds)',
         text: [
           'During the selection process you will have one or two rounds of professional interviews with our partner, online or in person, as agreed in advance.',
           'You can count on us throughout the process. Contact us any time with questions or to arrange interview dates – we keep you continuously informed about the status of your application.',
-        ],
-      },
-      {
-        title: 'Meeting your future colleagues and manager',
-        text: [
-          'As the last step you meet your future teammates and manager. After that you can agree the details of your hiring and the next steps directly with our partner.',
         ],
       },
     ],
@@ -206,7 +194,7 @@ export const recruitment: L<{
       strong: 'Request a free consultation and let’s find the cooperation model that suits your company best!',
     },
     lead: {
-      title: 'Meet the head of our Recruitment business',
+      title: 'Meet the key person in this field',
       name: 'Szárics Diána',
       role: 'HR Manager / Lead IT Recruitment Consultant',
       linkedin: 'https://www.linkedin.com/in/di%C3%A1na-sz%C3%A1rics/',

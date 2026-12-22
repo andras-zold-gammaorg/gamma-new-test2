@@ -29,7 +29,7 @@ Az oldal ezek nélkül is működik; a helyükön ideiglenes tartalom vagy „Ha
 ## Új specifikáció (2026. december) – nyitott pontok
 - [ ] **Research** oldal tartalma (a specifikáció szerint Bálint és Károly segítségével készül) – most „Hamarosan” oldal.
 - [ ] **GYIK a Research, Software és Recruitment menükhöz** – a specifikáció minden almenü végére GYIK-et kér, de ezekhez nincs tartalom; most csak a Rólunk és az IT Security alatt van GYIK oldal.
-- [ ] **Partnercégek nyitott pozíciói** (Recruitment oldal) – nincs megadva, most üres állapot + CV beküldés gomb jelenik meg (`src/data/recruitment.ts` → `recruitmentJobs`).
+- [ ] **Ügyfelek nyitott pozíciói** (Recruitment oldal) – nincs megadva, most üres állapot + CV beküldés gomb jelenik meg (`src/data/recruitment.ts` → `recruitmentJobs`).
 - [ ] **Vezetők területe** – kérjük, erősítsétek meg: Bartalus Károly → IT Security, Zöld András → Software, Cseke Anna → Ajánlatkérés (a specifikáció nem nevezi meg). A többi a specifikáció szerint: Csatai Bálint → Research, Dr. Németh Zoltán → Penetration Test, Szárics Diána → Recruitment.
 - [ ] **Angol fordítás** az új tartalmakhoz (IT audit felkészítés, Oktatás, Software, Recruitment, Penetration test, Képesítéseink, Partnereink, blog bevezető) – anyanyelvi átnézés javasolt.
 - [ ] **Megszólítás**: az új ügyfélszövegek (IT audit, Oktatás, Recruitment) magázó formában érkeztek („Készüljön fel”, „Fejlessze”), a korábbi szövegek tegezők – változatlanul hagytuk, kérjük döntsetek az egységesítésről.

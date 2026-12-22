@@ -154,11 +154,10 @@ p {
   margin: 0 0 0.7em;
 }
 /* Running text is justified (client request). Zero specificity, so any component can opt out.
-   Hyphenation follows <html lang> and keeps the word gaps small. */
+   Words are never split at line ends (client request). */
 :where(main) :where(p, li, dd, blockquote) {
   text-align: justify;
-  hyphens: auto;
-  hyphenate-limit-chars: 7 3 3;
+  hyphens: manual;
 }
 :where(main) :where(form, nav) :where(p, li),
 :where(main) :where(li) :where(h2, h3, h4, .mono, small) {
