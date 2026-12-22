@@ -5,12 +5,12 @@
 @import '@fontsource/ubuntu-mono/700.css';
 
 /* ───────────── Tokens ─────────────
-   Warm paper base, navy ink, orange as a sparing accent.
+   White base, navy ink, orange as a sparing accent.
    Navy is also used for a few full-bleed contrast bands (partners, footer). */
 :root {
   color-scheme: light;
-  --paper: #f5f3ee;
-  --paper-2: #ece9e1;
+  --paper: #ffffff;
+  --paper-2: #f3f5f8; /* faint tint of the brand navy */
   --white: #ffffff;
   --ink: #091727;
   --ink-2: #3c4a5c;
