@@ -8,7 +8,7 @@ import type { Lang } from '../i18n/routes';
 export type Item = { t?: string; d: string };
 export type Block =
   | { kind: 'text'; title?: string; paras: string[] }
-  | { kind: 'list'; title?: string; lead?: string; items: Item[]; after?: string[]; numbered?: boolean; visual?: 'system' | 'timeline' }
+  | { kind: 'list'; title?: string; lead?: string; items: Item[]; after?: string[]; numbered?: boolean; visual?: 'system' | 'timeline' | 'reasons' }
   | { kind: 'strong'; text: string };
 
 export type ContentPage = {
@@ -36,8 +36,9 @@ export const pentest: L<ContentPage & { steps: { title: string; text: string }[]
     blocks: [
       {
         kind: 'list',
+        visual: 'reasons',
         title: 'Mikor indokolt a penetrációs teszt?',
-        lead: 'A penetrációs teszt nem kizárólag akkor szükséges, amikor már felmerült egy biztonsági probléma. A megelőző biztonsági vizsgálat segít időben felismerni és kezelni a kockázatokat. Különösen ajánlott:',
+        lead: 'A penetrációs teszt nem kizárólag akkor szükséges, amikor már felmerült egy biztonsági probléma. A megelőző biztonsági vizsgálat segít időben felismerni és kezelni a kockázatokat.',
         items: [
           { d: 'Új webalkalmazás, informatikai rendszer vagy digitális szolgáltatás élesítése előtt.' },
           { d: 'Meglévő rendszerek jelentős fejlesztése vagy átalakítása után.' },
@@ -93,8 +94,9 @@ export const pentest: L<ContentPage & { steps: { title: string; text: string }[]
     blocks: [
       {
         kind: 'list',
+        visual: 'reasons',
         title: 'When is a penetration test justified?',
-        lead: 'A penetration test isn’t only needed once a security problem has already appeared. A preventive assessment helps recognise and handle risks in time. It is especially recommended:',
+        lead: 'A penetration test isn’t only needed once a security problem has already appeared. A preventive assessment helps recognise and handle risks in time.',
         items: [
           { d: 'Before launching a new web application, IT system or digital service.' },
           { d: 'After significant development or restructuring of existing systems.' },

@@ -2,6 +2,7 @@
 import type { Block } from '../data/pages';
 import type { Lang } from '../i18n/routes';
 import ProjectTimeline from './ProjectTimeline.astro';
+import ReasonSplit from './ReasonSplit.astro';
 import SystemMap from './SystemMap.astro';
 /** Renders the text/list/strong blocks of the Dec 2026 content pages consistently. */
 interface Props {
@@ -20,6 +21,8 @@ const num = () => String(++n).padStart(2, '0');
     blocks.map((b) =>
       b.kind === 'strong' ? (
         <p class="callout">{b.text}</p>
+      ) : b.kind === 'list' && b.visual === 'reasons' ? (
+        <ReasonSplit num={num()} title={b.title} lead={b.lead} items={b.items} />
       ) : (
         <div class="block">
           {b.title && (

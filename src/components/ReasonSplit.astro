@@ -1,0 +1,85 @@
+---
+import type { Item } from '../data/pages';
+import Icon, { type IconName } from './Icon.astro';
+/** Dark panel (title + lead) beside a plain list of reasons with icons. Static, no script. */
+interface Props {
+  num: string;
+  title?: string;
+  lead?: string;
+  items: Item[];
+}
+const { num, title, lead, items } = Astro.props;
+// in the order of the items in pages.ts
+const icons: IconName[] = ['rocket', 'refresh', 'cloud', 'lock', 'clipboard', 'calendar'];
+---
+
+<div class="reasons">
+  <div class="panel on-navy">
+    {title && <h2><span class="h-num">{num}</span>{title}</h2>}
+    {lead && <p>{lead}</p>}
+  </div>
+  <ul>
+    {
+      items.map((it, i) => (
+        <li>
+          <Icon name={icons[i] ?? 'check'} size={26} />
+          <span>{it.d}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .reasons {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 12px clamp(24px, 3.5vw, 44px);
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(20px, 3vw, 36px);
+    border-radius: var(--r);
+    background-image: radial-gradient(90% 90% at 100% 0%, var(--bub-b)), radial-gradient(80% 80% at 0% 100%, var(--bub-o));
+  }
+  .panel h2 {
+    margin-bottom: 12px;
+  }
+  .panel .h-num {
+    color: var(--orange);
+  }
+  .panel p {
+    margin: 0;
+    color: var(--on-navy-2);
+    text-align: left;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    min-height: 60px;
+    padding-block: 10px;
+    color: var(--ink);
+    line-height: 1.45;
+    text-align: left;
+  }
+  li + li {
+    border-top: 1px solid var(--rule);
+  }
+  li :global(svg) {
+    flex: none;
+    color: var(--orange);
+  }
+  @media (max-width: 760px) {
+    .reasons {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
