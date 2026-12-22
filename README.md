@@ -34,6 +34,7 @@ Set `SITE_URL` before building, since it's used for canonical URLs, the sitemap 
 | FAQ (home + services) | `src/data/faq.ts` |
 | Home page (hero, about, certifications, clients, leadership, pentest intro) | `src/views/HomeView.astro`; section ids in `homeAnchors` (`src/i18n/routes.ts`) |
 | About / certs / partners / leaders / HR team | `src/data/about.ts` |
+| Careers page (one continuous page; only the job ads are separate) | `src/views/CareersView.astro`; section ids in `careersAnchors` (`src/i18n/routes.ts`) |
 | Careers texts, testimonials, selection process | `src/data/careers.ts` |
 | Job ads | `src/data/jobs.ts` (new job = new object in both languages, page is generated) |
 | Blog posts | `src/content/blog/hu/*.md`, `src/content/blog/en/*.md` (same `translationKey` links the two languages) |

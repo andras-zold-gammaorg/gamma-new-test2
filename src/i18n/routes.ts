@@ -2,7 +2,7 @@ export type Lang = 'hu' | 'en';
 export const langs: Lang[] = ['hu', 'en'];
 
 /**
- * Pages and subpages have their own slugs, except the Rólunk sections, which live on the home page.
+ * Pages and subpages have their own slugs, except the Rólunk sections (on the home page) and the Karrier sections (on /karrier/).
  * Localized paths, always with trailing slash.
  */
 export const routes = {
@@ -22,15 +22,15 @@ export const routes = {
   research: { hu: '/research/', en: '/en/research/' },
   software: { hu: '/software/', en: '/en/software/' },
   recruitment: { hu: '/recruitment/', en: '/en/recruitment/' },
-  // Karrier
+  // Karrier = one continuous page; its sections are anchors (ids in careersAnchors below), only the job ads are pages
   careers: { hu: '/karrier/', en: '/en/careers/' },
-  openPositions: { hu: '/karrier/nyitott-poziciok/', en: '/en/careers/open-positions/' },
-  selection: { hu: '/karrier/kivalasztasi-folyamat/', en: '/en/careers/selection-process/' },
-  whyUs: { hu: '/karrier/miert-mi/', en: '/en/careers/why-us/' },
-  benefits: { hu: '/karrier/amit-kinalunk/', en: '/en/careers/benefits/' },
-  testimonials: { hu: '/karrier/kollegaink-mondtak/', en: '/en/careers/testimonials/' },
-  sendCv: { hu: '/karrier/cv-bekuldese/', en: '/en/careers/send-cv/' },
-  careersContact: { hu: '/karrier/kapcsolat/', en: '/en/careers/contact/' },
+  openPositions: { hu: '/karrier/#nyitott-poziciok', en: '/en/careers/#open-positions' },
+  selection: { hu: '/karrier/#kivalasztasi-folyamat', en: '/en/careers/#selection-process' },
+  whyUs: { hu: '/karrier/#miert-mi', en: '/en/careers/#why-us' },
+  benefits: { hu: '/karrier/#amit-kinalunk', en: '/en/careers/#benefits' },
+  testimonials: { hu: '/karrier/#kollegaink-mondtak', en: '/en/careers/#testimonials' },
+  sendCv: { hu: '/karrier/#cv-bekuldese', en: '/en/careers/#send-cv' },
+  careersContact: { hu: '/karrier/#kapcsolat', en: '/en/careers/#contact' },
   // Rest
   blog: { hu: '/blog/', en: '/en/blog/' },
   contact: { hu: '/kapcsolat/', en: '/en/contact/' },
@@ -46,6 +46,17 @@ export const homeAnchors = {
   partners: { hu: 'partnereink', en: 'clients' },
   leaders: { hu: 'vezetoink', en: 'leadership' },
   pentest: { hu: 'penetracios-teszt', en: 'penetration-testing' },
+} as const satisfies Record<string, Record<Lang, string>>;
+
+/** Sections of the continuous Karrier page (element ids). */
+export const careersAnchors = {
+  openPositions: { hu: 'nyitott-poziciok', en: 'open-positions' },
+  selection: { hu: 'kivalasztasi-folyamat', en: 'selection-process' },
+  whyUs: { hu: 'miert-mi', en: 'why-us' },
+  benefits: { hu: 'amit-kinalunk', en: 'benefits' },
+  testimonials: { hu: 'kollegaink-mondtak', en: 'testimonials' },
+  sendCv: { hu: 'cv-bekuldese', en: 'send-cv' },
+  careersContact: { hu: 'kapcsolat', en: 'contact' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteKey = keyof typeof routes;

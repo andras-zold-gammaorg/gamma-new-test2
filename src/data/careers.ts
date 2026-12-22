@@ -301,21 +301,13 @@ export const process: L<{ title: string; text: string[] }[]> = {
   ],
 };
 
-export const cvBlock: L<{ title: string; subtitle: string; text: string[] }> = {
+export const cvBlock: L<{ title: string; subtitle: string }> = {
   hu: {
     title: 'Nem találtad meg a neked való állást? Küldd el önéletrajzodat!',
     subtitle: 'Mindig örülünk tehetséges IT szakemberek jelentkezésének.',
-    text: [
-      'Ha jelenleg nincs számodra megfelelő nyitott pozíciónk, akkor is várjuk a CV beküldést, nem szeretnénk elveszíteni a kapcsolatot, így a GDPR hozzájárulásod esetén a jövőben elsőként keresünk, amikor tapasztalataidhoz illeszkedő lehetőség nyílik számodra.',
-      'Nálunk nem csak egy állásod lesz. Egy olyan szakmai közösség része leszel, ahol komplex feladatokon, problémákon dolgozol, fejlődhetsz, és számít a tudásod.',
-    ],
   },
   en: {
     title: 'Didn’t find the right job? Send us your CV!',
     subtitle: 'We are always happy to hear from talented IT professionals.',
-    text: [
-      'Even if we don’t currently have a suitable open position for you, send us your CV – we don’t want to lose touch. With your GDPR consent, we will contact you first when an opportunity matching your experience opens up.',
-      'With us, you won’t just have a job. You’ll be part of a professional community where you work on complex tasks and problems, grow, and where your knowledge matters.',
-    ],
   },
 };

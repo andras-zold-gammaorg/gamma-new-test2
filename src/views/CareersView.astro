@@ -2,20 +2,18 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import SubNav from '../components/SubNav.astro';
 import Slideshow from '../components/Slideshow.astro';
 import Timeline from '../components/Timeline.astro';
 import Avatar from '../components/Avatar.astro';
 import CvForm from '../components/CvForm.astro';
 import HrContact from '../components/HrContact.astro';
 import Icon from '../components/Icon.astro';
-import { alt, routes, jobUrl, type Lang } from '../i18n/routes';
+import { alt, careersAnchors, routes, jobUrl, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { pageLabel } from '../i18n/pages';
 import { careersHero, whyUs, offer, testimonials, process, cvBlock } from '../data/careers';
 import { getJobs } from '../data/jobs';
 
-import badge from '../assets/brand/szeretheto-munkahely-2026.png';
 import pTeam from '../assets/photos/careers/csapat2025.jpg';
 import pAward from '../assets/photos/careers/szeretheto-munkahely.jpg';
 import pSail from '../assets/photos/careers/vitorlazas.jpg';
@@ -29,18 +27,16 @@ import pCook from '../assets/photos/careers/img-1452.jpg';
 import pYard from '../assets/photos/careers/img-7735.jpg';
 import pGrill from '../assets/photos/careers/img-9722.jpg';
 
-type Page = 'careers' | 'openPositions' | 'selection' | 'whyUs' | 'benefits' | 'testimonials' | 'sendCv' | 'careersContact';
+/** Karrier: one continuous page. Section ids come from careersAnchors, the header submenu links to them. */
 interface Props {
   lang: Lang;
-  page: Page;
 }
-const { lang, page } = Astro.props;
+const { lang } = Astro.props;
 const t = useT(lang);
 const hu = lang === 'hu';
 const hero = careersHero[lang];
 const jobs = getJobs(lang);
-const label = pageLabel(page, lang);
-const crumbs = page === 'careers' ? [{ label: t('nav.careers') }] : [{ label: t('nav.careers'), href: routes.careers[lang] }, { label }];
+const id = (key: keyof typeof careersAnchors) => careersAnchors[key][lang];
 
 const A = (hu: string, en: string) => (lang === 'hu' ? hu : en);
 const slides = [
@@ -60,198 +56,146 @@ const gallery = [
   { src: pYard, alt: A('Közös program az iroda udvarán', 'Team event in the office courtyard') },
 ];
 
-const titles: Record<Page, string> = {
-  careers: hero.title,
-  openPositions: A('Nyitott pozícióink a Gammaorg csapatába', 'Open positions at Gammaorg'),
-  selection: label,
-  whyUs: label,
-  benefits: label,
-  testimonials: label,
-  sendCv: cvBlock[lang].title,
-  careersContact: A('Kérdésed van? Lépj velünk kapcsolatba:', 'Have a question? Get in touch:'),
-};
 const seoDesc = A(
   'Csatlakozz a Gammaorg csapatához Budapesten vagy Szegeden! Etikus hacker, penetration tester, malware analyst és fullstack fejlesztő pozíciók, versenyképes juttatásokkal.',
   'Join the Gammaorg team in Budapest or Szeged! Ethical hacker, penetration tester, malware analyst and full-stack developer roles with competitive benefits.',
 );
 ---
 
-<Base lang={lang} title={`${page === 'careers' ? A('Karrier', 'Careers') : label} – Gammaorg`} description={seoDesc} alternates={alt(page)} current="careers">
-  <PageHero crumbs={crumbs} title={titles[page]} lead={page === 'sendCv' ? cvBlock[lang].subtitle : undefined} />
-  <SubNav lang={lang} section="careers" current={page} />
+<Base lang={lang} title={A('Karrier – Gammaorg', 'Careers – Gammaorg')} description={seoDesc} alternates={alt('careers')} current="careers">
+  <PageHero crumbs={[{ label: t('nav.careers') }]} title={hero.title} />
 
-  {
-    page === 'careers' && (
-      <section class="section section--tight">
-        <div class="wrap intro-grid">
-          <div class="intro-copy">
-            <div class="prose">
-              {hero.text.map((p) => (
-                <p>{p}</p>
-              ))}
-            </div>
-            <div class="intro-actions">
-              <a class="btn btn--accent btn--lg" href={routes.sendCv[lang]}>
-                {t('nav.careers.cv')} <Icon name="arrow" class="arrow" />
-              </a>
-              <a class="award" href={routes.whyUs[lang]} title="Szerethető Munkahelyek 2026">
-                <Image src={badge} alt={A('Szerethető Munkahelyek 2026 díj', 'Lovable Workplaces 2026 award')} width={144} />
-                <span>{A('Szerethető Munkahely 2026', 'Lovable Workplace 2026')}</span>
-              </a>
-            </div>
-          </div>
-          <Slideshow images={slides} lang={lang} />
-        </div>
-      </section>
-    )
-  }
-
-  {
-    page === 'openPositions' && (
-      <section class="section section--tight">
-        <div class="wrap">
-          <ul class="jobs">
-            {jobs.map((j, i) => (
-              <li>
-                <a class="card card-link job" href={jobUrl(lang, j.slug)}>
-                  <span class="mono n">
-                    {String(i + 1).padStart(2, '0')} · {j.location}
-                  </span>
-                  <h2>{j.title}</h2>
-                  <ul class="list">
-                    {j.summary.map((s) => (
-                      <li>{s}</li>
-                    ))}
-                  </ul>
-                  <span class="more">
-                    {t('common.readMore')} <Icon name="arrow" size={18} />
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
-
-  {
-    page === 'selection' && (
-      <section class="section section--tight">
-        <div class="wrap">
-          <Timeline steps={process[lang]} lang={lang} />
-        </div>
-      </section>
-    )
-  }
-
-  {
-    page === 'whyUs' && (
-      <section class="section section--tight">
-        <div class="wrap">
-          <ul class="why">
-            {whyUs[lang].map((w, i) => (
-              <li>
-                <span class="mono">{String(i + 1).padStart(2, '0')}</span>
-                <h2>{w.title}</h2>
-                <p>{w.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
-
-  {
-    page === 'benefits' && (
-      <section class="section section--tight">
-        <div class="wrap">
-          <p class="offer-intro">{offer[lang].intro}</p>
-          <ul class="offer">
-            {offer[lang].items.map((o) => (
-              <li>
-                <span class="tick">
-                  <Icon name="check" size={16} />
+  <section class="section section--tight" id={id('openPositions')} aria-labelledby="jobs-title">
+    <div class="wrap">
+      <h2 id="jobs-title">{A('Nyitott pozícióink a Gammaorg csapatába', 'Open positions at Gammaorg')}</h2>
+      <ul class="jobs">
+        {
+          jobs.map((j) => (
+            <li>
+              <a class="job" href={jobUrl(lang, j.slug)}>
+                <h3>{j.title}</h3>
+                <p class="loc"><Icon name="pin" size={16} /> {j.location}</p>
+                <ul class="list">
+                  {j.summary.map((x) => (
+                    <li>{x}</li>
+                  ))}
+                </ul>
+                <span class="more">
+                  {t('common.readMore')} <Icon name="arrow" size={18} />
                 </span>
-                <div>
-                  <h2>{o.title}</h2>
-                  <p>{o.text}</p>
-                  {o.list && (
-                    <ul class="list">
-                      {o.list.map((x) => (
-                        <li>{x}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-          <ul class="gallery" aria-label={A('Képek a csapatról', 'Team photos')}>
-            {gallery.map((g) => (
-              <li class="photo">
-                <Image src={g.src} alt={g.alt} widths={[280, 420, 560]} sizes="(max-width: 640px) 70vw, 240px" />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
-  {
-    page === 'testimonials' && (
-      <section class="section section--tight">
-        <div class="wrap">
-          <ul class="quotes">
-            {testimonials.map((q) => (
-              <li class="bubble">
-                <Avatar name={q.name} size={64} shape="round" class="q-avatar" />
-                <span class="q-mark" aria-hidden="true">
-                  “
-                </span>
-                <div class="q-head">
-                  <p class="q-name">{q.name}</p>
-                  {q.role && <p class="q-role">{q.role[lang]}</p>}
-                </div>
-                <blockquote>
-                  <p>{q.text[lang]}</p>
-                </blockquote>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
+  <section class="section section--tight" aria-label={pageLabel('careers', lang)}>
+    <div class="wrap intro-grid">
+      <div class="intro-copy">
+        <div class="prose">{hero.text.map((p) => <p>{p}</p>)}</div>
+        <a class="btn btn--accent btn--lg" href={routes.sendCv[lang]}>
+          {t('nav.careers.cv')} <Icon name="arrow" class="arrow" />
+        </a>
+      </div>
+      <Slideshow images={slides} lang={lang} />
+    </div>
+  </section>
 
-  {
-    page === 'sendCv' && (
-      <section class="section section--tight" id="cv">
-        <div class="wrap">
-          <div class="prose cv-text">
-            {cvBlock[lang].text.map((p) => (
-              <p>{p}</p>
-            ))}
-          </div>
-          <CvForm lang={lang} />
-        </div>
-      </section>
-    )
-  }
+  <section class="section on-navy slant bubbles-2" id={id('selection')} aria-labelledby="proc-title">
+    <div class="wrap">
+      <h2 id="proc-title">{pageLabel('selection', lang)}</h2>
+      <Timeline steps={process[lang]} lang={lang} />
+    </div>
+  </section>
 
-  {
-    page === 'careersContact' && (
-      <section class="section section--tight">
-        <div class="wrap">
-          <HrContact lang={lang} />
-        </div>
-      </section>
-    )
-  }
+  <section class="section" id={id('whyUs')} aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">{pageLabel('whyUs', lang)}</h2>
+      <ul class="why">
+        {whyUs[lang].map((w, i) => (
+          <li>
+            <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-  <SubNav lang={lang} section="careers" current={page} variant="next" />
+  <section class="section on-navy slant bubbles-1" id={id('benefits')} aria-labelledby="offer-title">
+    <div class="wrap">
+      <h2 id="offer-title">{pageLabel('benefits', lang)}</h2>
+      <p class="offer-intro">{offer[lang].intro}</p>
+      <ul class="offer">
+        {offer[lang].items.map((o) => (
+          <li>
+            <span class="tick">
+              <Icon name="check" size={16} />
+            </span>
+            <div>
+              <h3>{o.title}</h3>
+              <p>{o.text}</p>
+              {o.list && (
+                <ul class="list">
+                  {o.list.map((x) => (
+                    <li>{x}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <ul class="gallery" aria-label={A('Képek a csapatról', 'Team photos')}>
+        {gallery.map((g) => (
+          <li class="photo">
+            <Image src={g.src} alt={g.alt} widths={[280, 420, 560]} sizes="(max-width: 640px) 70vw, 240px" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id={id('testimonials')} aria-labelledby="quotes-title">
+    <div class="wrap">
+      <h2 id="quotes-title">{pageLabel('testimonials', lang)}</h2>
+      <ul class="quotes">
+        {testimonials.map((q) => (
+          <li class="bubble">
+            <Avatar name={q.name} size={64} shape="round" class="q-avatar" />
+            <span class="q-mark" aria-hidden="true">
+              “
+            </span>
+            <div class="q-head">
+              <p class="q-name">{q.name}</p>
+              {q.role && <p class="q-role">{q.role[lang]}</p>}
+            </div>
+            <blockquote>
+              <p>{q.text[lang]}</p>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section on-navy slant fade-warm" id={id('sendCv')} aria-labelledby="cv-title">
+    <div class="wrap">
+      <h2 id="cv-title">{cvBlock[lang].title}</h2>
+      <p class="cv-sub">{cvBlock[lang].subtitle}</p>
+      <div class="on-light"><CvForm lang={lang} /></div>
+    </div>
+  </section>
+
+  <section class="section" id={id('careersContact')} aria-labelledby="hr-title">
+    <div class="wrap">
+      <h2 id="hr-title">{A('Kérdésed van? Lépj velünk kapcsolatba:', 'Have a question? Get in touch:')}</h2>
+      <HrContact lang={lang} />
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -259,33 +203,20 @@ const seoDesc = A(
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 32px clamp(28px, 4vw, 64px);
-    align-items: center;
+    align-items: start;
   }
-  .intro-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 24px;
+  /* text and photo start on the same line */
+  .intro-copy .prose > p:first-child {
+    margin-top: -0.3em;
+  }
+  .intro-copy .btn {
     margin-top: 8px;
-  }
-  .award {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--ink);
-    font-weight: 500;
-    font-size: 0.9375rem;
-    text-decoration: none;
-  }
-  .award :global(img) {
-    width: 72px;
-    height: auto;
   }
   .jobs {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 12px;
-    margin: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 16px;
+    margin: 12px 0 0;
     padding: 0;
     list-style: none;
   }
@@ -293,23 +224,40 @@ const seoDesc = A(
     display: flex;
     flex-direction: column;
     height: 100%;
-    color: var(--ink);
+    padding: clamp(18px, 2.2vw, 28px);
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: linear-gradient(115deg, #1c4a7d 0%, #12304f 36%, var(--navy) 74%) border-box;
+    color: var(--white);
+    text-decoration: none;
+    transition: border-color 0.25s var(--ease);
   }
-  .n {
-    color: var(--orange-ink);
-    font-size: 0.875rem;
+  .job:hover {
+    border-color: var(--orange);
   }
-  .job h2 {
-    margin: 8px 0 12px;
+  .job h3 {
+    margin: 0;
+    color: var(--white);
+    font-size: 1.375rem;
+  }
+  .loc {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0 12px;
+    color: rgb(255 255 255 / 0.8);
+    font-size: 0.9375rem;
+  }
+  .job .list li {
+    color: rgb(255 255 255 / 0.85);
+    text-align: left;
   }
   .more {
     display: inline-flex;
     align-items: center;
-    align-self: flex-end;
     gap: 8px;
     margin-top: auto;
     padding-top: 12px;
-    color: var(--orange-ink);
     font-weight: 500;
   }
   .why {
@@ -331,7 +279,7 @@ const seoDesc = A(
   .why .mono {
     color: var(--orange-ink);
   }
-  .why h2 {
+  .why h3 {
     margin: 8px 0 8px;
     font-size: 1.125rem;
   }
@@ -341,8 +289,7 @@ const seoDesc = A(
     font-size: 0.9375rem;
   }
   .offer-intro {
-    max-width: 80ch;
-    color: var(--ink-2);
+    color: var(--on-navy-2);
     margin-bottom: 18px;
   }
   .offer {
@@ -368,14 +315,17 @@ const seoDesc = A(
     background: var(--orange);
     color: var(--white);
   }
-  .offer h2 {
+  .offer h3 {
     margin: 0 0 4px;
     font-size: 1.0625rem;
   }
   .offer p {
     margin: 0 0 4px;
-    color: var(--ink-2);
+    color: var(--on-navy-2);
     font-size: 0.9375rem;
+  }
+  .offer .list li {
+    color: var(--on-navy-2);
   }
   .gallery {
     display: grid;
@@ -451,9 +401,16 @@ const seoDesc = A(
     text-align: justify;
     hyphens: auto;
   }
-  .cv-text {
-    max-width: 80ch;
-    margin-bottom: 24px;
+  .cv-sub {
+    margin-bottom: 18px;
+    color: var(--on-navy-2);
+  }
+  /* the form keeps its light card on the dark section */
+  .on-light {
+    color: var(--ink);
+  }
+  .on-light :global(h3) {
+    color: var(--ink);
   }
   @media (max-width: 1000px) {
     .why,
