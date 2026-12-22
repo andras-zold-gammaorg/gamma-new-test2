@@ -6,6 +6,7 @@ import badge from '../assets/brand/szeretheto-munkahely-2026-light.png'; // reve
 import { routes, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { contact, offices } from '../data/contact';
+import { certBadges } from '../data/about';
 
 interface Props {
   lang: Lang;
@@ -16,6 +17,8 @@ const intro =
   lang === 'hu'
     ? 'A Gammaorg Zrt. 2019 óta segíti a vállalatok biztonságos működését. Fő profilunk az IT biztonság: etikus hackelés, penetrációs tesztelés, IT biztonsági tanácsadás és egyedi szoftverfejlesztés.'
     : 'Since 2019, Gammaorg Zrt. has been helping companies operate securely. Our core focus is IT security: ethical hacking, penetration testing, IT security consulting and custom software development.';
+// Offensive Security certificates, shown next to the award badge
+const osCerts = certBadges.filter((c) => c.name.startsWith('OS'));
 const year = new Date().getFullYear();
 ---
 
@@ -32,9 +35,12 @@ const year = new Date().getFullYear();
           <Icon name="youtube" size={20} />
         </a>
       </div>
-      <a class="badge" href={routes.careers[lang]} title={lang === 'hu' ? 'Szerethető Munkahelyek 2026' : 'Lovable Workplaces 2026'}>
-        <Image src={badge} alt={lang === 'hu' ? 'Szerethető Munkahelyek 2026 díj' : 'Lovable Workplaces 2026 award'} width={160} />
-      </a>
+      <div class="badges">
+        <a class="badge" href={routes.careers[lang]} title={lang === 'hu' ? 'Szerethető Munkahelyek 2026' : 'Lovable Workplaces 2026'}>
+          <Image src={badge} alt={lang === 'hu' ? 'Szerethető Munkahelyek 2026 díj' : 'Lovable Workplaces 2026 award'} width={160} />
+        </a>
+        {osCerts.map((c) => <Image src={c.img} alt={c.name} width={160} class="cert" />)}
+      </div>
     </div>
 
     <div>
@@ -110,9 +116,20 @@ const year = new Date().getFullYear();
     display: flex;
     gap: 8px;
   }
-  .badge {
-    display: inline-block;
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     margin-top: 14px;
+  }
+  .badges :global(.cert) {
+    flex: 0 1 84px;
+    min-width: 0;
+    width: 84px;
+    height: auto;
+  }
+  .badge {
+    flex: none;
     transition: transform 0.3s var(--ease);
   }
   .badge:hover {
@@ -208,7 +225,7 @@ const year = new Date().getFullYear();
     color: var(--white);
     text-decoration: underline;
   }
-  @media (max-width: 960px) {
+  @media (max-width: 1160px) {
     .grid {
       grid-template-columns: 1fr 1fr;
     }
