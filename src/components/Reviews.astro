@@ -1,0 +1,322 @@
+---
+import Avatar from './Avatar.astro';
+import Icon from './Icon.astro';
+import { testimonials } from '../data/careers';
+import type { Lang } from '../i18n/routes';
+/**
+ * Colleague reviews: 3 / 2 / 1 bubbles side by side, stepped with buttons, by swiping, and slowly by itself.
+ * Long reviews are cut with "…" and open over the content below on hover, tap or focus.
+ * Without JavaScript every review is shown in full in a grid.
+ */
+interface Props {
+  lang: Lang;
+  /** Time between automatic steps (ms). */
+  interval?: number;
+}
+const { lang, interval = 7000 } = Astro.props;
+const hu = lang === 'hu';
+---
+
+<div class="reviews" data-reviews data-interval={interval} role="region" aria-roledescription="carousel" aria-label={hu ? 'Kollégáink véleménye' : 'Reviews from our colleagues'}>
+  <div class="view" data-view>
+    <ul class="track" data-track>
+      {
+        testimonials.map((q) => (
+          <li data-slide>
+            <div class="bubble" data-bubble>
+              <Avatar name={q.name} size={72} shape="round" class="q-avatar" />
+              <span class="q-mark" aria-hidden="true">“</span>
+              <div class="q-head">
+                <p class="q-name">{q.name}</p>
+                {q.role && <p class="q-role">{q.role[lang]}</p>}
+              </div>
+              <blockquote>
+                <p data-text>{q.text[lang]}</p>
+              </blockquote>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="nav">
+    <button type="button" data-prev aria-label={hu ? 'Előző vélemény' : 'Previous review'}><Icon name="arrow-left" size={20} /></button>
+    <button type="button" data-next aria-label={hu ? 'Következő vélemény' : 'Next review'}><Icon name="arrow" size={20} /></button>
+  </div>
+</div>
+
+<style>
+  .reviews {
+    --per: 3;
+    --gap: 28px;
+    --pad: 14px; /* room for the avatars that hang over the bubbles' left edge */
+    position: relative;
+    z-index: 1; /* an open review lies over the next section */
+  }
+  .view {
+    margin-inline: calc(-1 * var(--pad));
+    padding: 34px var(--pad) 0;
+  }
+  .track {
+    display: grid;
+    grid-template-columns: repeat(var(--per), minmax(0, 1fr));
+    gap: 44px var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .track > li {
+    position: relative;
+    min-width: 0;
+  }
+  .bubble {
+    position: relative;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 16px 22px 22px;
+    border: 1px solid #2b4a6d;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #1a3757, #0e2238);
+    color: var(--white);
+  }
+  .bubble :global(.q-avatar) {
+    position: absolute;
+    top: -28px;
+    left: -10px;
+  }
+  .q-mark {
+    position: absolute;
+    top: -6px;
+    left: 72px;
+    color: var(--orange);
+    font-family: Georgia, serif;
+    font-size: 4.25rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .q-head {
+    min-height: 54px;
+    padding-left: 90px;
+  }
+  .q-name,
+  .q-role {
+    margin: 0;
+    font-weight: 700;
+    text-align: left;
+  }
+  .q-name {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .q-role {
+    color: rgb(255 255 255 / 0.75);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+  blockquote {
+    margin: 10px 0 0;
+  }
+  blockquote p {
+    margin: 0;
+    color: rgb(255 255 255 / 0.9);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .nav {
+    display: none;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .nav button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--rule-2);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .nav button:hover {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  /* --- carousel (class set by the script) --- */
+  .is-on .view {
+    overflow-x: clip; /* unlike a scroll container, lets an open review grow downwards */
+    touch-action: pan-y;
+  }
+  .is-on .track {
+    display: flex;
+    gap: var(--gap);
+    transition: transform 0.7s var(--ease);
+  }
+  .is-on .track > li {
+    flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+    height: var(--h, auto);
+  }
+  .is-on [data-text] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+  }
+  .is-on .bubble {
+    transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+  .is-on [data-long] {
+    cursor: pointer;
+  }
+  .is-on li:has([data-open]) {
+    z-index: 2;
+  }
+  .is-on [data-open] {
+    height: auto;
+    min-height: 100%;
+    border-color: var(--orange);
+    box-shadow: 0 18px 40px -12px rgb(9 23 39 / 0.55);
+  }
+  .is-on [data-open] [data-text] {
+    display: block;
+    overflow: visible;
+  }
+  .is-on .nav {
+    display: flex;
+  }
+  @media (max-width: 1000px) {
+    .reviews {
+      --per: 2;
+    }
+  }
+  @media (max-width: 640px) {
+    .reviews {
+      --per: 1;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reviews]').forEach((root) => {
+    const view = root.querySelector<HTMLElement>('[data-view]')!;
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const bubbles = slides.map((s) => s.querySelector<HTMLElement>('[data-bubble]')!);
+    const interval = Number(root.dataset.interval) || 7000;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let i = 0;
+    let per = 3;
+    let hovering = false;
+    let onScreen = false;
+
+    const close = () => bubbles.forEach((b) => toggle(b, false));
+    const toggle = (b: HTMLElement, open: boolean) => {
+      if (open && !b.hasAttribute('data-long')) return;
+      b.toggleAttribute('data-open', open);
+      if (b.hasAttribute('data-long')) b.setAttribute('aria-expanded', String(open));
+    };
+    const go = (n: number) => {
+      const last = Math.max(0, slides.length - per);
+      i = n > last ? 0 : n < 0 ? last : n;
+      close();
+      track.style.transform = `translateX(${slides[0].offsetLeft - slides[i].offsetLeft}px)`;
+      slides.forEach((s, k) => (s.inert = k < i || k >= i + per));
+    };
+    /** Same height for every closed bubble; only reviews that are really cut can be opened. */
+    const measure = () => {
+      close();
+      per = Number(getComputedStyle(root).getPropertyValue('--per')) || 1;
+      root.style.removeProperty('--h');
+      bubbles.forEach((b) => (b.style.height = 'auto'));
+      const h = Math.max(...bubbles.map((b) => b.offsetHeight));
+      bubbles.forEach((b) => {
+        b.style.removeProperty('height');
+        const text = b.querySelector<HTMLElement>('[data-text]')!;
+        const long = text.scrollHeight > text.clientHeight + 2;
+        b.toggleAttribute('data-long', long);
+        if (long) {
+          b.tabIndex = 0;
+          b.setAttribute('role', 'button');
+          b.setAttribute('aria-expanded', 'false');
+        } else ['tabindex', 'role', 'aria-expanded'].forEach((a) => b.removeAttribute(a));
+      });
+      root.style.setProperty('--h', `${h}px`);
+      go(Math.min(i, Math.max(0, slides.length - per)));
+    };
+
+    // slow automatic stepping; the wait starts again after every step or interaction
+    let timer = 0;
+    const restart = () => {
+      window.clearInterval(timer);
+      timer = window.setInterval(() => {
+        const busy = hovering || !onScreen || document.hidden || reduce.matches || root.querySelector(':focus-visible') || root.querySelector('[data-open]');
+        if (!busy) go(i + 1);
+      }, interval);
+    };
+    const step = (d: number) => {
+      go(i + d);
+      restart();
+    };
+
+    root.classList.add('is-on');
+    root.querySelector('[data-prev]')!.addEventListener('click', () => step(-1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => step(1));
+    root.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && (hovering = true));
+    root.addEventListener('pointerleave', () => {
+      hovering = false;
+      restart();
+    });
+    root.addEventListener('focusout', restart);
+
+    let swiped = false;
+    bubbles.forEach((b) => {
+      b.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && toggle(b, true));
+      b.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && toggle(b, false));
+      b.addEventListener('focus', () => b.matches(':focus-visible') && toggle(b, true));
+      b.addEventListener('blur', () => toggle(b, false));
+      b.addEventListener('click', (e) => {
+        if (swiped || (e as PointerEvent).pointerType === 'mouse') return;
+        const open = b.hasAttribute('data-open');
+        close();
+        toggle(b, !open);
+      });
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle(b, !b.hasAttribute('data-open'));
+        } else if (e.key === 'Escape') toggle(b, false);
+      });
+    });
+
+    // swipe on touch screens
+    let x0 = 0;
+    view.addEventListener('pointerdown', (e) => {
+      x0 = e.clientX;
+      swiped = false;
+    });
+    view.addEventListener('pointerup', (e) => {
+      const d = e.clientX - x0;
+      if (e.pointerType === 'mouse' || Math.abs(d) < 40) return;
+      swiped = true;
+      step(d < 0 ? 1 : -1);
+    });
+
+    new IntersectionObserver(([e]) => (onScreen = e.isIntersecting), { threshold: 0.4 }).observe(view);
+    let width = 0;
+    new ResizeObserver(() => {
+      if (view.clientWidth === width) return;
+      width = view.clientWidth;
+      measure();
+    }).observe(view);
+    document.fonts?.ready.then(measure);
+    measure();
+    restart();
+  });
+</script>

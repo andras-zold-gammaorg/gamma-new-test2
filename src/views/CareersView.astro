@@ -4,14 +4,14 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Slideshow from '../components/Slideshow.astro';
 import Timeline from '../components/Timeline.astro';
-import Avatar from '../components/Avatar.astro';
+import Reviews from '../components/Reviews.astro';
 import CvForm from '../components/CvForm.astro';
 import HrContact from '../components/HrContact.astro';
 import Icon from '../components/Icon.astro';
 import { alt, careersAnchors, routes, jobUrl, type Lang } from '../i18n/routes';
 import { useT } from '../i18n/ui';
 import { pageLabel } from '../i18n/pages';
-import { careersHero, whyUs, offer, testimonials, process, cvBlock } from '../data/careers';
+import { careersHero, whyUs, offer, process, cvBlock } from '../data/careers';
 import { getJobs } from '../data/jobs';
 
 import pTeam from '../assets/photos/careers/csapat2025.jpg';
@@ -162,23 +162,7 @@ const seoDesc = A(
   <section class="section" id={id('testimonials')} aria-labelledby="quotes-title">
     <div class="wrap">
       <h2 id="quotes-title">{pageLabel('testimonials', lang)}</h2>
-      <ul class="quotes">
-        {testimonials.map((q) => (
-          <li class="bubble">
-            <Avatar name={q.name} size={64} shape="round" class="q-avatar" />
-            <span class="q-mark" aria-hidden="true">
-              “
-            </span>
-            <div class="q-head">
-              <p class="q-name">{q.name}</p>
-              {q.role && <p class="q-role">{q.role[lang]}</p>}
-            </div>
-            <blockquote>
-              <p>{q.text[lang]}</p>
-            </blockquote>
-          </li>
-        ))}
-      </ul>
+      <Reviews lang={lang} />
     </div>
   </section>
 
@@ -338,69 +322,6 @@ const seoDesc = A(
   .gallery li {
     aspect-ratio: 1;
   }
-  /* Testimonials: equal-height bubbles aligned in a grid (feedback: no gaps, everything aligned) */
-  .quotes {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: 36px 16px;
-    margin: 0;
-    padding: 26px 0 0;
-    list-style: none;
-  }
-  .bubble {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 14px 22px 22px;
-    border: 1px solid var(--rule);
-    border-radius: 14px;
-    background: var(--white);
-  }
-  .bubble :global(.q-avatar) {
-    position: absolute;
-    top: -24px;
-    left: -8px;
-  }
-  .q-mark {
-    position: absolute;
-    top: -4px;
-    left: 66px;
-    color: var(--orange);
-    font-size: 3.75rem;
-    font-weight: 700;
-    line-height: 1;
-    font-family: Georgia, serif;
-  }
-  .q-head {
-    min-height: 48px;
-    padding-left: 86px;
-  }
-  .q-name {
-    margin: 0;
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-color: var(--orange);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
-  .q-role {
-    margin: 0;
-    font-weight: 700;
-    font-size: 0.8125rem;
-    color: var(--ink-3);
-  }
-  blockquote {
-    margin: 10px 0 0;
-  }
-  blockquote p {
-    margin: 0;
-    color: var(--ink-2);
-    font-size: 0.9375rem;
-    line-height: 1.55;
-    text-align: justify;
-    hyphens: auto;
-  }
   .cv-sub {
     margin-bottom: 18px;
     color: var(--on-navy-2);
@@ -413,8 +334,7 @@ const seoDesc = A(
     color: var(--ink);
   }
   @media (max-width: 1000px) {
-    .why,
-    .quotes {
+    .why {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .why li:not(:nth-child(3n + 1)) {
@@ -438,19 +358,12 @@ const seoDesc = A(
     }
   }
   @media (max-width: 600px) {
-    .why,
-    .quotes {
+    .why {
       grid-template-columns: 1fr;
-    }
-    .quotes {
-      grid-auto-rows: auto;
     }
     .why li:nth-child(even) {
       padding-left: 0;
       border-left: 0;
-    }
-    .bubble :global(.q-avatar) {
-      left: 10px;
     }
   }
 </style>
