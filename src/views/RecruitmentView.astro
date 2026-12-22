@@ -136,7 +136,7 @@ const groups = [
       <h2 id="lead-title">{c.lead.title}</h2>
       <div class="lead-grid">
         <div class="person">
-          <Avatar name={c.lead.name} photo={dianaPhoto} size={180} class="portrait" />
+          <Avatar name={c.lead.name} photo={dianaPhoto} size={180} shape="round" class="portrait" />
           <p class="pname">{c.lead.name}</p>
           <p class="role mono">{c.lead.role}</p>
           <a class="tlink" href={c.lead.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" size={18} /> LinkedIn</a>
@@ -302,9 +302,15 @@ const groups = [
     gap: 16px 36px;
     margin-top: 12px;
   }
+  /* round with a blue border, as in the leaders list */
   .person :global(.portrait) {
     background: var(--white);
-    border: 1px solid var(--rule);
+    border: 3px solid var(--navy-4);
+    box-shadow: none;
+  }
+  .person :global(.portrait img) {
+    object-fit: cover;
+    object-position: top;
   }
   .pname {
     margin: 14px 0 0;
