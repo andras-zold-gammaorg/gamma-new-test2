@@ -1,0 +1,217 @@
+---
+/**
+ * Process as numbered steps on one line (vertical on small screens). When the list first comes into view,
+ * a light runs along the line once and switches the circles on. All text is always visible; without JS or
+ * under reduced motion the finished state is shown.
+ */
+interface Props {
+  steps: { title: string; text: string }[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="process" data-process style={`--last: ${steps.length - 1}`}>
+  {
+    steps.map((s, i) => (
+      <li style={`--i: ${i}`}>
+        <span class="num" aria-hidden="true">{i + 1}</span>
+        <div>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .process {
+    --size: 56px;
+    --gap: 28px;
+    --leg: 0.55s; /* time the light needs from one circle to the next */
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--gap);
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    --c: color-mix(in oklab, var(--navy-4) calc(var(--i) / var(--last) * 100%), var(--orange));
+    --c-next: color-mix(in oklab, var(--navy-4) calc((var(--i) + 1) / var(--last) * 100%), var(--orange));
+    position: relative;
+  }
+  .num {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: var(--c);
+    color: var(--white);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 16%, var(--paper-2));
+    transition: box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  li:hover .num {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 30%, var(--paper-2)), 0 6px 26px color-mix(in srgb, var(--c) 55%, transparent);
+  }
+  /* line to the next circle, and the light travelling on it */
+  li:not(:last-child)::before,
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--size) / 2 - 1.5px);
+    left: calc(var(--size) / 2);
+    width: calc(100% + var(--gap));
+    height: 3px;
+  }
+  li:not(:last-child)::before {
+    background: linear-gradient(90deg, var(--c), var(--c-next));
+    transform-origin: 0 0;
+  }
+  li:not(:last-child)::after {
+    background: radial-gradient(closest-side, #fff 12%, var(--orange) 40%, transparent) 0 50% / 34px 100% no-repeat;
+    top: calc(var(--size) / 2 - 17px);
+    height: 34px;
+    opacity: 0;
+  }
+  h3 {
+    margin: 0 0 6px;
+    font-size: 1.125rem;
+    line-height: 1.25;
+    hyphens: manual;
+  }
+  p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    text-align: left;
+  }
+
+  /* waiting: circles off, line empty */
+  .process.wait .num {
+    background: var(--white);
+    color: var(--ink-3);
+    box-shadow: 0 0 0 1px var(--rule-2);
+  }
+  .process.wait li::before {
+    transform: scaleX(0);
+  }
+  .process.run .num {
+    animation: lit 0.5s var(--ease) calc(var(--i) * var(--leg)) backwards;
+  }
+  .process.run li:not(:last-child)::before {
+    animation: draw var(--leg) linear calc(var(--i) * var(--leg)) backwards;
+  }
+  .process.run li:not(:last-child)::after {
+    animation: travel var(--leg) linear calc(var(--i) * var(--leg));
+  }
+  @keyframes lit {
+    from {
+      background: var(--white);
+      color: var(--ink-3);
+      box-shadow: 0 0 0 1px var(--rule-2);
+    }
+    45% {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 10px color-mix(in srgb, var(--c) 28%, transparent), 0 0 34px var(--c);
+    }
+  }
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes travel {
+    from {
+      opacity: 1;
+      background-position: 0 50%;
+    }
+    to {
+      opacity: 1;
+      background-position: 100% 50%;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .process {
+      --size: 48px;
+      --gap: 24px;
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+    }
+    li {
+      display: grid;
+      grid-template-columns: var(--size) 1fr;
+      gap: 18px;
+    }
+    .num {
+      margin: 0;
+    }
+    li:not(:last-child)::before,
+    li:not(:last-child)::after {
+      top: calc(var(--size) / 2);
+      left: calc(var(--size) / 2 - 1.5px);
+      width: 3px;
+      height: calc(100% + var(--gap));
+    }
+    li:not(:last-child)::before {
+      background: linear-gradient(180deg, var(--c), var(--c-next));
+    }
+    li:not(:last-child)::after {
+      left: calc(var(--size) / 2 - 17px);
+      width: 34px;
+      background-position: 50% 0;
+      background-size: 100% 34px;
+    }
+    .process.wait li::before {
+      transform: scaleY(0);
+    }
+    @keyframes draw-y {
+      from {
+        transform: scaleY(0);
+      }
+    }
+    @keyframes travel-y {
+      from {
+        opacity: 1;
+        background-position: 50% 0;
+      }
+      to {
+        opacity: 1;
+        background-position: 50% 100%;
+      }
+    }
+    .process.run li:not(:last-child)::before {
+      animation-name: draw-y;
+    }
+    .process.run li:not(:last-child)::after {
+      animation-name: travel-y;
+    }
+  }
+</style>
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-process]').forEach((el) => {
+      el.classList.add('wait');
+      const io = new IntersectionObserver(
+        ([e]) => {
+          if (!e.isIntersecting) return;
+          io.disconnect();
+          el.classList.replace('wait', 'run');
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(el);
+    });
+  }
+</script>

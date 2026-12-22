@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import SubNav from '../components/SubNav.astro';
 import ContentBlocks from '../components/ContentBlocks.astro';
-import StoryChapters from '../components/StoryChapters.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
 import ServiceIndex from '../components/ServiceIndex.astro';
 import Accordion from '../components/Accordion.astro';
 import LineIcon from '../components/LineIcon.astro';
@@ -114,7 +114,7 @@ const title =
           <div class="wrap">
             <h2 id="proc-title">
               <span class="h-num">03</span>{hu ? 'Hogyan zajlik egy penetrációs teszt?' : 'How does a penetration test work?'}</h2>
-            <StoryChapters lang={lang} items={pt.steps} />
+            <ProcessSteps steps={pt.steps} />
           </div>
         </section>
         <section class="section" aria-labelledby="svc-title">
